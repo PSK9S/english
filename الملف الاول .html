@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الاختبار الوطني التفاعلي - أستاذ عبد الغفار</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            english: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#4f46e5',
+              600: '#4338ca',
+              700: '#3730a3',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .en-text {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      text-align: left;
+    }
+    .ar-subtext {
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+      text-align: right;
+    }
+    /* Custom scrollbar for question grid */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-100 text-slate-800 selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center shadow-md shadow-indigo-200 shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">الاختبار الوطني التفاعلي</h1>
+          <p class="text-xs text-slate-500 font-medium">إعداد: أستاذ عبد الغفار • بنك الأسئلة الشامل (99 سؤالاً)</p>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Toggle Translation -->
+        <button id="toggle-trans-btn" onclick="toggleTranslations()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+          </svg>
+          <span id="toggle-trans-label">إخفاء الترجمة</span>
+        </button>
+
+        <!-- Question Map Button -->
+        <button onclick="openGridModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+          </svg>
+          <span>قائمة الأسئلة</span>
+        </button>
+
+        <!-- Reset Button -->
+        <button onclick="openResetModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-200 transition active:scale-95" title="إعادة ضبط التقدم">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span class="hidden sm:inline">إعادة ضبط</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-5 flex flex-col gap-5">
+
+    <!-- Stats Dashboard -->
+    <section class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3">
+      <div class="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col items-center justify-center text-center">
+        <span class="text-[11px] font-semibold text-slate-500">مجموع الأسئلة</span>
+        <span id="stat-total" class="text-lg sm:text-xl font-extrabold text-slate-800 mt-0.5">99</span>
+      </div>
+      <div class="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col items-center justify-center text-center">
+        <span class="text-[11px] font-semibold text-slate-500">تمت الإجابة</span>
+        <span id="stat-answered" class="text-lg sm:text-xl font-extrabold text-indigo-600 mt-0.5">0 / 99</span>
+      </div>
+      <div class="bg-white p-3 rounded-2xl border border-emerald-200/80 shadow-sm flex flex-col items-center justify-center text-center">
+        <span class="text-[11px] font-semibold text-emerald-600">الإجابات الصحيحة</span>
+        <span id="stat-correct" class="text-lg sm:text-xl font-extrabold text-emerald-600 mt-0.5">0</span>
+      </div>
+      <div class="bg-white p-3 rounded-2xl border border-rose-200/80 shadow-sm flex flex-col items-center justify-center text-center">
+        <span class="text-[11px] font-semibold text-rose-600">الإجابات الخاطئة</span>
+        <span id="stat-wrong" class="text-lg sm:text-xl font-extrabold text-rose-600 mt-0.5">0</span>
+      </div>
+      <div class="col-span-2 sm:col-span-1 bg-gradient-to-br from-indigo-600 to-blue-600 p-3 rounded-2xl shadow-sm flex flex-col items-center justify-center text-center text-white">
+        <span class="text-[11px] font-semibold text-indigo-100">نسبة الدقة</span>
+        <span id="stat-percent" class="text-lg sm:text-xl font-extrabold mt-0.5">0%</span>
+      </div>
+    </section>
+
+    <!-- Filter & Save Status Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-2 bg-white px-4 py-2.5 rounded-2xl border border-slate-200/80 shadow-sm">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <span class="text-xs font-bold text-slate-500 ml-1">تصفية العرض:</span>
+        <button onclick="setFilter('all')" id="filter-all" class="px-3 py-1.5 rounded-xl text-xs font-bold transition bg-indigo-600 text-white">الكل (99)</button>
+        <button onclick="setFilter('unanswered')" id="filter-unanswered" class="px-3 py-1.5 rounded-xl text-xs font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200">لم تُحل (<span id="count-unanswered">99</span>)</button>
+        <button onclick="setFilter('wrong')" id="filter-wrong" class="px-3 py-1.5 rounded-xl text-xs font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200">أخطائي (<span id="count-wrong">0</span>)</button>
+      </div>
+      <div class="flex items-center gap-1.5 text-xs text-emerald-600 font-semibold">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>يتم حفظ تقدمك تلقائياً</span>
+      </div>
+    </div>
+
+    <!-- Empty Filter State -->
+    <div id="empty-filter-box" class="hidden bg-white rounded-3xl border border-slate-200 p-10 text-center shadow-sm">
+      <div class="w-16 h-16 mx-auto bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mb-4">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-extrabold text-slate-800 mb-1" id="empty-filter-title">رائع! لا توجد أسئلة في هذا القسم</h3>
+      <p class="text-sm text-slate-500 mb-5" id="empty-filter-desc">لقد أكملت جميع الأسئلة المطلوبة في هذه التصفية.</p>
+      <button onclick="setFilter('all')" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700 transition">العودة إلى جميع الأسئلة</button>
+    </div>
+
+    <!-- Quiz Card -->
+    <div id="quiz-card" class="bg-white rounded-3xl border border-slate-200/90 shadow-md overflow-hidden flex flex-col">
+      <!-- Top Visual Progress Bar -->
+      <div class="w-full h-2 bg-slate-100">
+        <div id="progress-bar-fill" class="h-full bg-gradient-to-l from-indigo-600 to-blue-500 transition-all duration-300" style="width: 1%;"></div>
+      </div>
+
+      <div class="p-5 sm:p-7 flex flex-col gap-5">
+        <!-- Question Meta Header -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="q-number-badge" class="px-3 py-1 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-extrabold">السؤال 1</span>
+            <span id="q-position-badge" class="text-xs font-semibold text-slate-400">(1 من 99)</span>
+          </div>
+          <span id="q-category-badge" class="px-3 py-1 rounded-xl bg-amber-50 text-amber-700 border border-amber-200/80 text-xs font-bold">محادثات</span>
+        </div>
+
+        <!-- Question Text Box (English + Small Arabic Translation Underneath) -->
+        <div class="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-4 sm:p-5">
+          <div id="q-en-text" class="en-text text-base sm:text-lg font-bold text-slate-900 leading-relaxed"></div>
+          <div id="q-ar-text" class="ar-subtext translation-node text-xs sm:text-[13.5px] text-slate-500 font-medium mt-2.5 pt-2.5 border-t border-slate-200/70 leading-relaxed"></div>
+        </div>
+
+        <!-- Options List -->
+        <div id="options-container" class="flex flex-col gap-3"></div>
+
+        <!-- Detailed Arabic Explanation Box -->
+        <div id="explanation-box" class="hidden animate-fade bg-amber-50/90 border border-amber-200 rounded-2xl p-4 sm:p-5">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div class="flex-1">
+              <h4 class="text-xs sm:text-sm font-extrabold text-amber-900 mb-1">الشرح والتوضيح:</h4>
+              <p id="explanation-text" class="text-xs sm:text-sm text-amber-800 leading-relaxed font-medium"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Navigation Footer -->
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+          <button id="prev-btn" onclick="navigate(-1)" class="flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none text-xs sm:text-sm font-bold transition active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+            <span>السؤال السابق</span>
+          </button>
+
+          <span class="hidden md:inline-block text-[11px] text-slate-400 font-medium">اختصارات لوحة المفاتيح: الأسهم للتنقل • A / B / C / D للإجابة</span>
+
+          <button id="next-btn" onclick="navigate(1)" class="flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-40 disabled:pointer-events-none text-xs sm:text-sm font-bold shadow-sm shadow-indigo-200 transition active:scale-95">
+            <span>السؤال التالي</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Developer Footer -->
+  <footer class="mt-auto py-4 px-4 border-t border-slate-200/80 bg-white/80 backdrop-blur-xs">
+    <div class="max-w-5xl mx-auto flex items-center justify-center">
+      <p dir="ltr" class="font-english text-xs sm:text-sm font-semibold text-slate-500 tracking-wide flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+        <span>Developed by <span class="text-slate-800 font-bold">Eng. Ammar Al-Najjar</span></span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Question Navigator Modal -->
+  <div id="grid-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden animate-fade">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">فهرس الأسئلة السريع (99 سؤالاً)</h3>
+          <p class="text-xs text-slate-500">اختر رقم السؤال للانتقال إليه مباشرة</p>
+        </div>
+        <button onclick="closeGridModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Legend -->
+      <div class="px-5 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-600">
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-md bg-emerald-500 inline-block"></span><span>إجابة صحيحة</span></div>
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-md bg-rose-500 inline-block"></span><span>إجابة خاطئة</span></div>
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-md bg-indigo-600 inline-block"></span><span>السؤال الحالي</span></div>
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-md bg-slate-200 inline-block"></span><span>لم يُحل بعد</span></div>
+      </div>
+
+      <!-- Grid Pills -->
+      <div id="grid-pills-container" class="p-5 overflow-y-auto grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-2"></div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 text-center animate-fade">
+      <div class="w-14 h-14 mx-auto bg-rose-100 text-rose-600 rounded-2xl flex items-center justify-center mb-4">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-extrabold text-slate-900 mb-2">إعادة ضبط مستوى التقدم؟</h3>
+      <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-6">سيتم مسح جميع إجاباتك المحفوظة والنتيجة الحالية والبدء من السؤال الأول من جديد.</p>
+      <div class="flex items-center gap-3">
+        <button onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">إلغاء</button>
+        <button onclick="confirmReset()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold shadow-sm shadow-rose-200 transition">نعم، امسح التقدم</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Complete dataset of 99 questions (Q1 to Q100, excluding missing Q53)
+    // Each question contains: num, cat, en, ar, opts: [{letter, en, ar}], ans (0-based index), exp
+    const QUIZ_DATA = [
+      {
+        num: 1, cat: "محادثات",
+        en: "Man: I don't really care for the way the building was renovated.\nWoman: I don't either.\nWhat does the woman mean?",
+        ar: "الرجل: لا يعجبني حقاً الطريقة التي تم بها تجديد المبنى. المرأة: ولا أنا كذلك. ماذا تقصد المرأة؟",
+        opts: [
+          { letter: "A", en: "She thinks the building was not renovated", ar: "تعتقد أن المبنى لم يتم تجديده" },
+          { letter: "B", en: "She has the same opinion of the building as the man", ar: "لديها نفس رأي الرجل حول المبنى" },
+          { letter: "C", en: "She doesn't care about the renovation of the building", ar: "إنها لا تهتم بتجديد المبنى" },
+          { letter: "D", en: "She suggested being careful in the renovated building", ar: "اقترحت توخي الحذر في المبنى المجدد" }
+        ],
+        ans: 1,
+        exp: "عبارة 'I don't either' (ولا أنا كذلك) تُستخدم للموافقة على جملة منفية، مما يعني أن المرأة تتفق تماماً مع رأي الرجل حول المبنى."
+      },
+      {
+        num: 2, cat: "محادثات",
+        en: "Man: These paintings are really fascinating, aren't they?\nWhat does the man mean?",
+        ar: "الرجل: هذه اللوحات رائعة ومثيرة للاهتمام حقاً، أليس كذلك؟ ماذا يقصد الرجل؟",
+        opts: [
+          { letter: "A", en: "These paintings aren't very interesting", ar: "هذه اللوحات ليست مثيرة للاهتمام جداً" },
+          { letter: "B", en: "He isn't fascinated by the paintings", ar: "إنه غير منبهر باللوحات" },
+          { letter: "C", en: "He isn't sure how he feels", ar: "إنه غير متأكد من شعوره" },
+          { letter: "D", en: "He finds these paintings are quite interesting", ar: "يجد أن هذه اللوحات مثيرة للاهتمام تماماً" }
+        ],
+        ans: 3,
+        exp: "كلمة 'fascinating' تعني رائعة أو مثيرة للاهتمام جداً، وباستخدام السؤال الذيلي 'aren't they?' يؤكد الرجل إعجابه الشديد باللوحات."
+      },
+      {
+        num: 3, cat: "وظائف لغوية",
+        en: "She speaks three languages. This sentence expresses:",
+        ar: "هي تتحدث ثلاث لغات. هذه الجملة تعبر عن:",
+        opts: [
+          { letter: "A", en: "Obligation", ar: "الإلزام / الواجب" },
+          { letter: "B", en: "Interest", ar: "الاهتمام" },
+          { letter: "C", en: "Express ability", ar: "التعبير عن القدرة" },
+          { letter: "D", en: "Order", ar: "الأمر" }
+        ],
+        ans: 2,
+        exp: "التحدث بعدة لغات مهارة فعلية يمتلكها الشخص، لذلك تعبر الجملة عن 'القدرة' (Express ability)."
+      },
+      {
+        num: 4, cat: "وظائف لغوية",
+        en: "Mom: If you finish your homework, I will buy ice cream for you.\nSon: I will finish in 15 minutes.\nThe son expresses:",
+        ar: "الأم: إذا أنهيت واجبك المنزلي، سأشتري لك المثلجات. الابن: سأنتهي خلال 15 دقيقة. يعبر الابن عن:",
+        opts: [
+          { letter: "A", en: "Inform", ar: "الإخبار / الإعلام" },
+          { letter: "B", en: "Likeness", ar: "التشابه / الإعجاب" },
+          { letter: "C", en: "Promise", ar: "الوعد" },
+          { letter: "D", en: "Urge", ar: "الحث / الإلحاح" }
+        ],
+        ans: 2,
+        exp: "استخدام 'I will' في هذا السياق كرد على شرط وعرض من الأم يعبر عن التزام أو 'وعد' (Promise) بإنجاز الواجب في الوقت المحدد."
+      },
+      {
+        num: 5, cat: "وظائف لغوية",
+        en: "Student 1: My teacher travelled abroad.\nStudent 2: So what?\nThis expresses:",
+        ar: "الطالب 1: سافر معلمي إلى الخارج. الطالب 2: وماذا في ذلك؟ هذا يعبر عن:",
+        opts: [
+          { letter: "A", en: "Suggest", ar: "الاقتراح" },
+          { letter: "B", en: "Inform", ar: "الإخبار" },
+          { letter: "C", en: "Protest", ar: "الاحتجاج" },
+          { letter: "D", en: "Express indifference", ar: "التعبير عن اللامبالاة" }
+        ],
+        ans: 3,
+        exp: "عبارة 'So what?' (وماذا في ذلك؟) تُستخدم لإظهار عدم الاهتمام أو 'اللامبالاة' (Express indifference)."
+      },
+      {
+        num: 6, cat: "محادثات واستنتاج",
+        en: "Layla: You look unwell today, what is the matter?\nSally: I took my mother to the hospital; she suffers from blood pressure and diabetes.\nWho is sick?",
+        ar: "ليلى: تبدين متعبة اليوم، ما الأمر؟ سالي: أخذت والدتي إلى المستشفى؛ فهي تعاني من ضغط الدم والسكري. من المريض؟",
+        opts: [
+          { letter: "A", en: "Layla", ar: "ليلى" },
+          { letter: "B", en: "Layla's mother", ar: "والدة ليلى" },
+          { letter: "C", en: "Sally's mother", ar: "والدة سالي" },
+          { letter: "D", en: "Sally", ar: "سالي" }
+        ],
+        ans: 2,
+        exp: "سالي هي من تجيب وتقول إنها أخذت 'والدتها' (my mother) إلى المستشفى، لذلك المريضة هي والدة سالي."
+      },
+      {
+        num: 7, cat: "قواعد",
+        en: "The cat is sitting (here).",
+        ar: "القطة تجلس (هنا).",
+        opts: [
+          { letter: "A", en: "Adverb of time", ar: "ظرف زمان" },
+          { letter: "B", en: "Adverb of place", ar: "ظرف مكان" },
+          { letter: "C", en: "Adverb of frequency", ar: "ظرف تكرار" },
+          { letter: "D", en: "Adverb of manner", ar: "ظرف حال / كيفية" }
+        ],
+        ans: 1,
+        exp: "كلمة 'here' (هنا) تدل على الموقع أو المكان الذي تجلس فيه القطة، لذا فهي تُصنف كـ 'ظرف مكان' (Adverb of place)."
+      },
+      {
+        num: 8, cat: "أمثال وتعاير",
+        en: "The idiom \"Let's break the ice\" means:",
+        ar: "المثل الإنجليزي «دعنا نكسر الجليد» يعني:",
+        opts: [
+          { letter: "A", en: "To break something cold", ar: "كسر شيء بارد" },
+          { letter: "B", en: "To start a conversation", ar: "بدء محادثة (لإزالة التوتر)" },
+          { letter: "C", en: "To make ice cubes", ar: "صنع مكعبات ثلج" },
+          { letter: "D", en: "To end a conversation", ar: "إنهاء محادثة" }
+        ],
+        ans: 1,
+        exp: "المثل 'Break the ice' يُستخدم مجازياً للتعبير عن بدء محادثة لتخفيف التوتر أو كسر حاجز الصمت في المواقف الاجتماعية."
+      },
+      {
+        num: 9, cat: "محادثات",
+        en: "Speaker 1: Please call him this afternoon.\nSpeaker 2: I couldn't save his number and it slipped my mind.\nWhat does Speaker 2 mean?",
+        ar: "المتحدث 1: يرجى الاتصال به بعد ظهر اليوم. المتحدث 2: لم أتمكن من حفظ رقمه وقد سقط من ذاكرتي (نسيته). ماذا يقصد المتحدث 2؟",
+        opts: [
+          { letter: "A", en: "He doesn't have a telephone", ar: "ليس لديه هاتف" },
+          { letter: "B", en: "The number is saved on a notebook", ar: "الرقم محفوظ في دفتر ملاحظات" },
+          { letter: "C", en: "He forgot the number", ar: "لقد نسي الرقم" },
+          { letter: "D", en: "He doesn't want to make a call", ar: "لا يريد إجراء مكالمة" }
+        ],
+        ans: 2,
+        exp: "عبارة 'slipped my mind' هي تعبير اصطلاحي مرادف لـ 'forgot' ويعني أنه نسي الأمر أو الرقم."
+      },
+      {
+        num: 10, cat: "قواعد",
+        en: "Ahmed is taller than Zaid.",
+        ar: "أحمد أطول من زيد.",
+        opts: [
+          { letter: "A", en: "Description", ar: "وصف" },
+          { letter: "B", en: "Comparison", ar: "مقارنة" },
+          { letter: "C", en: "Superlative", ar: "تفضيل" },
+          { letter: "D", en: "Plural", ar: "جمع" }
+        ],
+        ans: 1,
+        exp: "الجملة تستخدم صيغة 'taller than' (أطول من)، وهي صيغة تُصنف في القواعد كـ 'مقارنة' (Comparison) بين شخصين."
+      },
+      {
+        num: 11, cat: "قواعد",
+        en: "What is the type of the noun \"children\"?",
+        ar: "ما هو نوع الاسم «أطفال» (children)؟",
+        opts: [
+          { letter: "A", en: "Singular noun", ar: "اسم مفرد" },
+          { letter: "B", en: "Plural noun", ar: "اسم جمع منتظم" },
+          { letter: "C", en: "Irregular plural noun", ar: "اسم جمع غير منتظم (شاذ)" },
+          { letter: "D", en: "Proper noun", ar: "اسم علم" }
+        ],
+        ans: 2,
+        exp: "كلمة 'children' هي جمع كلمة 'child' ولا تُجمع بإضافة حرف 's' كالقاعدة العامة، لذا تُعتبر 'جمعاً غير منتظم' (Irregular plural noun)."
+      },
+      {
+        num: 12, cat: "وظائف لغوية",
+        en: "You should tell the teacher.",
+        ar: "يجب أن تخبر المعلم.",
+        opts: [
+          { letter: "A", en: "Suggest", ar: "اقتراح" },
+          { letter: "B", en: "Advice", ar: "نصيحة" },
+          { letter: "C", en: "Regret", ar: "ندم" },
+          { letter: "D", en: "Request", ar: "طلب" }
+        ],
+        ans: 1,
+        exp: "الفعل المساعد 'should' (ينبغي / يجب أن) يُستخدم بشكل أساسي لتقديم 'النصيحة' (Advice)."
+      },
+      {
+        num: 13, cat: "قواعد",
+        en: "John lives ...... home .......... his parents.",
+        ar: "يعيش جون ...... المنزل .......... والديه.",
+        opts: [
+          { letter: "A", en: "At | with", ar: "في | مع" },
+          { letter: "B", en: "On | in", ar: "على | في" },
+          { letter: "C", en: "By | off", ar: "بواسطة | عن" },
+          { letter: "D", en: "By | on", ar: "بواسطة | على" }
+        ],
+        ans: 0,
+        exp: "حرف الجر المناسب مع كلمة 'home' هو 'at' (في المنزل)، وحرف الجر المناسب للإشارة إلى المعيشة مع الوالدين هو 'with'."
+      },
+      {
+        num: 14, cat: "محادثات",
+        en: "Father: What? You crashed the car again?\nSon: -----\nFather: I'm sure it wasn't. This is the third accident you have had this year.",
+        ar: "الأب: ماذا؟ هل صدمت السيارة مرة أخرى؟ الابن: ----- الأب: أنا متأكد أنه لم يكن كذلك. هذا ثالث حادث ترتكبه هذا العام.",
+        opts: [
+          { letter: "A", en: "The son was pleased", ar: "كان الابن مسروراً" },
+          { letter: "B", en: "The car was yellow color", ar: "كانت السيارة صفراء اللون" },
+          { letter: "C", en: "But it wasn't my fault. You've got to believe me", ar: "ولكنه لم يكن خطئي. يجب أن تصدقني" },
+          { letter: "D", en: "Was it worth the money and time you had", ar: "هل كان يستحق المال والوقت الذي لديك" }
+        ],
+        ans: 2,
+        exp: "بما أن الأب يرد بـ 'أنا متأكد أنه لم يكن كذلك'، فلا بد أن الابن حاول تبرير موقفه بقوله: 'ولكنه لم يكن خطئي، يجب أن تصدقني'."
+      },
+      {
+        num: 15, cat: "قواعد",
+        en: "If I ...... you, I would apologize for my mistake.",
+        ar: "لو ...... مكانك، لاعتذرت عن خطئي.",
+        opts: [
+          { letter: "A", en: "Was", ar: "كنتُ (مفرد)" },
+          { letter: "B", en: "Were", ar: "كنتُ (صيغة التمني والشرط)" },
+          { letter: "C", en: "Did", ar: "فعلتُ" },
+          { letter: "D", en: "Had", ar: "ملكتُ" }
+        ],
+        ans: 1,
+        exp: "هذه الجملة تمثل الحالة الشرطية الثانية (Second Conditional) للتخيل أو النصيحة، والقاعدة تستخدم 'were' مع جميع الضمائر: 'If I were you'."
+      },
+      {
+        num: 16, cat: "متلازمات لفظية",
+        en: "......... to solve the problem. It is unsolvable.",
+        ar: "......... لحل المشكلة. إنها غير قابلة للحل.",
+        opts: [
+          { letter: "A", en: "There is no point", ar: "لا جدوى / لا فائدة" },
+          { letter: "B", en: "It's not point", ar: "صياغة غير صحيحة" },
+          { letter: "C", en: "Point no", ar: "صياغة غير صحيحة" },
+          { letter: "D", en: "There no is point", ar: "صياغة غير صحيحة" }
+        ],
+        ans: 0,
+        exp: "التركيب اللغوي الثابت والصحيح هو 'There is no point' ويعني 'لا جدوى' أو 'لا فائدة' من المحاولة."
+      },
+      {
+        num: 17, cat: "قواعد",
+        en: "........ you help me with this please?",
+        ar: "........ يمكنك مساعدتي في هذا من فضلك؟",
+        opts: [
+          { letter: "A", en: "Does", ar: "هل (للمفرد الغائب)" },
+          { letter: "B", en: "Do", ar: "هل (للجمع والمخاطب)" },
+          { letter: "C", en: "Can", ar: "هل تستطيع" },
+          { letter: "D", en: "Did", ar: "هل (للماضي)" }
+        ],
+        ans: 2,
+        exp: "لطلب المساعدة بأدب نستخدم الفعل المساعد 'Can' بمعنى (هل تستطيع): 'Can you help me with this please?'."
+      },
+      {
+        num: 18, cat: "قواعد",
+        en: "What's this noise? What's ------?",
+        ar: "ما هذه الضوضاء؟ ماذا ------؟",
+        opts: [
+          { letter: "A", en: "Going on", ar: "يحدث / يجري" },
+          { letter: "B", en: "Going off", ar: "ينفجر / يرن" },
+          { letter: "C", en: "Getting on", ar: "يركب / يتقدم" },
+          { letter: "D", en: "Getting off", ar: "ينزل من" }
+        ],
+        ans: 0,
+        exp: "الفعل المركب 'Going on' يعني (يحدث)، فالمتحدث يسأل عن مصدر الضجيج بقوله 'ما الذي يحدث؟' (What's going on?)."
+      },
+      {
+        num: 19, cat: "وظائف لغوية",
+        en: "This (maybe) the reason they don't go to the brother birthday party.",
+        ar: "(ربما) هذا هو السبب في عدم ذهابهم إلى حفلة عيد ميلاد الأخ.",
+        opts: [
+          { letter: "A", en: "Uncertainty", ar: "عدم اليقين / الاحتمالية" },
+          { letter: "B", en: "Certainty", ar: "اليقين / التأكيد" },
+          { letter: "C", en: "Welcome", ar: "الترحيب" },
+          { letter: "D", en: "Suggestion", ar: "الاقتراح" }
+        ],
+        ans: 0,
+        exp: "وجود كلمة 'maybe' (ربما) في الجملة يدل على الاحتمالية والشك، وهو دليل على وظيفة 'عدم اليقين' (Uncertainty)."
+      },
+      {
+        num: 20, cat: "قواعد",
+        en: "They ---- to the market.",
+        ar: "هم ---- إلى السوق.",
+        opts: [
+          { letter: "A", en: "Will", ar: "سوف" },
+          { letter: "B", en: "Is go", ar: "تركيب خاطئ" },
+          { letter: "C", en: "Are going", ar: "ذاهبون (مضارع مستمر)" },
+          { letter: "D", en: "Going", ar: "ذاهبون (بدون فعل مساعد)" }
+        ],
+        ans: 2,
+        exp: "مع الضمير الجمع 'They' نحتاج إلى الفعل المساعد 'Are' متبوعاً بالفعل بصيغة الاستمرار: 'They are going'."
+      },
+      {
+        num: 21, cat: "استنتاج ومحادثات",
+        en: "I'm hungry, who ate my sandwich?",
+        ar: "أنا جائع، من أكل شطيرتي؟",
+        opts: [
+          { letter: "A", en: "She did that", ar: "هي فعلت ذلك" },
+          { letter: "B", en: "All", ar: "الجميع" },
+          { letter: "C", en: "Is do", ar: "تركيب خاطئ" },
+          { letter: "D", en: "She has", ar: "هي قد (للمضارع التام)" }
+        ],
+        ans: 0,
+        exp: "السؤال يسأل عن الفاعل في الزمن الماضي البسيط (who ate)، والإجابة الصحيحة قواعدياً للإشارة إلى فعل حدث في الماضي هي 'She did that'."
+      },
+      {
+        num: 22, cat: "استنتاج",
+        en: "You are studying, ask your brother to be quiet.",
+        ar: "أنت تدرس، اطلب من أخيك أن يلتزم الهدوء.",
+        opts: [
+          { letter: "A", en: "More noise please", ar: "المزيد من الضوضاء من فضلك" },
+          { letter: "B", en: "Please don't make noise", ar: "من فضلك لا تُحدث ضوضاء" },
+          { letter: "C", en: "It's a quiet room", ar: "إنها غرفة هادئة" },
+          { letter: "D", en: "Study with me", ar: "ادرس معي" }
+        ],
+        ans: 1,
+        exp: "العبارة الأنسب لتوجيه طلب مؤدب بعدم إحداث ضوضاء أثناء الدراسة هي 'Please don't make noise'."
+      },
+      {
+        num: 23, cat: "وظائف لغوية",
+        en: "Would you please close the door? Yes, of course.",
+        ar: "هل يمكنك من فضلك إغلاق الباب؟ نعم، بالطبع.",
+        opts: [
+          { letter: "A", en: "Suggest", ar: "اقتراح" },
+          { letter: "B", en: "Apologize", ar: "اعتذار" },
+          { letter: "C", en: "Infer", ar: "استنتاج" },
+          { letter: "D", en: "Request", ar: "طلب" }
+        ],
+        ans: 3,
+        exp: "استخدام عبارة 'Would you please' (هل يمكنك من فضلك) هو أسلوب قياسي للتعبير عن 'الطلب' المؤدب (Request)."
+      },
+      {
+        num: 24, cat: "وظائف لغوية",
+        en: "The team of tennis was so bad. — Yes of course.",
+        ar: "كان فريق التنس سيئاً للغاية. — نعم بالطبع.",
+        opts: [
+          { letter: "A", en: "Agree", ar: "موافقة" },
+          { letter: "B", en: "Suggest", ar: "اقتراح" },
+          { letter: "C", en: "Advise", ar: "نصح" },
+          { letter: "D", en: "Request", ar: "طلب" }
+        ],
+        ans: 0,
+        exp: "رد الشخص الثاني بـ 'Yes of course' (نعم بالطبع) يمثل 'موافقة' (Agree) تامة على الرأي المطروح."
+      },
+      {
+        num: 25, cat: "استنتاج",
+        en: "It's --- Yes, it's spring.",
+        ar: "إنها --- نعم، إنه فصل الربيع.",
+        opts: [
+          { letter: "A", en: "It's so gloomy", ar: "الجو كئيب للغاية" },
+          { letter: "B", en: "It's too hot", ar: "الجو حار جداً" },
+          { letter: "C", en: "It's lovely flower", ar: "إنها زهرة جميلة" },
+          { letter: "D", en: "It's freezing", ar: "الجو متجمد" }
+        ],
+        ans: 2,
+        exp: "يرد المتحدث الثاني بـ 'نعم، إنه الربيع'، مما يعني أن المتحدث الأول يشير إلى مظهر يميز فصل الربيع مثل الزهور الجميلة."
+      },
+      {
+        num: 26, cat: "قواعد",
+        en: "I take ----- umbrella.",
+        ar: "أنا آخذ ----- مظلة.",
+        opts: [
+          { letter: "A", en: "your", ar: "مظلتك (صفة ملكية)" },
+          { letter: "B", en: "yours", ar: "ملكك (ضمير ملكية)" },
+          { letter: "C", en: "you", ar: "أنت (ضمير فاعل/مفعول)" },
+          { letter: "D", en: "you are", ar: "أنت تكون" }
+        ],
+        ans: 0,
+        exp: "نحتاج هنا إلى صفة ملكية (Possessive adjective) لتسبق الاسم 'umbrella'، وهي 'your' لتصبح الجملة 'آخذ مظلتك'."
+      },
+      {
+        num: 27, cat: "أمثال وتعاير",
+        en: "The idiom \"Hit the nail on the head\" means:",
+        ar: "المثل الإنجليزي «أصاب المسمار على رأسه» يعني:",
+        opts: [
+          { letter: "A", en: "To be exactly right", ar: "أن تكون محقاً تماماً (أصاب كبد الحقيقة)" },
+          { letter: "B", en: "To be wrong", ar: "أن تكون مخطئاً" },
+          { letter: "C", en: "To save money", ar: "أن تدخر المال" },
+          { letter: "D", en: "To be careful", ar: "أن تكون حذراً" }
+        ],
+        ans: 0,
+        exp: "هذا المصطلح يعني 'أصاب كبد الحقيقة' أو 'أصاب الهدف بدقة'، ويُستخدم عندما يكون الشخص محقاً تماماً في قوله."
+      },
+      {
+        num: 28, cat: "قواعد",
+        en: "Certain diseases can be treated successfully ... they are identified at an early stage.",
+        ar: "يمكن علاج بعض الأمراض بنجاح ... تم التعرف عليها في مرحلة مبكرة.",
+        opts: [
+          { letter: "A", en: "Which", ar: "التي / الذي" },
+          { letter: "B", en: "If", ar: "إذا / لو" },
+          { letter: "C", en: "Where", ar: "حيث / أين" },
+          { letter: "D", en: "For", ar: "لأجل / لـ" }
+        ],
+        ans: 1,
+        exp: "سياق الجملة شرطي؛ حيث يمكن علاج الأمراض بنجاح 'إذا' (If) تم اكتشافها في مرحلة مبكرة."
+      },
+      {
+        num: 29, cat: "قواعد",
+        en: "Huda is allergic ------ cats.",
+        ar: "هدى لديها حساسية ------ القطط.",
+        opts: [
+          { letter: "A", en: "For", ar: "لـ" },
+          { letter: "B", en: "On", ar: "على" },
+          { letter: "C", en: "To", ar: "تجاه / من" },
+          { letter: "D", en: "Of", ar: "من" }
+        ],
+        ans: 2,
+        exp: "في اللغة الإنجليزية، الصفة 'allergic' (مصاب بالحساسية) تتبع دائماً بحرف الجر 'to' للإشارة إلى مسبب الحساسية."
+      },
+      {
+        num: 30, cat: "قواعد",
+        en: "Many things ------ in this house.",
+        ar: "أشياء كثيرة ------ في هذا المنزل.",
+        opts: [
+          { letter: "A", en: "Is said", ar: "يُقال (للمفرد)" },
+          { letter: "B", en: "Have said", ar: "قالوا (مبني للمعلوم)" },
+          { letter: "C", en: "Are said", ar: "تُقال (مبني للمجهول للجمع)" },
+          { letter: "D", en: "They said", ar: "هم قالوا" }
+        ],
+        ans: 2,
+        exp: "الجملة مبنية للمجهول (Passive Voice)، وبما أن الفاعل 'Many things' جمع، نستخدم 'Are' متبوعاً بالتصريف الثالث 'said'."
+      },
+      {
+        num: 31, cat: "مفردات",
+        en: "Do you --- a uniform at your school?",
+        ar: "هل --- زياً موحداً في مدرستك؟",
+        opts: [
+          { letter: "A", en: "Wear", ar: "ترتدي" },
+          { letter: "B", en: "Carry", ar: "تحمل" },
+          { letter: "C", en: "Hold", ar: "تمسك" },
+          { letter: "D", en: "Use", ar: "تستخدم" }
+        ],
+        ans: 0,
+        exp: "الفعل المناسب للاستخدام مع الملابس أو الزي الموحد (uniform) هو 'Wear' (يرتدي)."
+      },
+      {
+        num: 32, cat: "قواعد",
+        en: "Do you know Sarah? Yes, ------ her for a long time.",
+        ar: "هل تعرف سارة؟ نعم، ------ منذ وقت طويل.",
+        opts: [
+          { letter: "A", en: "I knew", ar: "عرفتُها (ماضي بسيط)" },
+          { letter: "B", en: "I have known", ar: "أعرفها (مضارع تام)" },
+          { letter: "C", en: "I am knowing", ar: "صيغة غير صحيحة" },
+          { letter: "D", en: "I know", ar: "أعرفها (مضارع بسيط)" }
+        ],
+        ans: 1,
+        exp: "لوجود عبارة 'for a long time' التي تدل على حالة بدأت في الماضي وما زالت مستمرة للآن، نستخدم المضارع التام 'I have known'."
+      },
+      {
+        num: 33, cat: "محادثات",
+        en: "Man: Did you get the bread, eggs and milk?\nWoman: Yes, I am at the cashier now.\nWhere does the conversation occur?",
+        ar: "الرجل: هل أحضرتِ الخبز والبيض والحليب؟ المرأة: نعم، أنا عند المحاسب (الكاشير) الآن. أين تدور المحادثة؟",
+        opts: [
+          { letter: "A", en: "In the restaurant", ar: "في المطعم" },
+          { letter: "B", en: "At the bakery", ar: "في المخبز" },
+          { letter: "C", en: "In the market", ar: "في السوق / المتجر" },
+          { letter: "D", en: "On a farm", ar: "في مزرعة" }
+        ],
+        ans: 2,
+        exp: "شراء مواد غذائية متنوعة والوقوف عند المحاسب (cashier) للدفع يدل على أن المحادثة تجري في 'السوق' (In the market)."
+      },
+      {
+        num: 34, cat: "محادثات",
+        en: "Sarah: Can you help me with my project this afternoon?\nMary: Sure, I am free after 3:00.\nWhat does Mary mean?",
+        ar: "سارة: هل يمكنك مساعدتي في مشروعي بعد ظهر اليوم؟ ماري: بالتأكيد، أنا متفرغة بعد الساعة 3:00. ماذا تقصد ماري؟",
+        opts: [
+          { letter: "A", en: "She can help Sara after 3:00", ar: "تستطيع مساعدة سارة بعد الساعة 3:00" },
+          { letter: "B", en: "She is not available to help Sara", ar: "إنها غير متاحة لمساعدة سارة" },
+          { letter: "C", en: "She is busy in the afternoon", ar: "إنها مشغولة بعد الظهر" },
+          { letter: "D", en: "Sara should work on her project alone", ar: "يجب على سارة العمل بمفردها" }
+        ],
+        ans: 0,
+        exp: "ماري ترد بأنها متفرغة (free) بعد الساعة 3:00، مما يعني بوضوح أنها تستطيع مساعدة سارة بعد هذا الوقت."
+      },
+      {
+        num: 35, cat: "محادثات",
+        en: "Derek: Would you like to see my new home?\nKaren: I'd love to but I am a bit busy now.\nWhat does Karen mean?",
+        ar: "ديريك: هل تودين رؤية منزلي الجديد؟ كارين: أود ذلك ولكنني مشغولة قليلاً الآن. ماذا تقصد كارين؟",
+        opts: [
+          { letter: "A", en: "Derek is not interested in the offer", ar: "ديريك غير مهتم بالعرض" },
+          { letter: "B", en: "Karen can go and see Derek's house", ar: "تستطيع كارين الذهاب ورؤية المنزل الآن" },
+          { letter: "C", en: "Karen likes to go but maybe later", ar: "ترغب كارين في الذهاب ولكن ربما لاحقاً" },
+          { letter: "D", en: "Karen already went", ar: "ذهبت كارين بالفعل" }
+        ],
+        ans: 2,
+        exp: "إجابة كارين 'أود ذلك لكنني مشغولة قليلاً الآن' تعني أنها ترغب في تلبية الدعوة ولكن في وقت لاحق."
+      },
+      {
+        num: 36, cat: "محادثات ومفردات",
+        en: "Man: It's flight 211 from London.\nWoman: Hey, Flight 211 was canceled.\nWhat does the woman mean?",
+        ar: "الرجل: إنها الرحلة 211 القادمة من لندن. المرأة: مهلاً، لقد أُلغيت الرحلة 211. ماذا تقصد المرأة؟",
+        opts: [
+          { letter: "A", en: "Two hundred eleven passengers called about the flight", ar: "اتصل 211 مسافراً بخصوص الرحلة" },
+          { letter: "B", en: "Flight 211 was called off", ar: "تم إلغاء الرحلة 211" },
+          { letter: "C", en: "Flight 211 was announced", ar: "تم الإعلان عن الرحلة 211" },
+          { letter: "D", en: "The flight was delayed", ar: "تأخرت الرحلة" }
+        ],
+        ans: 1,
+        exp: "كلمة 'canceled' تعني (أُلغيت)، والفعل المركب المرادف لها تماماً هو 'called off'."
+      },
+      {
+        num: 37, cat: "قواعد",
+        en: "Flock is:",
+        ar: "كلمة «قطيع / سرب» (Flock) هي:",
+        opts: [
+          { letter: "A", en: "Compound noun", ar: "اسم مركب" },
+          { letter: "B", en: "Common noun", ar: "اسم عام (شائع)" },
+          { letter: "C", en: "Concrete noun", ar: "اسم مادي" },
+          { letter: "D", en: "Proper noun", ar: "اسم علم" }
+        ],
+        ans: 1,
+        exp: "كلمة 'Flock' (سرب أو قطيع) تُصنف نحوياً كـ 'اسم عام' (Common noun) لأنها تشير إلى فئة عامة وليس اسماً علماً محدداً."
+      },
+      {
+        num: 38, cat: "أمثال وتعاير",
+        en: "To kick the bucket means:",
+        ar: "المصطلح الإنجليزي «يركل الدلو» (To kick the bucket) يعني:",
+        opts: [
+          { letter: "A", en: "To kick the ball", ar: "ركل الكرة" },
+          { letter: "B", en: "To die", ar: "الموت / الوفاة" },
+          { letter: "C", en: "To feel happy", ar: "الشعور بالسعادة" },
+          { letter: "D", en: "To fill the bucket with water", ar: "ملء الدلو بالماء" }
+        ],
+        ans: 1,
+        exp: "مصطلح 'kick the bucket' هو تعبير اصطلاحي (Idiom) غير رسمي يُستخدم للدلالة على الوفاة أو الموت (To die)."
+      },
+      {
+        num: 39, cat: "قواعد",
+        en: "--- did you learn to play the guitar?",
+        ar: "--- تعلمتَ العزف على الجيتار؟",
+        opts: [
+          { letter: "A", en: "When", ar: "متى" },
+          { letter: "B", en: "What", ar: "ماذا" },
+          { letter: "C", en: "Why", ar: "لماذا" },
+          { letter: "D", en: "How", ar: "كيف" }
+        ],
+        ans: 0,
+        exp: "أداة الاستفهام المطلوبة هنا هي 'When' والتي تعني (متى) وتُستخدم للسؤال عن الزمان."
+      },
+      {
+        num: 40, cat: "محادثات وتعاير",
+        en: "Yusif: What's wrong with Ayham?\nWassan: I wouldn't like to be in Ayham's shoes when Dad comes home and sees the window.\nWhat does Wassan mean?",
+        ar: "يوسف: ما خطب أيهم؟ وسن: لا أود أن أكون في مكان أيهم عندما يعود أبي ويرى النافذة. ماذا تقصد وسن؟",
+        opts: [
+          { letter: "A", en: "Wassan doesn't want to be in Ayham's place", ar: "لا تريد وسن أن تكون في مكان أيهم" },
+          { letter: "B", en: "Yusif will tell his dad about the window", ar: "سيخبر يوسف والده عن النافذة" },
+          { letter: "C", en: "Ayham has to clean his shoes", ar: "يجب على أيهم تنظيف حذائه" },
+          { letter: "D", en: "Ayham broke the window by his shoes", ar: "كسر أيهم النافذة بحذائه" }
+        ],
+        ans: 0,
+        exp: "التعبير 'to be in someone's shoes' يعني (أن تكون في مكان أو موقف شخص آخر)."
+      },
+      {
+        num: 41, cat: "محادثات",
+        en: "Adel: Could you help me prepare for the astronomy conference tomorrow?\nClarissa: Sure! I will redesign the hall first.",
+        ar: "عادل: هل يمكنك مساعدتي في التحضير لمؤتمر الفلك غداً؟ كلاريسا: بالتأكيد! سأعيد تصميم القاعة أولاً.",
+        opts: [
+          { letter: "A", en: "There was too much food at a previous meeting", ar: "كان هناك الكثير من الطعام في اجتماع سابق" },
+          { letter: "B", en: "She agreed to help Adel", ar: "وافقت على مساعدة عادل" },
+          { letter: "C", en: "She wasn't able to help Adel at the moment", ar: "لم تكن قادرة على مساعدة عادل في الوقت الحالي" },
+          { letter: "D", en: "She doesn't know if she will have time to help Adil", ar: "لا تعرف ما إذا كان لديها وقت لمساعدة عادل" }
+        ],
+        ans: 1,
+        exp: "إجابة كلاريسا بكلمة 'Sure!' (بالتأكيد!) توضح أنها وافقت (agreed) على مساعدة عادل في التحضير للمؤتمر."
+      },
+      {
+        num: 42, cat: "محادثات ومفردات",
+        en: "Me: It was raining when I came in.\nMom: Hang your clothes immediately dear.\nMe: Ok Mom. Then I'll put them on the --------",
+        ar: "أنا: كانت تمطر عندما دخلت. الأم: علّق ملابسك فوراً يا عزيزي. أنا: حسناً أمي. سأضعها إذن على --------",
+        opts: [
+          { letter: "A", en: "Dryer", ar: "المجفف" },
+          { letter: "B", en: "Washing machine", ar: "الغسالة" },
+          { letter: "C", en: "Sofa", ar: "الأريكة" },
+          { letter: "D", en: "Clothesline", ar: "حبل الغسيل" }
+        ],
+        ans: 0,
+        exp: "بحسب الإجابة المعتمدة في الاختبار الوطني: تطلب الأم تجفيف الملابس المبللة فوراً (Dryer)."
+      },
+      {
+        num: 43, cat: "مرادفات",
+        en: "\"Should I listen to my mom and dad?\" said the girl.\nGrandma: \"Ultimately, you will have to decide for yourself.\"\nThe word \"Ultimately\" means:",
+        ar: "قالت الفتاة: «هل يجب أن أستمع لأمي وأبي؟» الجدة: «في نهاية المطاف، سيتعين عليكِ أن تقرري بنفسك». كلمة «Ultimately» تعني:",
+        opts: [
+          { letter: "A", en: "In the end", ar: "في النهاية" },
+          { letter: "B", en: "Whenever possible", ar: "كلما أمكن ذلك" },
+          { letter: "C", en: "Frequently", ar: "بشكل متكرر" },
+          { letter: "D", en: "Normally", ar: "بشكل طبيعي" }
+        ],
+        ans: 0,
+        exp: "كلمة 'Ultimately' تُترجم إلى (في النهاية / في المطاف الأخير)، والمرادف الدقيق لها هو 'In the end'."
+      },
+      {
+        num: 44, cat: "قواعد",
+        en: "She ---- and that's why she is very successful.",
+        ar: "هي ---- ولهذا السبب هي ناجحة جداً.",
+        opts: [
+          { letter: "A", en: "Hard work", ar: "عمل شاق (اسم)" },
+          { letter: "B", en: "Work hard", ar: "تعمل بجد (بدون s الشخص الثالث)" },
+          { letter: "C", en: "Works hard", ar: "تعمل بجد" },
+          { letter: "D", en: "Works hardly", ar: "بالكاد تعمل (معنى مناقض)" }
+        ],
+        ans: 2,
+        exp: "الجملة في زمن المضارع البسيط والفاعل مفرد غائب 'She'، لذا يجب إضافة 's' للفعل فتصبح 'Works hard'."
+      },
+      {
+        num: 45, cat: "قواعد",
+        en: "He didn't study for the exam, and thus, he didn't pass. \"Thus\" is:",
+        ar: "لم يدرس للامتحان، وبالتالي، لم ينجح. كلمة «Thus» (وبالتالي) هي:",
+        opts: [
+          { letter: "A", en: "Adjective", ar: "صفة" },
+          { letter: "B", en: "Linking word", ar: "كلمة ربط" },
+          { letter: "C", en: "Adverb", ar: "ظرف" },
+          { letter: "D", en: "Relative pronoun", ar: "ضمير وصل" }
+        ],
+        ans: 1,
+        exp: "كلمة 'thus' تعني (وبالتالي / لذلك) وتُستخدم في قواعد اللغة الإنجليزية كـ 'كلمة ربط' (Linking word) لبيان النتيجة."
+      },
+      {
+        num: 46, cat: "تعاير اصطلاحية",
+        en: "I'm afraid I can't -------- it.",
+        ar: "أخشى أنني لا أستطيع -------- (الحضور / القيام بالأمر).",
+        opts: [
+          { letter: "A", en: "Take", ar: "آخذ" },
+          { letter: "B", en: "Come", ar: "آتي" },
+          { letter: "C", en: "Have", ar: "أملك" },
+          { letter: "D", en: "Make", ar: "أتمكن من (make it)" }
+        ],
+        ans: 3,
+        exp: "العبارة 'make it' هي تعبير اصطلاحي شائع يُستخدم للدلالة على القدرة على الحضور أو التمكن من فعل شيء ما."
+      },
+      {
+        num: 47, cat: "قواعد",
+        en: "She woke up early. (\"woke up\" is:)",
+        ar: "استيقظت باكراً. (الفعل «woke up» هو:)",
+        opts: [
+          { letter: "A", en: "Stative verb", ar: "فعل تقريري (حالة)" },
+          { letter: "B", en: "Dynamic verb", ar: "فعل حركي" },
+          { letter: "C", en: "Linking verb", ar: "فعل ربط" },
+          { letter: "D", en: "Phrasal verb", ar: "فعل مركب (اصطلاحي)" }
+        ],
+        ans: 3,
+        exp: "الفعل 'woke up' يتكون من فعل أساسي (woke) مضافاً إليه ظرف/حرف جر (up)، ويُسمى 'الفعل المركب' (Phrasal verb)."
+      },
+      {
+        num: 48, cat: "أمثال وتعاير",
+        en: "The idiom \"Burn the midnight oil\" means:",
+        ar: "المثل الإنجليزي «يحرق زيت منتصف الليل» يعني:",
+        opts: [
+          { letter: "A", en: "To sleep early", ar: "النوم باكراً" },
+          { letter: "B", en: "To burn the house", ar: "حرق المنزل" },
+          { letter: "C", en: "To work or read late into the midnight", ar: "العمل أو الدراسة لوقت متأخر من الليل" }
+        ],
+        ans: 2,
+        exp: "المثل 'Burn the midnight oil' يُستخدم للتعبير عن السهر لوقت متأخر من الليل بغرض العمل أو الدراسة."
+      },
+      {
+        num: 49, cat: "وظائف لغوية",
+        en: "I want to live long.",
+        ar: "أريد أن أعيش طويلاً.",
+        opts: [
+          { letter: "A", en: "To suggest", ar: "للاقتراح" },
+          { letter: "B", en: "To regret", ar: "للندم" },
+          { letter: "C", en: "To wish", ar: "للتمني" },
+          { letter: "D", en: "To forgive", ar: "للمسامحة" }
+        ],
+        ans: 2,
+        exp: "عبارة 'أريد أن أعيش طويلاً' هي تعبير عن رغبة شخصية للمستقبل، أي تعبير عن 'الأمنية' (To wish)."
+      },
+      {
+        num: 50, cat: "وظائف لغوية",
+        en: "Monitor: Your attention please. (to announce)",
+        ar: "المراقب: انتباهكم من فضلكم. (لإلقاء إعلان)",
+        opts: [
+          { letter: "A", en: "Please keep quiet", ar: "يرجى التزام الهدوء" },
+          { letter: "B", en: "There is an assembly today", ar: "يوجد اجتماع عام اليوم" },
+          { letter: "C", en: "Line up please", ar: "اصطفوا من فضلكم" },
+          { letter: "D", en: "Clean the blackboard please", ar: "نظف السبورة من فضلك" }
+        ],
+        ans: 1,
+        exp: "المراقب يطلب الانتباه بغرض إلقاء 'إعلان' (announce)، والعبارة التي تمثل إعلاناً أو خبراً للجميع هي 'There is an assembly today'."
+      },
+      {
+        num: 51, cat: "وظائف لغوية",
+        en: "Eric: Shall I enter the contest?\nMike: …. (to discourage)",
+        ar: "إريك: هل أدخل المسابقة؟ مايك: .... (للتثبيط / عدم التشجيع)",
+        opts: [
+          { letter: "A", en: "That is a good idea", ar: "تلك فكرة جيدة" },
+          { letter: "B", en: "Carry on", ar: "استمر" },
+          { letter: "C", en: "You don't stand a chance", ar: "ليس لديك أي فرصة (للفوز)" },
+          { letter: "D", en: "I'm afraid I can't", ar: "أخشى أنني لا أستطيع" }
+        ],
+        ans: 2,
+        exp: "المطلوب هو الرد بعبارة تفيد الإحباط أو التثبيط (discourage)، وعبارة 'You don't stand a chance' تعني 'ليس لديك أي فرصة'."
+      },
+      {
+        num: 52, cat: "وظائف لغوية",
+        en: "Stranger: Excuse me, can you show me the way to the toilet?\nHarry: This way please. (to direct)",
+        ar: "غريب: عذراً، هل يمكنك أن تدلني على الطريق إلى دورة المياه؟ هاري: من هذا الطريق من فضلك. (لإرشاد الطريق)",
+        opts: [
+          { letter: "A", en: "Can you see the signboard?", ar: "هل يمكنك رؤية اللافتة؟" },
+          { letter: "B", en: "Take the first turning on the right", ar: "انعطف عند أول منعطف على اليمين" },
+          { letter: "C", en: "Follow me", ar: "اتبعني" }
+        ],
+        ans: 1,
+        exp: "إرشاد الطريق وإعطاء الاتجاهات المباشرة (to direct) يتم بعبارة 'Take the first turning on the right'."
+      },
+      {
+        num: 54, cat: "وظائف لغوية",
+        en: "Joyce: I don't think I can go on anymore.\nJulie: ______ (to encourage)",
+        ar: "جويس: لا أعتقد أنني أستطيع الاستمرار بعد الآن. جولي: ______ (للتشجيع)",
+        opts: [
+          { letter: "A", en: "You shall rest for a while", ar: "يجب أن تستريحي قليلاً" },
+          { letter: "B", en: "Come on, you can make it", ar: "هيا، يمكنكِ فعلها والنجاح" },
+          { letter: "C", en: "Don't continue", ar: "لا تستمري" },
+          { letter: "D", en: "Shall I take over?", ar: "هل أتولى الأمر بدلاً منكِ؟" }
+        ],
+        ans: 1,
+        exp: "جويس تشعر بالإحباط، والعبارة الشائعة للتشجيع وبث الحماس (encourage) هي 'هيا، يمكنك فعلها' (Come on, you can make it)."
+      },
+      {
+        num: 55, cat: "وظائف لغوية",
+        en: "Teacher: I'll excuse you this time. ______ (to warn)",
+        ar: "المعلم: سأعذرك هذه المرة. ______ (للتحذير)",
+        opts: [
+          { letter: "A", en: "Don't be late again", ar: "لا تتأخر مرة أخرى" },
+          { letter: "B", en: "Try to be punctual in future", ar: "حاول أن تكون دقيقاً في المواعيد مستقبلاً" },
+          { letter: "C", en: "Come earlier next time", ar: "تعال أبكر في المرة القادمة" },
+          { letter: "D", en: "You'll not be excused next time", ar: "لن تُعذر في المرة القادمة" }
+        ],
+        ans: 3,
+        exp: "التحذير المباشر والمنطقي الذي يكمل الجملة الأولى هو إخباره بعواقب تكرار الفعل: 'لن تُعذر في المرة القادمة'."
+      },
+      {
+        num: 56, cat: "وظائف لغوية",
+        en: "Mother: I won't allow you to go out today.\nBoby: ______ (to plead)",
+        ar: "الأم: لن أسمح لك بالخروج اليوم. بوبي: ______ (للتوسل والرجاء)",
+        opts: [
+          { letter: "A", en: "Why not", ar: "لِمَ لا؟" },
+          { letter: "B", en: "But I want to go out", ar: "ولكنني أريد الخروج" },
+          { letter: "C", en: "You can't stop me", ar: "لا يمكنكِ منعي" },
+          { letter: "D", en: "Please, mother", ar: "أرجوكِ يا أمي" }
+        ],
+        ans: 3,
+        exp: "استخدام كلمة 'أرجوك' (Please) مع نداء الأم هو الأسلوب الصحيح للتعبير عن 'التوسل' والرجاء (plead)."
+      },
+      {
+        num: 57, cat: "وظائف لغوية",
+        en: "Mindy: I'm afraid I've let the team down.\nSue: ______ (to console)",
+        ar: "ميندي: أخشى أنني خذلت الفريق. سو: ______ (للمواساة)",
+        opts: [
+          { letter: "A", en: "You have indeed let the team down", ar: "لقد خذلتِ الفريق بالفعل" },
+          { letter: "B", en: "You should have tried harder", ar: "كان عليكِ المحاولة بجد أكبر" },
+          { letter: "C", en: "You shouldn't have cheated", ar: "ما كان ينبغي لكِ الغش" },
+          { letter: "D", en: "Cheer up", ar: "ابتهجي / لا تحزني" }
+        ],
+        ans: 3,
+        exp: "عبارة 'Cheer up' (لا تحزني / ابتهجي) هي الوحيدة التي تقدم الدعم النفسي و'المواساة' (console)."
+      },
+      {
+        num: 58, cat: "وظائف لغوية",
+        en: "Father: We are going on a picnic tomorrow.\nSandy: ______ (to express delight)",
+        ar: "الأب: سنذهب في نزهة غداً. ساندي: ______ (للتعبير عن السرور والفرح)",
+        opts: [
+          { letter: "A", en: "That's great", ar: "هذا رائع!" },
+          { letter: "B", en: "How are we going father?", ar: "كيف سنذهب يا أبي؟" },
+          { letter: "C", en: "Thank you father", ar: "شكراً لك يا أبي" },
+          { letter: "D", en: "Will it rain tomorrow", ar: "هل ستمطر غداً؟" }
+        ],
+        ans: 0,
+        exp: "العبارة الأنسب لإظهار الفرح والحماس المباشر (express delight) هي 'هذا رائع' (That's great)."
+      },
+      {
+        num: 59, cat: "وظائف لغوية",
+        en: "Mat: John, are you going to the bookshop?\nJohn: Yes, Mat. ______ (to request)",
+        ar: "مات: جون، هل أنت ذاهب إلى المكتبة؟ جون: نعم يا مات. ______ (للطلب)",
+        opts: [
+          { letter: "A", en: "Can you buy me a dictionary?", ar: "هل يمكنك أن تشتري لي قاموساً؟" },
+          { letter: "B", en: "Can I buy you something?", ar: "هل يمكنني أن أشتري لك شيئاً؟" },
+          { letter: "C", en: "Can you join me?", ar: "هل يمكنك الانضمام إلي؟" },
+          { letter: "D", en: "It's not open yet", ar: "إنها ليست مفتوحة بعد" }
+        ],
+        ans: 0,
+        exp: "بما أن جون ذاهب إلى المكتبة، فإن صياغة 'الطلب' (request) تكون: 'هل يمكنك أن تشتري لي قاموساً؟'."
+      },
+      {
+        num: 60, cat: "وظائف لغوية",
+        en: "Rainy: Why are you so angry with me, Rose?\nRose: _____ (to accuse)",
+        ar: "ريني: لماذا أنتِ غاضبة مني هكذا يا روز؟ روز: _____ (لتوجيه الاتهام)",
+        opts: [
+          { letter: "A", en: "I'm not", ar: "لستُ غاضبة" },
+          { letter: "B", en: "You gossiped me", ar: "لقد اغتبتني / تكلمتِ عني بالسوء" },
+          { letter: "C", en: "I don't want to talk to you", ar: "لا أريد التحدث إليكِ" },
+          { letter: "D", en: "I don't know", ar: "لا أعرف" }
+        ],
+        ans: 1,
+        exp: "عبارة 'لقد اغتبتني' (You gossiped me) هي الوحيدة التي تحمل معنى 'الاتهام' (accuse) بفعل مسيء يبرر الغضب."
+      },
+      {
+        num: 61, cat: "قواعد",
+        en: "You don't know where Karen is, _____?",
+        ar: "أنت لا تعرف أين كارين، _____؟",
+        opts: [
+          { letter: "A", en: "Don't you?", ar: "أليس كذلك؟ (منفي)" },
+          { letter: "B", en: "Do you?", ar: "أليس كذلك؟ (مثبت)" },
+          { letter: "C", en: "Is she?", ar: "أهي كذلك؟" },
+          { letter: "D", en: "You?", ar: "أنت؟" }
+        ],
+        ans: 1,
+        exp: "في السؤال الذيلي (Tag Question)، إذا كانت الجملة الأساسية منفية (You don't know)، يكون السؤال الذيلي مثبتاً بنفس الفعل المساعد: 'Do you?'."
+      },
+      {
+        num: 62, cat: "قواعد (الجمع الشاذ)",
+        en: "Which is the plural form of \"deer\"?",
+        ar: "ما هي صيغة الجمع لكلمة «غزال» (deer)؟",
+        opts: [
+          { letter: "A", en: "Deers", ar: "صيغة خاطئة" },
+          { letter: "B", en: "Deeren", ar: "صيغة خاطئة" },
+          { letter: "C", en: "Deer", ar: "غزلان (نفس المفرد)" },
+          { letter: "D", en: "Deeress", ar: "صيغة خاطئة" }
+        ],
+        ans: 2,
+        exp: "كلمة 'deer' (غزال) من الأسماء الشاذة في الإنجليزية التي تتطابق فيها صيغة الجمع مع المفرد دون أي إضافة."
+      },
+      {
+        num: 63, cat: "قواعد (الجمع الشاذ)",
+        en: "What is the plural form of bacterium?",
+        ar: "ما هي صيغة الجمع لكلمة «بكتيريا مفردة» (bacterium)؟",
+        opts: [
+          { letter: "A", en: "Bacteriums", ar: "صيغة خاطئة" },
+          { letter: "B", en: "Bacteria", ar: "بكتيريا (جمع)" },
+          { letter: "C", en: "Bacteries", ar: "صيغة خاطئة" },
+          { letter: "D", en: "Bacteras", ar: "صيغة خاطئة" }
+        ],
+        ans: 1,
+        exp: "الكلمات ذات الأصل اللاتيني المنتهية بـ (um) تُجمع بحذف (um) واستبدالها بحرف (a) لتصبح 'Bacteria'."
+      },
+      {
+        num: 64, cat: "قواعد (الجمع الشاذ)",
+        en: "The plural of criterion is:",
+        ar: "جمع كلمة «معيار» (criterion) هو:",
+        opts: [
+          { letter: "A", en: "Criterions", ar: "صيغة خاطئة" },
+          { letter: "B", en: "Criterias", ar: "صيغة خاطئة" },
+          { letter: "C", en: "Criteria", ar: "معايير" },
+          { letter: "D", en: "Criteri", ar: "صيغة خاطئة" }
+        ],
+        ans: 2,
+        exp: "الكلمات ذات الأصل اليوناني المنتهية بالمقطع (on) تُجمع بحذف (on) واستبدالها بحرف (a) لتصبح 'Criteria' (معايير)."
+      },
+      {
+        num: 65, cat: "قواعد (الجمع الشاذ)",
+        en: "Which is the plural form of sheep?",
+        ar: "ما هي صيغة الجمع لكلمة «خروف» (sheep)؟",
+        opts: [
+          { letter: "A", en: "Sheeps", ar: "صيغة خاطئة" },
+          { letter: "B", en: "Sheep", ar: "أغنام / خراف (نفس المفرد)" },
+          { letter: "C", en: "Sheepes", ar: "صيغة خاطئة" },
+          { letter: "D", en: "Sheepen", ar: "صيغة خاطئة" }
+        ],
+        ans: 1,
+        exp: "كلمة 'sheep' (خروف) اسم غير منتظم، وصيغة الجمع منها متطابقة تماماً مع المفرد 'Sheep'."
+      },
+      {
+        num: 66, cat: "قواعد (الجمع)",
+        en: "The plural form of hero is:",
+        ar: "صيغة الجمع لكلمة «بطل» (hero) هي:",
+        opts: [
+          { letter: "A", en: "Heros", ar: "صيغة خاطئة" },
+          { letter: "B", en: "Heroes", ar: "أبطال" },
+          { letter: "C", en: "Heroen", ar: "صيغة خاطئة" },
+          { letter: "D", en: "Hero", ar: "بطل (مفرد)" }
+        ],
+        ans: 1,
+        exp: "الأسماء التي تنتهي بحرف (o) يسبقه حرف ساكن (مثل r هنا)، تُجمع عادةً بإضافة (es) لتصبح 'Heroes'."
+      },
+      {
+        num: 67, cat: "قواعد (الجمع)",
+        en: "What is the plural form of half?",
+        ar: "ما هي صيغة الجمع لكلمة «نصف» (half)؟",
+        opts: [
+          { letter: "A", en: "Halfs", ar: "صيغة خاطئة" },
+          { letter: "B", en: "Halves", ar: "أنصاف" },
+          { letter: "C", en: "Halfen", ar: "صيغة خاطئة" },
+          { letter: "D", en: "Halfes", ar: "صيغة خاطئة" }
+        ],
+        ans: 1,
+        exp: "القاعدة العامة للأسماء المنتهية بحرف (f) هي قلب الـ (f) إلى (v) ثم إضافة (es) عند الجمع، لتصبح 'Halves'."
+      },
+      {
+        num: 68, cat: "قواعد (الجمع الشاذ)",
+        en: "Which is the correct plural of phenomenon?",
+        ar: "ما هو الجمع الصحيح لكلمة «ظاهرة» (phenomenon)؟",
+        opts: [
+          { letter: "A", en: "Phenomenons", ar: "صيغة خاطئة" },
+          { letter: "B", en: "Phenomenas", ar: "صيغة خاطئة" },
+          { letter: "C", en: "Phenomena", ar: "ظواهر" }
+        ],
+        ans: 2,
+        exp: "كلمة 'phenomenon' ذات أصل يوناني منتهٍ بـ (on)، وتُجمع بتحويل النهاية إلى (a) لتصبح 'Phenomena'."
+      },
+      {
+        num: 69, cat: "قواعد (الجمع الشاذ)",
+        en: "The plural form of axis is:",
+        ar: "صيغة الجمع لكلمة «محور» (axis) هي:",
+        opts: [
+          { letter: "A", en: "Axes", ar: "محاور" },
+          { letter: "B", en: "Axis", ar: "محور (مفرد)" },
+          { letter: "C", en: "Axises", ar: "صيغة خاطئة" },
+          { letter: "D", en: "Axen", ar: "صيغة خاطئة" }
+        ],
+        ans: 0,
+        exp: "الأسماء ذات الأصل اللاتيني أو اليوناني المنتهية بالمقطع (is) تُجمع بتحويل الـ (i) إلى (e)، لتصبح 'Axes'."
+      },
+      {
+        num: 70, cat: "وظائف لغوية",
+        en: "Angela: Lisa, are you free this evening?\nLisa: Yes.\nAngela: ______ (to invite)",
+        ar: "أنجيلا: ليزا، هل أنتِ متفرغة هذا المساء؟ ليزا: نعم. أنجيلا: ______ (للدعوة)",
+        opts: [
+          { letter: "A", en: "How about giving me a treat", ar: "ما رأيكِ أن تعزميني؟" },
+          { letter: "B", en: "I would like to invite you to my house", ar: "أود أن أدعوكِ إلى منزلي" },
+          { letter: "C", en: "Please invite me", ar: "من فضلكِ ادعيني" }
+        ],
+        ans: 1,
+        exp: "العبارة المباشرة والأكثر وضوحاً لتقديم 'دعوة' (invite) هي 'أود أن أدعوك إلى منزلي' (I would like to invite you to my house)."
+      },
+      {
+        num: 71, cat: "وظائف لغوية",
+        en: "Ann: I think health is more important than wealth.\n______ (to agree)",
+        ar: "آن: أعتقد أن الصحة أهم من الثروة. ______ (للموافقة بالرأي)",
+        opts: [
+          { letter: "A", en: "I don't think so", ar: "لا أعتقد ذلك" },
+          { letter: "B", en: "Are you sure?", ar: "هل أنتِ متأكدة؟" },
+          { letter: "C", en: "So do I", ar: "وأنا كذلك (أوافقكِ الرأي)" },
+          { letter: "D", en: "I prefer wealth to health", ar: "أفضل الثروة على الصحة" }
+        ],
+        ans: 2,
+        exp: "عبارة 'So do I' تعني (وأنا كذلك)، وهي الطريقة القياسية للموافقة (agree) على جملة مثبتة."
+      },
+      {
+        num: 72, cat: "وظائف لغوية",
+        en: "James: May I borrow your bicycle?\nLee: ______ (to decline)",
+        ar: "جيمس: هل يمكنني استعارة دراجتك؟ لي: ______ (للرفض المهذب)",
+        opts: [
+          { letter: "A", en: "Can you wait a while", ar: "هل يمكنك الانتظار قليلاً؟" },
+          { letter: "B", en: "I have lost my bicycle", ar: "لقد أضعت دراجتي" },
+          { letter: "C", en: "I'm sorry I can't lend it to you", ar: "آسف، لا أستطيع إعارتها لك" }
+        ],
+        ans: 2,
+        exp: "الطريقة المهذبة والمباشرة لـ 'الرفض' (decline) هي الاعتذار مع بيان عدم القدرة: 'I'm sorry I can't lend it to you'."
+      },
+      {
+        num: 73, cat: "وظائف لغوية",
+        en: "Sammy: I have collected 300 dollars so far.\nMrs. Smith: Oh, that's very good ______ (to encourage)",
+        ar: "سامي: لقد جمعت 300 دولار حتى الآن. السيدة سميث: أوه، هذا جيد جداً ______ (للتشجيع)",
+        opts: [
+          { letter: "A", en: "How did you do that?", ar: "كيف فعلت ذلك؟" },
+          { letter: "B", en: "What about the others", ar: "ماذا عن الآخرين؟" },
+          { letter: "C", en: "Keep it up", ar: "استمر على هذا المنوال / واصل تقدمك" },
+          { letter: "D", en: "That's a lot of money", ar: "هذا مبلغ كبير من المال" }
+        ],
+        ans: 2,
+        exp: "عبارة 'Keep it up' تعني (استمر على هذا المنوال)، وهي عبارة تشجيعية مثالية لدعمه على الاستمرار."
+      },
+      {
+        num: 74, cat: "وظائف لغوية",
+        en: "A: I'm sorry I'm late.\nCoach: ______ (to warn)",
+        ar: "أ: أنا آسف لتأخري. المدرب: ______ (للتحذير)",
+        opts: [
+          { letter: "A", en: "Please be early next time", ar: "يرجى الحضور مبكراً في المرة القادمة" },
+          { letter: "B", en: "If you're late again you will be dropped", ar: "إذا تأخرت مرة أخرى ستُستبعد من الفريق" }
+        ],
+        ans: 1,
+        exp: "التحذير (warn) يتضمن عادةً عاقبة أو نتيجة سلبية إذا تكرر الفعل، وهذا ما يوضحه الخيار B."
+      },
+      {
+        num: 75, cat: "وظائف لغوية",
+        en: "Salesgirl: Can I help you?\nJoyce: I bought this bottle of jam yesterday ______ (to complain)",
+        ar: "البائعة: هل يمكنني مساعدتكِ؟ جويس: اشتريتُ علبة المربى هذه بالأمس ______ (لتقديم شكوى)",
+        opts: [
+          { letter: "A", en: "I want to return it", ar: "أريد إرجاعها" },
+          { letter: "B", en: "There are maggots in it", ar: "يوجد فيها ديدان (فاسدة)" },
+          { letter: "C", en: "I want a refund", ar: "أريد استرداد نقودي" },
+          { letter: "D", en: "I want to see your manager", ar: "أريد رؤية مديركِ" }
+        ],
+        ans: 1,
+        exp: "جويس تتحدث إلى البائعة بغرض تقديم 'شكوى' (complain) حول علبة المربى ببيان العيب الموجود فيها (There are maggots in it)."
+      },
+      {
+        num: 76, cat: "وظائف لغوية",
+        en: "Munich: Why don't we buy some fireworks?\nSam: ______ (to discourage)",
+        ar: "ميونيخ: لِمَ لا نشتري بعض الألعاب النارية؟ سام: ______ (للتثبيط / عدم التشجيع)",
+        opts: [
+          { letter: "A", en: "You're wasting your money", ar: "أنت تهدر مالك" },
+          { letter: "B", en: "Definitely not", ar: "بالتأكيد لا" },
+          { letter: "C", en: "It depends", ar: "هذا يعتمد على الظروف" },
+          { letter: "D", en: "Go ahead", ar: "امضِ قدماً" }
+        ],
+        ans: 0,
+        exp: "المطلوب من سام هو التثبيط (discourage)، وذلك بتنبيهه إلى أن الأمر مضيعة للمال: 'You're wasting your money'."
+      },
+      {
+        num: 77, cat: "وظائف لغوية",
+        en: "Alex: City life is better than country life.\nDick: ______ (to disagree)",
+        ar: "أليكس: حياة المدينة أفضل من حياة الريف. ديك: ______ (للاختلاف بالرأي)",
+        opts: [
+          { letter: "A", en: "Why do you say that?", ar: "لماذا تقول ذلك؟" },
+          { letter: "B", en: "I don't think so", ar: "لا أعتقد ذلك" },
+          { letter: "C", en: "Are you sure?", ar: "هل أنت متأكد؟" },
+          { letter: "D", en: "I am of the same opinion", ar: "أنا من نفس الرأي" }
+        ],
+        ans: 1,
+        exp: "العبارة الأكثر مباشرة ووضوحاً للاختلاف بالرأي بأدب (disagree) هي 'لا أعتقد ذلك' (I don't think so)."
+      },
+      {
+        num: 78, cat: "وظائف لغوية",
+        en: "Silva: Angelina, you have won the first prize.\nAngelina: Oh really? ______ (to express delight)",
+        ar: "سيلفا: أنجلينا، لقد فزتِ بالجائزة الأولى. أنجلينا: أوه حقاً؟ ______ (للتعبير عن السرور)",
+        opts: [
+          { letter: "A", en: "I could have done better", ar: "كان بإمكاني تقديم أداء أفضل" },
+          { letter: "B", en: "I'm so happy", ar: "أنا سعيدة جداً!" },
+          { letter: "C", en: "Where can I get this prize?", ar: "أين يمكنني استلام هذه الجائزة؟" },
+          { letter: "D", en: "Are you sure?", ar: "هل أنتِ متأكدة؟" }
+        ],
+        ans: 1,
+        exp: "العبارة التي تعبر عن الفرح والسعادة (express delight) عند سماع خبر الفوز هي 'أنا سعيدة جداً' (I'm so happy)."
+      },
+      {
+        num: 79, cat: "وظائف لغوية",
+        en: "Andy: I failed my math test again this month.\nSan: ______ (to advise)",
+        ar: "آندي: لقد رسبتُ في اختبار الرياضيات مرة أخرى هذا الشهر. سان: ______ (لتقديم النصيحة)",
+        opts: [
+          { letter: "A", en: "You had better go for math tuition", ar: "من الأفضل أن تأخذ دروساً إضافية في الرياضيات" },
+          { letter: "B", en: "You should have asked me to help you", ar: "كان يجب أن تطلب مني مساعدتك" },
+          { letter: "C", en: "Try again", ar: "حاول مرة أخرى" },
+          { letter: "D", en: "Don't worry", ar: "لا تقلق" }
+        ],
+        ans: 0,
+        exp: "استخدام صيغة 'had better' (من الأفضل أن) يُعد من الأساليب القياسية القوية لتقديم 'النصيحة' (advise)."
+      },
+      {
+        num: 80, cat: "وظائف لغوية",
+        en: "Anne: Would you like to play a game of chess?\nJune: ______ (to accept)",
+        ar: "آن: هل تودين لعب جولة من الشطرنج؟ جون: ______ (لقبول الدعوة)",
+        opts: [
+          { letter: "A", en: "I'm not free", ar: "لستُ متفرغة" },
+          { letter: "B", en: "I'd prefer tennis", ar: "أفضل التنس" },
+          { letter: "C", en: "I'd love to", ar: "أود ذلك بكل سرور" },
+          { letter: "D", en: "It's boring", ar: "إنها مملة" }
+        ],
+        ans: 2,
+        exp: "الطريقة الطبيعية والمهذبة لقبول دعوة (accept) تبدأ بـ 'Would you like' هي الرد بـ 'I'd love to'."
+      },
+      {
+        num: 81, cat: "محادثات ومفردات",
+        en: "Tim: Well, it is only Monday, why don't you get some sport after school tutoring tomorrow?\nHenry: I have to ______ first, I guess.",
+        ar: "تيم: حسناً، اليوم هو الإثنين فقط، لِمَ لا تمارس بعض الرياضة بعد دروس التقوية غداً؟ هنري: أعتقد أنه يجب عليّ ______ أولاً.",
+        opts: [
+          { letter: "A", en: "Sign up for it", ar: "التسجيل فيها" },
+          { letter: "B", en: "Feel great", ar: "الشعور بالروعة" },
+          { letter: "C", en: "Tell her about it", ar: "إخبارها عن الأمر" },
+          { letter: "D", en: "Sit in the shade", ar: "الجلوس في الظل" }
+        ],
+        ans: 0,
+        exp: "الخطوة المنطقية للالتحاق بنشاط أو درس رياضي هي 'التسجيل فيه' أولاً (Sign up for it)."
+      },
+      {
+        num: 82, cat: "قواعد",
+        en: "The results of the experiment are correct ______ others say.",
+        ar: "نتائج التجربة صحيحة ______ يقول الآخرون.",
+        opts: [
+          { letter: "A", en: "So that", ar: "لكي" },
+          { letter: "B", en: "Whatever", ar: "مهما / أياً كان ما" },
+          { letter: "C", en: "Whenever", ar: "كلما / متى ما" },
+          { letter: "D", en: "Despite", ar: "بالرغم من" }
+        ],
+        ans: 1,
+        exp: "الجملة تهدف إلى إثبات صحة النتائج بغض النظر عن آراء الآخرين، والكلمة المناسبة هي 'Whatever' (مهما يقول الآخرون)."
+      },
+      {
+        num: 83, cat: "قواعد",
+        en: "I have fever ______ I am feeling cold.",
+        ar: "لديّ حمى (ارتفاع حرارة) ______ أشعر بالبرد.",
+        opts: [
+          { letter: "A", en: "Where", ar: "حيث" },
+          { letter: "B", en: "And", ar: "و (حرف عطف للإضافة)" },
+          { letter: "C", en: "But", ar: "ولكن" },
+          { letter: "D", en: "Even though", ar: "بالرغم من أن" }
+        ],
+        ans: 1,
+        exp: "الجملة تصف عرضين مترافقين لحالة مرضية (الحمى والشعور بالبرد)، وحرف العطف المناسب للربط بينهما هو 'and'."
+      },
+      {
+        num: 84, cat: "قواعد",
+        en: "That young man ______ play football.",
+        ar: "ذلك الشاب ______ يلعب كرة القدم.",
+        opts: [
+          { letter: "A", en: "Not", ar: "لا (بدون فعل مساعد)" },
+          { letter: "B", en: "Never", ar: "أبداً (تتطلب plays)" },
+          { letter: "C", en: "Is not", ar: "ليس (تتطلب playing)" },
+          { letter: "D", en: "Does not", ar: "لا (نفي المضارع البسيط للمفرد)" }
+        ],
+        ans: 3,
+        exp: "لنفي فعل مجرد في زمن المضارع البسيط (play) مع فاعل مفرد غائب (That young man)، نستخدم الفعل المساعد 'does not'."
+      },
+      {
+        num: 85, cat: "محادثات ومفردات",
+        en: "Ali: Hi, oh here comes the waiter. It looks like we're going to get some after all.\nMaria: Good, I'm ______",
+        ar: "علي: مرحباً، ها قد أتى النادل. يبدو أننا سنحصل على بعض الطعام أخيراً. ماريا: جيد، أنا ______",
+        opts: [
+          { letter: "A", en: "Eating", ar: "آكل" },
+          { letter: "B", en: "Starving", ar: "أتضور جوعاً (جائعة جداً)" },
+          { letter: "C", en: "Shouting", ar: "أصرخ" },
+          { letter: "D", en: "Playing", ar: "ألعب" }
+        ],
+        ans: 1,
+        exp: "الموقف يدور حول انتظار الطعام في مطعم، والكلمة الأنسب لوصف حالة شخص ينتظر الطعام بشوق هي 'starving' (أتضور جوعاً)."
+      },
+      {
+        num: 86, cat: "محادثات",
+        en: "Two: It's their anniversary.\nOne: That's great. Well you better get going. You don't want to be ______",
+        ar: "الثاني: إنها ذكرى زواجهما السنوية. الأول: هذا رائع. حسناً من الأفضل أن تنطلق الآن، فأنت لا تريد أن تكون ______",
+        opts: [
+          { letter: "A", en: "Angry", ar: "غاضباً" },
+          { letter: "B", en: "Speed", ar: "سرعة" },
+          { letter: "C", en: "Late", ar: "متأخراً" }
+        ],
+        ans: 2,
+        exp: "السبب المنطقي للاستعجال والذهاب فوراً هو عدم الرغبة في التأخر عن المناسبة، لذا الكلمة المناسبة هي 'late' (متأخراً)."
+      },
+      {
+        num: 87, cat: "وظائف لغوية",
+        en: "Ronnie: Our team played so badly, especially I.\nMatt: It's all your fault. You have let the team down.",
+        ar: "روني: لعب فريقنا بشكل سيئ للغاية، وخاصة أنا. مات: إنه خطؤك بالكامل. لقد خذلت الفريق.",
+        opts: [
+          { letter: "A", en: "To protest", ar: "للاحتجاج" },
+          { letter: "B", en: "To warn", ar: "للتحذير" },
+          { letter: "C", en: "To advise", ar: "للنصح" },
+          { letter: "D", en: "To blame", ar: "للوم وإلقاء اللوم" }
+        ],
+        ans: 3,
+        exp: "قول مات 'إنه خطؤك بالكامل' (It's all your fault) يمثل بوضوح أسلوب 'اللوم' (to blame)."
+      },
+      {
+        num: 88, cat: "قواعد",
+        en: "People ______ work in TV programming tend to be young.",
+        ar: "الأشخاص ______ يعملون في البرامج التلفزيونية يميلون إلى أن يكونوا شباباً.",
+        opts: [
+          { letter: "A", en: "Who", ar: "الذين (للفاعل العاقل)" },
+          { letter: "B", en: "Whose", ar: "الذين (للملكية)" },
+          { letter: "C", en: "Whom", ar: "الذين (للمفعول به)" },
+          { letter: "D", en: "Where", ar: "حيث (للمكان)" }
+        ],
+        ans: 0,
+        exp: "نحتاج هنا إلى اسم موصول يعود على فاعل عاقل (People) ويليه فعل رئيسي (work)، والاختيار الصحيح هو 'who'."
+      },
+      {
+        num: 89, cat: "قواعد",
+        en: "Jason: .................... do you eat at this cafe?",
+        ar: "جيسون: .................... تأكل في هذا المقهى؟",
+        opts: [
+          { letter: "A", en: "How much", ar: "كم الكمية / السعر" },
+          { letter: "B", en: "How many", ar: "كم العدد" },
+          { letter: "C", en: "How long", ar: "كم المدة" },
+          { letter: "D", en: "How often", ar: "كم مرة (للتكرار)" }
+        ],
+        ans: 3,
+        exp: "أداة الاستفهام التي تسأل عن التكرار أو عدد مرات القيام بالفعل هي 'How often'."
+      },
+      {
+        num: 90, cat: "قواعد",
+        en: "In .................... the crime rate has begun to drop due to neighborhood watch programs.",
+        ar: "في .................... بدأ معدل الجريمة في الانخفاض بفضل برامج مراقبة الأحياء.",
+        opts: [
+          { letter: "A", en: "The past few years", ar: "السنوات القليلة الماضية" },
+          { letter: "B", en: "A few years ago", ar: "منذ بضع سنوات (تأتي مع الماضي البسيط)" },
+          { letter: "C", en: "Few years", ar: "سنوات قليلة" },
+          { letter: "D", en: "A few years since", ar: "تركيب خاطئ" }
+        ],
+        ans: 0,
+        exp: "الجملة في زمن المضارع التام (has begun) وتتحدث عن فترة ممتدة من الماضي القريب حتى الآن، لذا نستخدم 'In the past few years'."
+      },
+      {
+        num: 91, cat: "قواعد",
+        en: "Now a new way on tooth cleaning, different in formula and effect, .................... in the special film-removing dentifrice.",
+        ar: "الآن طريقة جديدة لتنظيف الأسنان، مختلفة في التركيبة والتأثير، .................... في معجون الأسنان الخاص المزيل للطبقة الرقيقة.",
+        opts: [
+          { letter: "A", en: "Embodies", ar: "يجسد (مبني للمعلوم)" },
+          { letter: "B", en: "Is embodied", ar: "مُجسَّدة / متمثلة (مبني للمجهول)" },
+          { letter: "C", en: "Had embodied", ar: "ماضي تام" },
+          { letter: "D", en: "Will be embodying", ar: "مستقبل مستمر" }
+        ],
+        ans: 1,
+        exp: "الفاعل (a new way) مفرد والجملة مبنية للمجهول في الزمن الحاضر (Now)، فالصيغة الصحيحة للمضارع البسيط المبني للمجهول هي 'Is embodied'."
+      },
+      {
+        num: 92, cat: "قواعد",
+        en: "Intelligent life on other planets, while remaining an intriguing possibility, .................... yet to be discovered.",
+        ar: "الحياة الذكية على الكواكب الأخرى، بينما تظل احتمالاً مثيراً للاهتمام، .................... لم تُكتشف بعد.",
+        opts: [
+          { letter: "A", en: "Has", ar: "تزال (للمفرد: has yet to be)" },
+          { letter: "B", en: "Have", ar: "للجمع" },
+          { letter: "C", en: "Has not", ar: "نفي مكرر مع yet to be" },
+          { letter: "D", en: "Has been", ar: "صيغة غير متوافقة مع yet to be" }
+        ],
+        ans: 0,
+        exp: "الفاعل هو 'Intelligent life' (مفرد غير معدود)، والتعبير القياسي 'has yet to be discovered' يعني 'لم تُكتشف بعد'."
+      },
+      {
+        num: 93, cat: "قواعد",
+        en: "Yeast is an organic catalyst .................... known to prehistoric humanity.",
+        ar: "الخميرة هي محفز عضوي .................... معروفاً للبشرية في عصور ما قبل التاريخ.",
+        opts: [
+          { letter: "A", en: "was", ar: "كان (بدون ضمير وصل)" },
+          { letter: "B", en: "which it", ar: "تركيب خاطئ" },
+          { letter: "C", en: "which was", ar: "الذي كان" },
+          { letter: "D", en: "which", ar: "الذي (بدون فعل مساعد)" }
+        ],
+        ans: 2,
+        exp: "الجملة بحاجة إلى ضمير وصل لغير العاقل للربط (which) وفعل مساعد لوصف حالة في الماضي المفرد (was): 'which was'."
+      },
+      {
+        num: 94, cat: "قواعد",
+        en: "Initially elected as a labor leader, Jimmy Hoffa .................... mysteriously.",
+        ar: "بعد أن انتُخب في البداية كزعيم عمالي، جيمي هوفا .................... في ظروف غامضة.",
+        opts: [
+          { letter: "A", en: "Vanishing", ar: "مختفٍ" },
+          { letter: "B", en: "Vanishes", ar: "يختفي (مضارع)" },
+          { letter: "C", en: "Vanished", ar: "اختفى (ماضي بسيط)" },
+          { letter: "D", en: "Who vanished", ar: "الذي اختفى (تترك الجملة بلا فعل رئيسي)" }
+        ],
+        ans: 2,
+        exp: "الجملة تسرد حدثاً تاريخياً وقع وانتهى في الماضي، لذلك يجب استخدام الفعل الرئيسي في صيغة الماضي البسيط 'Vanished'."
+      },
+      {
+        num: 95, cat: "قواعد",
+        en: "In recent months, the final mapping of the human genome .................... the range of medical treatment and cures available to those suffering from various diseases.",
+        ar: "في الأشهر الأخيرة، رسم الخريطة النهائية للجينوم البشري .................... نطاق العلاج الطبي والأدوية المتاحة لمن يعانون من أمراض مختلفة.",
+        opts: [
+          { letter: "A", en: "Will have extended", ar: "مستقبل تام" },
+          { letter: "B", en: "Will extend", ar: "مستقبل بسيط" },
+          { letter: "C", en: "Extends", ar: "مضارع بسيط" },
+          { letter: "D", en: "Has extended", ar: "قد وسّعَ (مضارع تام)" }
+        ],
+        ans: 3,
+        exp: "تبدأ الجملة بعبارة 'In recent months' (في الأشهر الأخيرة)، وهي دلالة على المضارع التام (Has + P.P) لأن الفاعل مفرد: 'Has extended'."
+      },
+      {
+        num: 96, cat: "قواعد",
+        en: "Sugar intake, particularly that of refined sugar, .................... curtailed by most overweight people wishing to lessen their corpulence.",
+        ar: "استهلاك السكر، وخاصة السكر المكرر، .................... تقليله من قبل معظم الأشخاص الذين يعانون من زيادة الوزن والراغبين في تقليل بدانتهم.",
+        opts: [
+          { letter: "A", en: "Must being", ar: "تركيب خاطئ" },
+          { letter: "B", en: "Which must", ar: "تركيب ناقص" },
+          { letter: "C", en: "Must be", ar: "يجب أن يُقلل (مبني للمجهول)" },
+          { letter: "D", en: "Must", ar: "يجب (مبني للمعلوم)" }
+        ],
+        ans: 2,
+        exp: "الجملة مبنية للمجهول (وجود by + الفاعل)، وبعد الفعل الناقص Must نضع 'be' ثم التصريف الثالث 'curtailed': 'Must be'."
+      },
+      {
+        num: 97, cat: "قواعد وأمثال",
+        en: "Money .................... on trees!",
+        ar: "المال .................... على الأشجار!",
+        opts: [
+          { letter: "A", en: "Didn't grow", ar: "لم ينمُ (ماضي)" },
+          { letter: "B", en: "Doesn't grow", ar: "لا ينمو (مضارع بسيط للمفرد)" },
+          { letter: "C", en: "Isn't growing", ar: "لا ينمو الآن (مستمر)" },
+          { letter: "D", en: "Don't grow", ar: "لا ينمو (للجمع)" }
+        ],
+        ans: 1,
+        exp: "هذا مثل إنجليزي وحقيقة عامة، والحقائق العامة تُصاغ في المضارع البسيط، وكلمة 'Money' غير معدودة تُعامل معاملة المفرد: 'Doesn't grow'."
+      },
+      {
+        num: 98, cat: "قواعد",
+        en: "A new hotel .................... in the center of the town.",
+        ar: "فندق جديد .................... في وسط المدينة.",
+        opts: [
+          { letter: "A", en: "Is built", ar: "مبني" },
+          { letter: "B", en: "Is building", ar: "يبني (مبني للمعلوم)" },
+          { letter: "C", en: "Built", ar: "بنى" },
+          { letter: "D", en: "Is being built", ar: "يتم بناؤه حالياً (مضارع مستمر مبني للمجهول)" }
+        ],
+        ans: 3,
+        exp: "الجملة مبنية للمجهول لأن الفندق يقع عليه فعل البناء، وصيغة المضارع المستمر المبني للمجهول هي: 'Is being built'."
+      },
+      {
+        num: 99, cat: "قواعد",
+        en: "Jane: What .................... about?\nMary: My summer holidays, I wish I was still lying on the beach.",
+        ar: "جين: فيمَ ....................؟ ماري: في عطلتي الصيفية، أتمنى لو كنتُ لا أزال مستلقية على الشاطئ.",
+        opts: [
+          { letter: "A", en: "Do you think", ar: "تفكرين (مضارع بسيط)" },
+          { letter: "B", en: "Are you thinking", ar: "تفكرين الآن (مضارع مستمر)" },
+          { letter: "C", en: "You thinking", ar: "تركيب ناقص" }
+        ],
+        ans: 1,
+        exp: "ماري تجيب عما يدور في ذهنها في هذه اللحظة الحالية، لذا يُصاغ السؤال في زمن المضارع المستمر: 'What are you thinking about?'."
+      },
+      {
+        num: 100, cat: "قواعد",
+        en: "I ------------ scanning my computer before I started writing any CV again.",
+        ar: "أنا ------------ فحص حاسوبي قبل أن أبدأ بكتابة أي سيرة ذاتية مرة أخرى.",
+        opts: [
+          { letter: "A", en: "Have finished", ar: "أنهيتُ (مضارع تام)" },
+          { letter: "B", en: "Finished", ar: "أنهيتُ (ماضي بسيط)" },
+          { letter: "C", en: "Finish", ar: "أنهي (مضارع بسيط)" },
+          { letter: "D", en: "Finishing", ar: "منهٍ (اسم فاعل)" }
+        ],
+        ans: 1,
+        exp: "الحدث وقع وانتهى في الماضي قبل فعل ماضٍ آخر (before I started)، لذا نستخدم الماضي البسيط 'Finished' (ويأتي بعده الفعل بصيغة ing: scanning)."
+      }
+    ];
+
+    const STORAGE_KEY = 'iraqi_national_quiz_abdulghaffar_v1';
+
+    // Application State
+    let state = {
+      currentIndex: 0, // Index within QUIZ_DATA (0 to 98)
+      answers: {},     // Map of question.num -> selected option index
+      showTranslations: true,
+      filter: 'all'    // 'all' | 'unanswered' | 'wrong'
+    };
+
+    // Load saved state from localStorage
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.currentIndex = typeof parsed.currentIndex === 'number' ? Math.max(0, Math.min(QUIZ_DATA.length - 1, parsed.currentIndex)) : 0;
+            state.answers = parsed.answers && typeof parsed.answers === 'object' ? parsed.answers : {};
+            state.showTranslations = typeof parsed.showTranslations === 'boolean' ? parsed.showTranslations : true;
+          }
+        }
+      } catch (e) {
+        console.error('Error loading progress:', e);
+      }
+    }
+
+    // Save state to localStorage
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          currentIndex: state.currentIndex,
+          answers: state.answers,
+          showTranslations: state.showTranslations
+        }));
+      } catch (e) {
+        console.error('Error saving progress:', e);
+      }
+    }
+
+    // Compute filtered list of indices into QUIZ_DATA
+    function getFilteredIndices() {
+      const indices = [];
+      for (let i = 0; i < QUIZ_DATA.length; i++) {
+        const q = QUIZ_DATA[i];
+        const userAns = state.answers[q.num];
+        if (state.filter === 'all') {
+          indices.push(i);
+        } else if (state.filter === 'unanswered') {
+          if (userAns === undefined) indices.push(i);
+        } else if (state.filter === 'wrong') {
+          if (userAns !== undefined && userAns !== q.ans) indices.push(i);
+        }
+      }
+      return indices;
+    }
+
+    // Update top statistics and counts
+    function updateStats() {
+      const total = QUIZ_DATA.length;
+      let answeredCount = 0;
+      let correctCount = 0;
+      let wrongCount = 0;
+
+      for (const q of QUIZ_DATA) {
+        const ans = state.answers[q.num];
+        if (ans !== undefined) {
+          answeredCount++;
+          if (ans === q.ans) correctCount++;
+          else wrongCount++;
+        }
+      }
+
+      const unansweredCount = total - answeredCount;
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+      const completionPercent = Math.round((answeredCount / total) * 100);
+
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-answered').textContent = `${answeredCount} / ${total}`;
+      document.getElementById('stat-correct').textContent = correctCount;
+      document.getElementById('stat-wrong').textContent = wrongCount;
+      document.getElementById('stat-percent').textContent = `${accuracy}%`;
+
+      document.getElementById('count-unanswered').textContent = unansweredCount;
+      document.getElementById('count-wrong').textContent = wrongCount;
+
+      document.getElementById('progress-bar-fill').style.width = `${Math.max(2, completionPercent)}%`;
+    }
+
+    // Render current question card
+    function renderQuiz() {
+      updateStats();
+
+      // Update translation button state
+      const transLabel = document.getElementById('toggle-trans-label');
+      transLabel.textContent = state.showTranslations ? 'إخفاء الترجمة' : 'إظهار الترجمة';
+
+      const filteredIndices = getFilteredIndices();
+      const quizCard = document.getElementById('quiz-card');
+      const emptyBox = document.getElementById('empty-filter-box');
+
+      if (filteredIndices.length === 0) {
+        quizCard.classList.add('hidden');
+        emptyBox.classList.remove('hidden');
+        if (state.filter === 'unanswered') {
+          document.getElementById('empty-filter-title').textContent = 'أحسنت! لقد أجبت على جميع الأسئلة';
+          document.getElementById('empty-filter-desc').textContent = 'لا توجد أي أسئلة متبقية بدون إجابة. يمكنك مراجعة أخطائك أو استعراض جميع الأسئلة.';
+        } else if (state.filter === 'wrong') {
+          document.getElementById('empty-filter-title').textContent = 'ممتاز! سجلّك خالٍ من الأخطاء';
+          document.getElementById('empty-filter-desc').textContent = 'لا توجد إجابات خاطئة مسجلة حالياً.';
+        }
+        return;
+      }
+
+      quizCard.classList.remove('hidden');
+      emptyBox.classList.add('hidden');
+
+      // Ensure currentIndex is inside filteredIndices
+      if (!filteredIndices.includes(state.currentIndex)) {
+        state.currentIndex = filteredIndices[0];
+        saveState();
+      }
+
+      const posInFiltered = filteredIndices.indexOf(state.currentIndex);
+      const q = QUIZ_DATA[state.currentIndex];
+      const userAns = state.answers[q.num];
+      const isAnswered = userAns !== undefined;
+
+      // Badges
+      document.getElementById('q-number-badge').textContent = `السؤال ${q.num}`;
+      document.getElementById('q-position-badge').textContent = `(${posInFiltered + 1} من ${filteredIndices.length})`;
+      document.getElementById('q-category-badge').textContent = q.cat;
+
+      // Question text (English + small Arabic translation directly below)
+      const qEnEl = document.getElementById('q-en-text');
+      qEnEl.innerHTML = q.en.replace(/\n/g, '<br>');
+
+      const qArEl = document.getElementById('q-ar-text');
+      qArEl.textContent = q.ar;
+      if (state.showTranslations) {
+        qArEl.classList.remove('hidden');
+      } else {
+        qArEl.classList.add('hidden');
+      }
+
+      // Options
+      const optsContainer = document.getElementById('options-container');
+      optsContainer.innerHTML = '';
+
+      q.opts.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+
+        // Base styling
+        let btnClasses = 'w-full rounded-2xl border-2 p-3.5 sm:p-4 transition-all duration-200 flex items-center justify-between gap-3 text-right ';
+
+        if (!isAnswered) {
+          btnClasses += 'bg-white border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 cursor-pointer active:scale-[0.99]';
+        } else {
+          btn.disabled = true;
+          if (idx === q.ans) {
+            btnClasses += 'bg-emerald-50 border-emerald-500 text-emerald-950 shadow-xs';
+          } else if (idx === userAns) {
+            btnClasses += 'bg-rose-50 border-rose-500 text-rose-950';
+          } else {
+            btnClasses += 'bg-slate-50/60 border-slate-200/70 opacity-65';
+          }
+        }
+        btn.className = btnClasses;
+
+        // Left/Right visual status icon
+        let statusIconHtml = '';
+        if (isAnswered) {
+          if (idx === q.ans) {
+            statusIconHtml = `
+              <span class="w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              </span>`;
+          } else if (idx === userAns) {
+            statusIconHtml = `
+              <span class="w-7 h-7 rounded-full bg-rose-500 text-white flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+              </span>`;
+          }
+        }
+
+        // Letter badge styling
+        let letterBg = 'bg-slate-100 text-slate-700 border-slate-200';
+        if (isAnswered) {
+          if (idx === q.ans) letterBg = 'bg-emerald-600 text-white border-emerald-600';
+          else if (idx === userAns) letterBg = 'bg-rose-600 text-white border-rose-600';
+        }
+
+        btn.innerHTML = `
+          <div class="flex items-start gap-3 flex-1 min-w-0">
+            <span class="en-text w-8 h-8 rounded-xl border ${letterBg} font-bold text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5">${opt.letter}</span>
+            <div class="flex-1 min-w-0">
+              <div class="en-text text-sm sm:text-base font-semibold text-slate-900 leading-snug break-words">${opt.en}</div>
+              <div class="ar-subtext translation-node text-[11.5px] sm:text-xs text-slate-500 font-medium mt-1 leading-snug ${state.showTranslations ? '' : 'hidden'}">${opt.ar}</div>
+            </div>
+          </div>
+          ${statusIconHtml}
+        `;
+
+        if (!isAnswered) {
+          btn.onclick = () => handleSelectOption(idx);
+        }
+
+        optsContainer.appendChild(btn);
+      });
+
+      // Explanation box
+      const expBox = document.getElementById('explanation-box');
+      if (isAnswered) {
+        document.getElementById('explanation-text').textContent = q.exp;
+        expBox.classList.remove('hidden');
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      // Prev / Next buttons
+      document.getElementById('prev-btn').disabled = posInFiltered <= 0;
+      document.getElementById('next-btn').disabled = posInFiltered >= filteredIndices.length - 1;
+    }
+
+    // Handle option selection
+    function handleSelectOption(optIdx) {
+      const q = QUIZ_DATA[state.currentIndex];
+      if (state.answers[q.num] !== undefined) return;
+      state.answers[q.num] = optIdx;
+      saveState();
+      renderQuiz();
+    }
+
+    // Navigate prev/next within filtered list
+    function navigate(step) {
+      const filteredIndices = getFilteredIndices();
+      const pos = filteredIndices.indexOf(state.currentIndex);
+      const nextPos = pos + step;
+      if (nextPos >= 0 && nextPos < filteredIndices.length) {
+        state.currentIndex = filteredIndices[nextPos];
+        saveState();
+        renderQuiz();
+      }
+    }
+
+    // Toggle Arabic translations visibility
+    function toggleTranslations() {
+      state.showTranslations = !state.showTranslations;
+      saveState();
+      renderQuiz();
+    }
+
+    // Filter tabs
+    function setFilter(newFilter) {
+      state.filter = newFilter;
+      ['all', 'unanswered', 'wrong'].forEach(f => {
+        const el = document.getElementById(`filter-${f}`);
+        if (f === newFilter) {
+          el.className = 'px-3 py-1.5 rounded-xl text-xs font-bold transition bg-indigo-600 text-white';
+        } else {
+          el.className = 'px-3 py-1.5 rounded-xl text-xs font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200';
+        }
+      });
+      renderQuiz();
+    }
+
+    // Question Grid Modal
+    function openGridModal() {
+      const container = document.getElementById('grid-pills-container');
+      container.innerHTML = '';
+
+      QUIZ_DATA.forEach((q, idx) => {
+        const userAns = state.answers[q.num];
+        const isCurrent = idx === state.currentIndex;
+
+        let pillClass = 'h-10 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center transition cursor-pointer border ';
+        if (isCurrent) {
+          pillClass += 'bg-indigo-600 text-white border-indigo-700 ring-2 ring-indigo-300';
+        } else if (userAns === undefined) {
+          pillClass += 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200';
+        } else if (userAns === q.ans) {
+          pillClass += 'bg-emerald-500 text-white border-emerald-600 hover:bg-emerald-600';
+        } else {
+          pillClass += 'bg-rose-500 text-white border-rose-600 hover:bg-rose-600';
+        }
+
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = pillClass;
+        pill.textContent = q.num;
+        pill.onclick = () => {
+          state.filter = 'all';
+          setFilter('all');
+          state.currentIndex = idx;
+          saveState();
+          renderQuiz();
+          closeGridModal();
+        };
+        container.appendChild(pill);
+      });
+
+      document.getElementById('grid-modal').classList.remove('hidden');
+    }
+
+    function closeGridModal() {
+      document.getElementById('grid-modal').classList.add('hidden');
+    }
+
+    // Reset Modal
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+
+    function confirmReset() {
+      state.answers = {};
+      state.currentIndex = 0;
+      state.filter = 'all';
+      saveState();
+      setFilter('all');
+      closeResetModal();
+    }
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('grid-modal').classList.contains('hidden') ||
+          !document.getElementById('reset-modal').classList.contains('hidden')) {
+        if (e.key === 'Escape') {
+          closeGridModal();
+          closeResetModal();
+        }
+        return;
+      }
+
+      if (e.key === 'ArrowLeft') {
+        navigate(1); // In RTL, left arrow goes next
+      } else if (e.key === 'ArrowRight') {
+        navigate(-1); // In RTL, right arrow goes prev
+      } else {
+        const keyMap = { 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+        const lower = e.key.toLowerCase();
+        if (lower in keyMap) {
+          const q = QUIZ_DATA[state.currentIndex];
+          if (q && keyMap[lower] < q.opts.length) {
+            handleSelectOption(keyMap[lower]);
+          }
+        }
+      }
+    });
+
+    // Initialize app on window load
+    window.addEventListener('load', () => {
+      loadState();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
