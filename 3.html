@@ -1,0 +1,3812 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>National English Examination — Interactive Assessment Platform</title>
+<style>
+  :root {
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --accent-soft: rgba(59, 130, 246, 0.14);
+    --bg-body: #0f172a;
+    --bg-surface: #1e293b;
+    --bg-surface-2: #273549;
+    --bg-sidebar: #162032;
+    --border: #334155;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --text-ar: #cbd5e1;
+    --color-correct: #10b981;
+    --color-correct-bg: rgba(16, 185, 129, 0.14);
+    --color-incorrect: #ef4444;
+    --color-incorrect-bg: rgba(239, 68, 68, 0.14);
+    --color-selected: #3b82f6;
+    --color-selected-bg: rgba(59, 130, 246, 0.16);
+    --color-unanswered: #64748b;
+    --color-review: #f59e0b;
+    --color-review-bg: rgba(245, 158, 11, 0.15);
+    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+    --radius: 14px;
+    --radius-sm: 9px;
+    --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    --topbar-h: 64px;
+  }
+
+  [data-theme="light"] {
+    --bg-body: #f1f5f9;
+    --bg-surface: #ffffff;
+    --bg-surface-2: #f8fafc;
+    --bg-sidebar: #ffffff;
+    --border: #cbd5e1;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --text-ar: #334155;
+    --shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.08);
+  }
+
+  [data-theme="midnight"] {
+    --bg-body: #060d1f;
+    --bg-surface: #0d1936;
+    --bg-surface-2: #13234a;
+    --bg-sidebar: #091229;
+    --border: #1e3a6e;
+    --text-main: #e2e8f0;
+    --text-muted: #8ea8d8;
+    --text-ar: #bfd2f2;
+    --shadow: 0 10px 28px -5px rgba(2, 6, 23, 0.55);
+  }
+
+  [data-theme="gray"] {
+    --bg-body: #18181b;
+    --bg-surface: #27272a;
+    --bg-surface-2: #323236;
+    --bg-sidebar: #202023;
+    --border: #3f3f46;
+    --text-main: #fafafa;
+    --text-muted: #a1a1aa;
+    --text-ar: #d4d4d8;
+    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+  }
+
+  [data-theme="amoled"] {
+    --bg-body: #000000;
+    --bg-surface: #0a0a0a;
+    --bg-surface-2: #141414;
+    --bg-sidebar: #050505;
+    --border: #262626;
+    --text-main: #ffffff;
+    --text-muted: #a3a3a3;
+    --text-ar: #d4d4d4;
+    --shadow: 0 0 0 1px #1f1f1f;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", "Segoe UI Tahoma", sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  /* Auto-Hiding Top Navigation Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0.7rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    backdrop-filter: blur(10px);
+    transform: translateY(0);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease, background-color 0.25s ease;
+  }
+
+  .topbar.topbar-hidden {
+    transform: translateY(-105%);
+    pointer-events: none;
+  }
+
+  /* Subtle floating trigger to restore topbar when hidden */
+  .topbar-reveal-pill {
+    position: fixed;
+    top: 0.55rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(-140%);
+    z-index: 42;
+    background: var(--bg-surface);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.32rem 0.85rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    transition: transform 0.28s ease, opacity 0.25s ease, border-color 0.2s ease;
+  }
+
+  .topbar-reveal-pill.visible {
+    transform: translateX(-50%) translateY(0);
+    opacity: 0.94;
+  }
+
+  .topbar-reveal-pill:hover {
+    border-color: var(--accent);
+    opacity: 1;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .brand-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px var(--accent-soft);
+  }
+
+  .brand-text h1 {
+    font-size: 1.03rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .brand-text span {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    display: block;
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.42rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-surface-2);
+    color: var(--text-main);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+  }
+
+  .btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+
+  .btn-icon-only {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  .btn-success {
+    background: var(--color-correct);
+    border-color: var(--color-correct);
+    color: #ffffff;
+  }
+
+  .btn-success:hover:not(:disabled) {
+    filter: brightness(1.06);
+  }
+
+  .btn-danger {
+    background: var(--color-incorrect-bg);
+    border-color: var(--color-incorrect);
+    color: var(--color-incorrect);
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    background: var(--color-incorrect);
+    color: #fff;
+  }
+
+  .btn-review-active {
+    background: var(--color-review-bg);
+    border-color: var(--color-review);
+    color: var(--color-review);
+  }
+
+  .btn-exam-active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .mobile-menu-btn {
+    display: none;
+  }
+
+  /* Layout Shell */
+  .app-shell {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    flex: 1;
+    max-width: 1540px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border);
+    padding: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    height: calc(100vh - var(--topbar-h));
+    position: sticky;
+    top: var(--topbar-h);
+    overflow-y: auto;
+    transition: top 0.3s ease, height 0.3s ease;
+  }
+
+  body.topbar-is-hidden .sidebar {
+    top: 0;
+    height: 100vh;
+  }
+
+  .sidebar-section-title {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .nav-tab {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.62rem 0.82rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-main);
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: left;
+  }
+
+  .nav-tab:hover {
+    background: var(--bg-surface-2);
+  }
+
+  .nav-tab.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .nav-tab-left {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .badge {
+    font-size: 0.73rem;
+    padding: 0.14rem 0.5rem;
+    border-radius: 999px;
+    background: var(--bg-surface-2);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    font-weight: 700;
+  }
+
+  .nav-tab.active .badge {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* Mini Progress in Sidebar */
+  .sidebar-progress {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.82rem;
+  }
+
+  .progress-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.79rem;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+  }
+
+  .progress-track {
+    height: 8px;
+    background: var(--bg-surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  /* Question Navigator Palette */
+  .palette-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.71rem;
+    color: var(--text-muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+  }
+
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.36rem;
+  }
+
+  .q-node {
+    position: relative;
+    height: 33px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    color: var(--text-muted);
+    font-size: 0.77rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    display: grid;
+    place-items: center;
+  }
+
+  .q-node:hover {
+    border-color: var(--accent);
+    color: var(--text-main);
+  }
+
+  .q-node.current {
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .q-node.exam-picked {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--text-main);
+  }
+
+  .q-node.correct {
+    background: var(--color-correct-bg);
+    border-color: var(--color-correct);
+    color: var(--color-correct);
+  }
+
+  .q-node.incorrect {
+    background: var(--color-incorrect-bg);
+    border-color: var(--color-incorrect);
+    color: var(--color-incorrect);
+  }
+
+  .q-node.marked::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-review);
+  }
+
+  /* Main Workspace */
+  .main-content {
+    padding: 1.3rem 1.45rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    min-width: 0;
+    position: relative;
+  }
+
+  /* Exam Mode Banner */
+  .exam-mode-banner {
+    background: var(--bg-surface);
+    border: 1.5px solid var(--accent);
+    border-left: 5px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 0.9rem 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    box-shadow: var(--shadow);
+  }
+
+  .exam-banner-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .exam-banner-title {
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .exam-banner-sub {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* Search & Filter Toolbar */
+  .toolbar {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.8rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.7rem;
+    box-shadow: var(--shadow);
+  }
+
+  .search-box {
+    position: relative;
+    flex: 1 1 240px;
+  }
+
+  .search-box svg {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 0.52rem 0.85rem 0.52rem 2.3rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-surface-2);
+    color: var(--text-main);
+    font-size: 0.86rem;
+    outline: none;
+    transition: var(--transition);
+  }
+
+  .search-input:focus {
+    border-color: var(--accent);
+  }
+
+  .toolbar-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .select-control {
+    padding: 0.5rem 0.72rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-surface-2);
+    color: var(--text-main);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+  }
+
+  /* Question Card */
+  .question-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.45rem;
+    box-shadow: var(--shadow);
+    animation: fadeIn 0.24s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    padding-bottom: 0.95rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.15rem;
+  }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .q-number-pill {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.84rem;
+    padding: 0.26rem 0.72rem;
+    border-radius: 999px;
+  }
+
+  .status-pill {
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 0.22rem 0.62rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+  }
+
+  .status-pill.unanswered {
+    background: var(--bg-surface-2);
+    color: var(--color-unanswered);
+  }
+
+  .status-pill.exam-recorded {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .status-pill.correct {
+    background: var(--color-correct-bg);
+    border-color: var(--color-correct);
+    color: var(--color-correct);
+  }
+
+  .status-pill.incorrect {
+    background: var(--color-incorrect-bg);
+    border-color: var(--color-incorrect);
+    color: var(--color-incorrect);
+  }
+
+  /* Sentence-by-sentence Bilingual Question Prompt with Small Translation */
+  .q-bilingual-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-bottom: 1.25rem;
+    background: var(--bg-surface-2);
+    padding: 0.95rem 1.05rem;
+    border-radius: var(--radius-sm);
+    border-left: 3.5px solid var(--accent);
+  }
+
+  .sentence-pair {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+  }
+
+  .sentence-pair + .sentence-pair {
+    padding-top: 0.45rem;
+    border-top: 1px dashed var(--border);
+  }
+
+  .sentence-en {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.5;
+  }
+
+  .sentence-ar-small {
+    direction: rtl;
+    text-align: right;
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  .hide-translations .sentence-ar-small,
+  .hide-translations .opt-ar-small {
+    display: none;
+  }
+
+  /* Options with Small Translation Under Each Choice */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .option-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    text-align: left;
+    padding: 0.82rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    background: var(--bg-surface-2);
+    color: var(--text-main);
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .option-item:hover:not(.locked) {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .option-item.selected {
+    border-color: var(--color-selected);
+    background: var(--color-selected-bg);
+    box-shadow: 0 0 0 1px var(--color-selected);
+  }
+
+  .option-item.correct-opt {
+    border-color: var(--color-correct);
+    background: var(--color-correct-bg);
+  }
+
+  .option-item.incorrect-opt {
+    border-color: var(--color-incorrect);
+    background: var(--color-incorrect-bg);
+  }
+
+  .option-item.locked {
+    cursor: default;
+  }
+
+  .opt-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.78rem;
+    flex: 1;
+  }
+
+  .opt-letter {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 0.84rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .option-item.selected .opt-letter {
+    background: var(--color-selected);
+    border-color: var(--color-selected);
+    color: #fff;
+  }
+
+  .option-item.correct-opt .opt-letter {
+    background: var(--color-correct);
+    border-color: var(--color-correct);
+    color: #fff;
+  }
+
+  .option-item.incorrect-opt .opt-letter {
+    background: var(--color-incorrect);
+    border-color: var(--color-incorrect);
+    color: #fff;
+  }
+
+  .opt-text-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.14rem;
+    width: 100%;
+  }
+
+  .opt-en {
+    font-weight: 600;
+    font-size: 0.96rem;
+    line-height: 1.4;
+  }
+
+  .opt-ar-small {
+    direction: rtl;
+    text-align: right;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    line-height: 1.35;
+  }
+
+  .opt-tag {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  /* Feedback Banner */
+  .feedback-banner {
+    padding: 0.82rem 1rem;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .feedback-banner.is-correct {
+    background: var(--color-correct-bg);
+    border: 1px solid var(--color-correct);
+    color: var(--color-correct);
+  }
+
+  .feedback-banner.is-incorrect {
+    background: var(--color-incorrect-bg);
+    border: 1px solid var(--color-incorrect);
+    color: var(--color-incorrect);
+  }
+
+  /* Card Footer Controls */
+  .q-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .nav-group {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  /* Floating Navigation Arrows & Scroll-to-Top Arrow */
+  .floating-arrows-bar {
+    position: fixed;
+    bottom: 1.35rem;
+    right: 1.35rem;
+    z-index: 38;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    padding: 0.42rem 0.55rem;
+    border-radius: 999px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+  }
+
+  .float-arrow-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--bg-surface-2);
+    color: var(--text-main);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .float-arrow-btn:hover:not(:disabled) {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+
+  .float-arrow-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .float-counter {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    padding: 0 0.35rem;
+    user-select: none;
+  }
+
+  /* Detailed Explanation Box */
+  .explanation-panel {
+    margin-top: 1.3rem;
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-sm);
+    padding: 1.2rem;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .exp-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .exp-header h3 {
+    font-size: 0.98rem;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .exp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+    gap: 0.8rem;
+  }
+
+  .exp-block {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.82rem 0.95rem;
+  }
+
+  .exp-block-title {
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--accent);
+    margin-bottom: 0.35rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .exp-block-title span.ar-lbl {
+    direction: rtl;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .exp-block-body {
+    font-size: 0.88rem;
+    color: var(--text-main);
+    line-height: 1.65;
+  }
+
+  .exp-block-body.rtl {
+    direction: rtl;
+    text-align: right;
+  }
+
+  .exp-summary {
+    grid-column: 1 / -1;
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+
+  /* Statistics Dashboard */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 1rem;
+  }
+
+  .stat-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.2rem;
+    box-shadow: var(--shadow);
+  }
+
+  .stat-label {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+
+  .stat-value {
+    font-size: 1.85rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .stat-sub {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
+  }
+
+  .bars-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .big-bar-track {
+    height: 14px;
+    background: var(--bg-surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .big-bar-fill {
+    height: 100%;
+    transition: width 0.45s ease;
+  }
+
+  /* List Cards (Solved / Unsolved / Fully Solved / All List) */
+  .list-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .empty-state {
+    background: var(--bg-surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    color: var(--text-muted);
+  }
+
+  /* Modal / Appearance Settings Drawer */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 100;
+    display: none;
+    place-items: center;
+    padding: 1rem;
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-backdrop.open {
+    display: grid;
+  }
+
+  .modal-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    max-width: 480px;
+    width: 100%;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    animation: fadeIn 0.2s ease;
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.15rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .theme-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .theme-option {
+    padding: 0.7rem 0.85rem;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    background: var(--bg-surface-2);
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 0.86rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    transition: var(--transition);
+  }
+
+  .theme-option.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .theme-swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.25);
+    flex-shrink: 0;
+  }
+
+  .accent-swatches {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+
+  .accent-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+
+  .accent-dot:hover {
+    transform: scale(1.1);
+  }
+
+  .accent-dot.active {
+    border-color: var(--text-main);
+    box-shadow: 0 0 0 2px var(--bg-surface);
+  }
+
+  .color-picker-input {
+    width: 36px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--border);
+    margin-top: 0.85rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  /* Footer */
+  .app-footer {
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border);
+    padding: 1.15rem 1.5rem 4.5rem 1.5rem;
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .app-footer strong {
+    color: var(--accent);
+  }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .app-shell {
+      grid-template-columns: 1fr;
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0 !important;
+      left: 0;
+      bottom: 0;
+      height: 100vh !important;
+      width: 305px;
+      max-width: 85vw;
+      z-index: 50;
+      transform: translateX(-105%);
+      transition: transform 0.25s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar.open {
+      transform: translateX(0);
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 45;
+    }
+
+    .sidebar-overlay.open {
+      display: block;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .main-content {
+      padding: 0.85rem;
+    }
+    .question-card {
+      padding: 1.05rem;
+    }
+    .sentence-en {
+      font-size: 0.98rem;
+    }
+    .sentence-ar-small {
+      font-size: 0.71rem;
+    }
+    .opt-ar-small {
+      font-size: 0.7rem;
+    }
+    .theme-grid {
+      grid-template-columns: 1fr;
+    }
+    .floating-arrows-bar {
+      bottom: 0.85rem;
+      right: 0.85rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Subtle Pill to Restore Auto-Hidden Top Bar -->
+<button class="topbar-reveal-pill" id="topbarRevealPill" title="Show Top Navigation Bar">
+  <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  <span>Show Top Menu</span>
+</button>
+
+<!-- Top Navigation Bar (Auto-hides on scroll & navigation) -->
+<header class="topbar" id="topbar">
+  <div class="brand">
+    <button class="btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <div class="brand-icon">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+    </div>
+    <div class="brand-text">
+      <h1>National English Exam Platform</h1>
+      <span>Interactive Assessment &amp; Sentence-by-Sentence Translation</span>
+    </div>
+  </div>
+
+  <div class="topbar-actions">
+    <button class="btn" id="gradingModeBtn" title="Switch between Instant Answer and Grade at End">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      <span id="gradingModeLabel">Answer: Instant (فوري)</span>
+    </button>
+    <button class="btn" id="quickTrBtn" title="Toggle Small Arabic Translations">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+      <span id="quickTrLabel">Translation: ON</span>
+    </button>
+    <button class="btn" id="randomBtn" title="Jump to a random question">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+      <span>Random</span>
+    </button>
+    <button class="btn" id="appearanceBtn" title="Themes &amp; Appearance Settings">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      <span>Appearance</span>
+    </button>
+    <button class="btn btn-danger" id="resetBtn" title="Restart Quiz &amp; Reset Progress">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      <span>Restart</span>
+    </button>
+  </div>
+</header>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="app-shell">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div>
+      <div class="sidebar-section-title">Dashboard Views</div>
+      <nav class="nav-tabs" id="navTabs">
+        <button class="nav-tab active" data-tab="all">
+          <span class="nav-tab-left">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            All Questions
+          </span>
+          <span class="badge" id="badgeAll">99</span>
+        </button>
+        <button class="nav-tab" data-tab="solved">
+          <span class="nav-tab-left">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Solved Questions
+          </span>
+          <span class="badge" id="badgeSolved">0</span>
+        </button>
+        <button class="nav-tab" data-tab="unsolved">
+          <span class="nav-tab-left">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Unsolved Questions
+          </span>
+          <span class="badge" id="badgeUnsolved">99</span>
+        </button>
+        <button class="nav-tab" data-tab="full-solved">
+          <span class="nav-tab-left">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+            محلولات كامل (Fully Solved)
+          </span>
+          <span class="badge" id="badgeFullSolved">99</span>
+        </button>
+        <button class="nav-tab" data-tab="stats">
+          <span class="nav-tab-left">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            Statistics &amp; Results
+          </span>
+          <span class="badge" id="badgeAccuracy">0%</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="progress-row">
+        <span>Completion Progress</span>
+        <span id="sidebarProgressText">0 / 99 (0%)</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="sidebarProgressBar" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="sidebar-section-title">
+        <span>Question Navigator</span>
+        <span id="markedCountLabel">0 Marked</span>
+      </div>
+      <div class="palette-legend">
+        <span class="legend-item"><i class="dot" style="background:var(--color-correct)"></i>Correct</span>
+        <span class="legend-item"><i class="dot" style="background:var(--color-incorrect)"></i>Incorrect</span>
+        <span class="legend-item"><i class="dot" style="background:var(--color-selected)"></i>Current/Picked</span>
+        <span class="legend-item"><i class="dot" style="background:var(--color-review)"></i>Review</span>
+      </div>
+      <div class="palette-grid" id="paletteGrid"></div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Exam Mode Banner (Shown when Grade-at-End mode is active) -->
+    <div id="examModeBannerContainer"></div>
+
+    <!-- Search & Filter Bar -->
+    <div class="toolbar" id="toolbar">
+      <div class="search-box">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" class="search-input" id="searchInput" placeholder="Search questions by number, English text, or Arabic translation..." />
+      </div>
+      <div class="toolbar-controls">
+        <select class="select-control" id="gradingModeSelect" aria-label="Grading Mode">
+          <option value="instant">Grading: Instant Answer (فوري)</option>
+          <option value="exam">Grading: Grade All at End (في النهاية)</option>
+        </select>
+        <select class="select-control" id="statusFilter" aria-label="Filter questions">
+          <option value="all">Filter: All Questions</option>
+          <option value="unsolved">Unsolved Only</option>
+          <option value="solved">Solved Only</option>
+          <option value="correct">Correct Answers</option>
+          <option value="incorrect">Incorrect Answers</option>
+          <option value="marked">Marked for Review</option>
+        </select>
+        <select class="select-control" id="viewModeSelect" aria-label="Display layout">
+          <option value="focus">Mode: Single Card Focus</option>
+          <option value="list">Mode: Full List View</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Dynamic Workspace Area -->
+    <div id="workspace"></div>
+  </main>
+</div>
+
+<!-- Floating Quick Navigation Arrows & Scroll-to-Top Arrow -->
+<div class="floating-arrows-bar" id="floatingArrowsBar" aria-label="Quick Navigation Arrows">
+  <button type="button" class="float-arrow-btn" id="floatPrevBtn" title="Previous Question (← Arrow)">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <span class="float-counter" id="floatCounter">1 / 99</span>
+  <button type="button" class="float-arrow-btn" id="floatNextBtn" title="Next Question (→ Arrow)">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+  <button type="button" class="float-arrow-btn" id="floatTopBtn" title="Scroll to Top">
+    <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+</div>
+
+<!-- Footer -->
+<footer class="app-footer">
+  Developed by <strong>Electrical Engineer Ammar Yaseer</strong>
+</footer>
+
+<!-- Appearance Settings Modal -->
+<div class="modal-backdrop" id="appearanceModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>Appearance &amp; Theme Settings</h3>
+      <button class="btn" id="closeAppearanceBtn">✕</button>
+    </div>
+
+    <div class="sidebar-section-title">Select Theme</div>
+    <div class="theme-grid" id="themeGrid">
+      <button class="theme-option" data-theme-choice="dark">
+        <span class="theme-swatch" style="background:#0f172a"></span> Dark Mode
+      </button>
+      <button class="theme-option" data-theme-choice="light">
+        <span class="theme-swatch" style="background:#f1f5f9"></span> Light Mode
+      </button>
+      <button class="theme-option" data-theme-choice="midnight">
+        <span class="theme-swatch" style="background:#060d1f"></span> Midnight Blue
+      </button>
+      <button class="theme-option" data-theme-choice="gray">
+        <span class="theme-swatch" style="background:#27272a"></span> Professional Gray
+      </button>
+      <button class="theme-option" data-theme-choice="amoled">
+        <span class="theme-swatch" style="background:#000000"></span> AMOLED Black
+      </button>
+    </div>
+
+    <div class="sidebar-section-title">Custom Accent Colors</div>
+    <div class="accent-swatches" id="accentSwatches">
+      <button class="accent-dot" data-accent="#3b82f6" style="background:#3b82f6" title="Royal Blue"></button>
+      <button class="accent-dot" data-accent="#10b981" style="background:#10b981" title="Emerald Green"></button>
+      <button class="accent-dot" data-accent="#8b5cf6" style="background:#8b5cf6" title="Violet"></button>
+      <button class="accent-dot" data-accent="#f59e0b" style="background:#f59e0b" title="Amber Gold"></button>
+      <button class="accent-dot" data-accent="#ec4899" style="background:#ec4899" title="Rose Pink"></button>
+      <button class="accent-dot" data-accent="#06b6d4" style="background:#06b6d4" title="Cyan"></button>
+      <input type="color" class="color-picker-input" id="customAccentPicker" value="#3b82f6" title="Pick any custom accent color" />
+    </div>
+
+    <div class="toggle-row">
+      <span>Show Small Arabic Translations</span>
+      <input type="checkbox" id="toggleTranslations" checked style="width:18px;height:18px;accent-color:var(--accent);cursor:pointer;" />
+    </div>
+  </div>
+</div>
+
+<!-- Reset Confirmation Modal -->
+<div class="modal-backdrop" id="resetModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>Restart Quiz &amp; Reset Progress?</h3>
+      <button class="btn" id="closeResetBtn">✕</button>
+    </div>
+    <p style="color:var(--text-muted);font-size:0.92rem;margin-bottom:1.25rem;">
+      This will permanently clear all your submitted answers, solved/unsolved statuses, statistics, and review bookmarks. Your theme preferences will remain saved.
+    </p>
+    <div style="display:flex;justify-content:flex-end;gap:0.6rem;">
+      <button class="btn" id="cancelResetBtn">Cancel</button>
+      <button class="btn btn-danger" id="confirmResetBtn">Yes, Reset All Progress</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    n: 1,
+    q: "Would you like to have dinner with us tonight?",
+    qa: "هل تود أن تتناول العشاء معنا الليلة؟",
+    o: [["Accepting Invitation", "قبول الدعوة"], ["Gratitude", "الامتنان / الشكر"], ["Promise", "الوعد"], ["Invitation", "الدعوة"]],
+    c: 3,
+    why: "استخدام عبارة \"Would you like to\" (هل تود أن...) هو الأسلوب المهذب والأكثر شيوعاً في اللغة الإنجليزية لتقديم دعوة (Invitation) لشخص ما.",
+    concept: "Language Functions — Making an Invitation (تقديم الدعوة)",
+    others: "الخيار A يمثل قبول الدعوة (مثل I'd love to)، وB يمثل الشكر (Thank you)، وC يمثل الوعد (I promise)، بينما الجملة هنا سؤال يطرح دعوة.",
+    note: "صيغة Would you like to + مصدر الفعل تُستخدم دائماً للدعوة أو العرض المهذب.",
+    sum: "Would you like to...? = Invitation (تقديم دعوة)."
+  },
+  {
+    n: 2,
+    q: "Teacher: Where is your late assignment?\nStudent: I was planning to work on it last night, but I ended up going out with friends instead.\nQ: What does the student mean?",
+    qa: "المعلم: أين واجبك المتأخر؟\nالطالب: كنت أخطط للعمل عليه الليلة الماضية، لكن انتهى بي الأمر إلى الخروج مع أصدقائي بدلاً من ذلك.\nالسؤال: ماذا يقصد الطالب؟",
+    o: [["The assignment is not done", "الواجب لم يتم إنجازه"], ["They chose sleeping over homework", "لقد اختاروا النوم بدلاً من أداء الواجب"], ["They finished it earlier", "لقد أنهوا الواجب في وقت سابق"], ["They will do it after school", "سيقومون بأداء الواجب بعد المدرسة"]],
+    c: 0,
+    why: "إجابة الطالب بأنه كان يخطط لحله لكنه انتهى به الأمر بالخروج مع أصدقائه بدلاً من ذلك (ended up going out with friends instead) تعني بوضوح أنه لم يقم بحل الواجب.",
+    concept: "Conversational Comprehension & Inference (استيعاب المحادثة والاستنتاج)",
+    others: "لم يذكر الطالب النوم (B) ولا إنهاء الواجب مسبقاً (C) ولا موعداً بعد المدرسة (D).",
+    note: "التعبير (ended up + V-ing ... instead) يدل على تغيير الخطة وعدم تنفيذ الفعل الأصلي.",
+    sum: "الخروج مع الأصدقاء بدلاً من الدراسة = الواجب غير منجز (The assignment is not done)."
+  },
+  {
+    n: 3,
+    q: "Woman: Why is Liza feeling so happy?\nMan: She just started working in a real good company.\nWhat does the man say about Liza?",
+    qa: "المرأة: لماذا تشعر ليزا بالسعادة؟\nالرجل: لقد بدأت للتو العمل في شركة جيدة جداً.\nماذا يقول الرجل عن ليزا؟",
+    o: [["She always likes her job in the company", "هي دائماً تحب عملها في الشركة"], ["She began a new job", "لقد بدأت وظيفة جديدة"], ["She bought a new company", "لقد اشترت شركة جديدة"], ["She got married", "لقد تزوجت"]],
+    c: 1,
+    why: "عبارة \"She just started working in a real good company\" (لقد بدأت للتو العمل في شركة جيدة جداً) تحمل نفس معنى الخيار (B): لقد بدأت وظيفة جديدة (She began a new job).",
+    concept: "Paraphrasing in Dialogues (إعادة الصياغة في المحادثات)",
+    others: "كلمة just started تنفي أنها تعمل هناك دائماً (A)، ولا يوجد ذكر لشراء شركة (C) أو الزواج (D).",
+    note: "just started working = began a new job.",
+    sum: "بدأت العمل للتو في شركة = بدأت وظيفة جديدة (She began a new job)."
+  },
+  {
+    n: 4,
+    q: "Is your English ----------- better?\nYes, it is.",
+    qa: "هل لغتك الإنجليزية تتحسن؟\nنعم، إنها تتحسن.",
+    o: [["Getting", "تتحسن / تصبح"], ["Get", "تصبح / تحصل"], ["Was getting", "كانت تتحسن"], ["Got", "تحسنت / أصبحت"]],
+    c: 0,
+    why: "نستخدم الفعل \"get\" مع صفات المقارنة (مثل better) للتعبير عن التغيير التدريجي، ولوجود الفعل المساعد \"Is\" في بداية السؤال يجب إضافة (ing) لتشكيل المضارع المستمر: \"Is your English getting better?\".",
+    concept: "Present Continuous for Gradual Change (المضارع المستمر للتغير التدريجي)",
+    others: "المصدر Get (B) والماضي Got (D) لا يتبعان الفعل المساعد Is في المبني للمعلوم، وWas getting (C) تكرر الفعل المساعد.",
+    note: "Is + Subject + V-ing = سؤال في زمن المضارع المستمر.",
+    sum: "وجود Is في السؤال يتطلب الفعل بصيغة -ing (Getting)."
+  },
+  {
+    n: 5,
+    q: "Boss: Can you take on this extra assignment?\nEmployee: I’m sorry, but my plate is completely full right now. I’m handling my existing workload.\nQ: What does the employee mean?",
+    qa: "المدير: هل يمكنك تولّي هذا الواجب الإضافي؟\nالموظف: أنا آسف، لكنني مشغول تماماً في الوقت الحالي. أنا أتعامل مع حجم العمل الموجود لديّ بالفعل.\nالسؤال: ماذا يقصد الموظف؟",
+    o: [["He accepts more work", "إنه يقبل المزيد من العمل"], ["The assignment is beneath them", "الواجب أقل من مستواه"], ["He is too busy to accept more work", "إنه مشغول جداً ولا يستطيع قبول المزيد من العمل"], ["The boss wants too much", "المدير يطلب الكثير"]],
+    c: 2,
+    why: "الموظف يستخدم التعبير المجازي \"my plate is completely full\" (صحني ممتلئ تماماً)، وهو تعبير شائع يعني أن الشخص مشغول جداً وليس لديه وقت لأي التزامات إضافية.",
+    concept: "Idiomatic Expressions (التعابير الاصطلاحية)",
+    others: "الاعتذار بـ I'm sorry ينفي قبول العمل (A)، ولم يقلل من شأن الواجب (B) أو ينتقد المدير (D).",
+    note: "Have a full plate / My plate is full = مشغول للغاية ومثقل بالمهام.",
+    sum: "My plate is full = مشغول جداً لقبول عمل إضافي (Too busy to accept more work)."
+  },
+  {
+    n: 6,
+    q: "Stop talking",
+    qa: "توقف عن الكلام.",
+    o: [["To order", "لإصدار أمر"], ["To regret", "للتعبير عن الندم"], ["To invite", "للدعوة"], ["To offer", "لتقديم عرض"]],
+    c: 0,
+    why: "عبارة \"Stop talking\" (توقف عن الكلام) هي جملة أمرية مباشرة تبدأ بفعل أمر مجرد، ووظيفتها اللغوية هي إصدار أمر (To order).",
+    concept: "Imperative Sentences & Commands (صيغة الأمر)",
+    others: "الجملة لا تحمل ندم (B) ولا دعوة (C) ولا عرض مساعدة (D).",
+    note: "الجمل التي تبدأ بفعل مجرد مباشر دون فاعل تُصنف كأمر أو توجيه.",
+    sum: "Stop talking = جملة أمرية مباشرة (To order)."
+  },
+  {
+    n: 7,
+    q: "Speaker one: Jon, Clement has made an accident and he is seriously injured.\nSpeaker two: Sam, (oh dear).",
+    qa: "المتحدث الأول: جون، تعرض كليمنت لحادث وهو مصاب بجروح خطيرة.\nالمتحدث الثاني: سام، (يا إلهي / يا للأسف).",
+    o: [["To express certainty", "للتعبير عن اليقين"], ["To express satisfaction", "للتعبير عن الرضا"], ["To express doubt", "للتعبير عن الشك"], ["To express unhappiness", "للتعبير عن الحزن / عدم السعادة"]],
+    c: 3,
+    why: "المتحدث الثاني يرد بعبارة \"oh dear\" (يا إلهي / يا للأسف) عند سماع خبر حادث خطير، وتُستخدم للتعبير عن الحزن وعدم السعادة أو التعاطف (To express unhappiness).",
+    concept: "Expressing Emotions & Sympathy (التعبير عن المشاعر والأسف)",
+    others: "سماع خبر حادث وإصابة خطيرة ينافي الرضا (B)، والعبارة ليست للتأكيد (A) أو الشك (C).",
+    note: "عبارة Oh dear! تعبر عن الصدمة الخفيفة أو الأسف والحزن عند تلقي خبر سيئ.",
+    sum: "Oh dear عند سماع خبر حادث = التعبير عن الحزن والأسف (To express unhappiness)."
+  },
+  {
+    n: 8,
+    q: "She walked across the bridges.",
+    qa: "لقد مشت عبر الجسور.",
+    o: [["Showing agreement", "إظهار الموافقة"], ["Expressing direction", "التعبير عن الاتجاه"], ["Describing manner", "وصف الطريقة"], ["Indicating time", "الإشارة إلى الوقت"]],
+    c: 1,
+    why: "تستخدم الجملة حرف الجر \"across\" (عبر / من جانب إلى آخر) مع فعل الحركة walked، وهذا الحرف يُستخدم بوضوح للتعبير عن الاتجاه والحركة (Expressing direction).",
+    concept: "Prepositions of Movement and Direction (حروف الجر الدالة على الحركة والاتجاه)",
+    others: "across لا تدل على الموافقة (A) ولا كيفية المشي (C) ولا الزمن (D).",
+    note: "حروف الجر مثل across, through, along, towards تُستخدم لبيان اتجاه الحركة.",
+    sum: "حرف الجر across = التعبير عن الاتجاه (Expressing direction)."
+  },
+  {
+    n: 9,
+    q: "---------------- many times every winter in Frankfurt.",
+    qa: "________ عدة مرات في كل شتاء في فرانكفورت.",
+    o: [["It snows", "تتساقط الثلوج"], ["It snowed", "تساقطت الثلوج"], ["It is snowing", "تتساقط الثلوج الآن"], ["It is snow", "إنها ثلج"]],
+    c: 0,
+    why: "الجملة تصف حقيقة مناخية متكررة تحدث \"مرات عديدة في كل شتاء\" (many times every winter)، لذا نستخدم المضارع البسيط (Present Simple) مع إضافة (s) للفعل بعد الضمير المفرد It: \"It snows\".",
+    concept: "Present Simple for Repeated Facts (المضارع البسيط للحقائق المتكررة)",
+    others: "الماضي snowed (B) والمستمر is snowing (C) لا يتناسبان مع التكرار الدائم every winter، وis snow (D) خطأ قواعدي.",
+    note: "كلمات مثل every winter / always / usually تدل على المضارع البسيط.",
+    sum: "every winter (تكرار) + It = مضارع بسيط مع s الشخص الثالث (It snows)."
+  },
+  {
+    n: 10,
+    q: "He __________ to find a job, but he had no luck.",
+    qa: "لقد __________ للعثور على وظيفة، لكنه لم يحالفه الحظ.",
+    o: [["Tried hard", "حاول جاهداً"], ["Hardly tried", "بالكاد حاول"], ["Tried hardly", "حاول بصعوبة"], ["Hard tried", "حاول بجد"]],
+    c: 0,
+    why: "الجملة تقول إنه لم يحالفه الحظ رغم أنه حاول جاهداً العثور على وظيفة. كلمة \"hard\" هنا تعمل كظرف (Adverb) يصف الفعل (tried) ويأتي بعده ليعني \"حاول بجد\" (Tried hard).",
+    concept: "Adverbs of Manner: Hard vs. Hardly (الفرق بين hard و hardly)",
+    others: "Hardly تعني \"بالكاد / نادراً\" وتنفي الجهد وهو عكس المقصود، أما وضع الظرف hard قبل الفعل (D) فغير صحيح هنا.",
+    note: "hard (ظرف) = بجد واجتهاد (تأتي بعد الفعل). hardly = بالكاد (تأتي قبل الفعل).",
+    sum: "Tried hard = حاول بجد واجتهاد."
+  },
+  {
+    n: 11,
+    q: "David: Shall we watch the football match tonight in a café?\nVictoria: It is a quite nice idea, we could go there.\nQ: What is the topic of the conversation?",
+    qa: "ديفيد: هل نشاهد مباراة كرة القدم الليلة في مقهى؟\nفيكتوريا: إنها فكرة جيدة جداً، يمكننا الذهاب إلى هناك.\nالسؤال: ما موضوع المحادثة؟",
+    o: [["David and Victoria like to watch football", "ديفيد وفيكتوريا يحبان مشاهدة كرة القدم"], ["Discussion about work", "مناقشة حول العمل"], ["They would like to play basketball in the afternoon", "يرغبان في لعب كرة السلة بعد الظهر"], ["They want to go home", "يريدان الذهاب إلى المنزل"]],
+    c: 0,
+    why: "ديفيد يقترح مشاهدة مباراة كرة القدم (watch the football match)، وفيكتوريا توافق بحماس قائلة \"إنها فكرة جيدة جداً\"، مما يوضح أن كلاهما يحب مشاهدة كرة القدم.",
+    concept: "Identifying Conversation Topic (تحديد موضوع المحادثة)",
+    others: "لا يوجد ذكر للعمل (B) أو كرة السلة (C) أو الذهاب للمنزل (D).",
+    note: "موافقة الطرف الثاني بـ \"quite nice idea\" تؤكد الاهتمام المشترك بالموضوع.",
+    sum: "اقتراح مشاهدة مباراة كرة قدم والموافقة عليها = يحبان مشاهدة كرة القدم (A)."
+  },
+  {
+    n: 12,
+    q: "MD: Good morning, Doctor Thomas?\nDoctor Thomas: Good morning, please sit down.\nMD: Thank you. My name is MD, Doctor Thomas! Tell me what you are complaining about MR.\nMD: I’ve been having some pain in my hand, especially the fingers.\nWhat seems to be the MD’s problem?",
+    qa: "المراجع: صباح الخير، دكتور توماس؟\nدكتور توماس: صباح الخير، تفضل بالجلوس.\nالمراجع: شكراً. أخبرني ما الذي تشكو منه.\nالمراجع: أعاني من بعض الألم في يدي، وخاصة في الأصابع.\nما المشكلة التي يبدو أن المراجع يعاني منها؟",
+    o: [["Broken knees", "كسور في الركبتين"], ["Broken fingers", "كسور في الأصابع"], ["Joint pain", "ألم في المفاصل"], ["Headache", "صداع"]],
+    c: 2,
+    why: "المريض يشتكي من ألم في يده، وخاصة في الأصابع (\"pain in my hand, especially the fingers\")، وبما أنه لم يذكر وجود كسر (Broken)، فإن الوصف الأقرب لحالة الألم في الأصابع هو ألم في المفاصل (Joint pain).",
+    concept: "Medical & Situational Dialogue Inference (الاستنتاج في الحوارات الطبية)",
+    others: "لم يذكر المريض كسراً (A, B) ولا صداعاً في الرأس (D).",
+    note: "Pain in hand and fingers دون كسر يُصنف كـ Joint pain.",
+    sum: "ألم في اليد والأصابع دون كسر = ألم في المفاصل (Joint pain)."
+  },
+  {
+    n: 13,
+    q: "They had been __________ false beliefs from childhood.",
+    qa: "لقد كانوا __________ معتقدات خاطئة منذ الطفولة.",
+    o: [["Teach", "يعلّم"], ["Teaches", "يعلّم / يدرّس"], ["Taught", "عُلّموا / تم تعليمهم"], ["Is taught", "يتم تعليمه"]],
+    c: 2,
+    why: "الجملة مبنية للمجهول في زمن الماضي التام (Past Perfect Passive)، ويُستدل على ذلك من وجود \"had been\"، وهذه القاعدة تتطلب استخدام الفعل في التصريف الثالث (Past Participle) وهو \"Taught\".",
+    concept: "Past Perfect Passive (الماضي التام المبني للمجهول)",
+    others: "المصدر Teach (A) والمضارع Teaches (B) لا يتبعان had been للمجهول، وIs taught (D) مضارع بسيط.",
+    note: "had been + Past Participle (V3) = صيغة الماضي التام المبني للمجهول.",
+    sum: "had been + التصريف الثالث للفعل teach = Taught."
+  },
+  {
+    n: 14,
+    q: "Aziz: …\nMarwa: But, it’s not enough if you want to lose weight.\nAziz: I know, it’s only a beginning.\nMarwa: Sure, it’s better than doing nothing.\nWhat does Aziz state?",
+    qa: "عزيز: …\nمروة: لكن هذا لا يكفي إذا كنت تريد إنقاص وزنك.\nعزيز: أعلم، إنها مجرد بداية.\nمروة: بالتأكيد، هذا أفضل من عدم فعل أي شيء.\nماذا يقول عزيز؟",
+    o: [["The dietitian said I need to lose ten pounds", "قال اختصاصي التغذية إنني بحاجة إلى خسارة عشرة أرطال"], ["I’ve decided not to go to the gym anymore", "قررت ألا أذهب إلى النادي الرياضي بعد الآن"], ["I’ve stopped eating bread", "توقفت عن تناول الخبز"], ["The new chef is really good at making snacks", "الطاهي الجديد جيد جداً في إعداد الوجبات الخفيفة"]],
+    c: 2,
+    why: "مروة ترد على عزيز قائلة: \"هذا لا يكفي إذا كنت تريد إنقاص وزنك، لكنه أفضل من عدم فعل أي شيء\"، مما يدل على أن عزيز ذكر خطوة صغيرة إيجابية لإنقاص الوزن وهي التوقف عن أكل الخبز (I've stopped eating bread).",
+    concept: "Dialogue Completion & Context Clues (إكمال الحوار عبر قرائن السياق)",
+    others: "ترك النادي الرياضي (B) يعاكس إنقاص الوزن، والخياران (A, D) لا يناسبان رد مروة \"it's not enough / better than doing nothing\".",
+    note: "ربط رد الطرف الثاني (it's only a beginning) بالجملة المفقودة يحدد الخيار المنطقي.",
+    sum: "خطوة أولى لإنقاص الوزن = التوقف عن أكل الخبز (I've stopped eating bread)."
+  },
+  {
+    n: 15,
+    q: "Father: What? You crashed the car again?\nSon: But it wasn’t my fault. You’ve got to believe me.\nFather: I’m sure it wasn’t. This is the third accident you have had this year.\nHow did the father feel?",
+    qa: "الأب: ماذا؟ لقد حطمت السيارة مرة أخرى؟\nالابن: لكن ذلك لم يكن خطئي. يجب أن تصدقني.\nالأب: أنا متأكد أنه لم يكن خطأك. هذا هو الحادث الثالث الذي تعرضت له هذا العام.\nكيف كان شعور الأب؟",
+    o: [["The son was pleased", "كان الابن مسروراً"], ["The car was yellow color", "كانت السيارة صفراء اللون"], ["The father was angry", "كان الأب غاضباً"], ["It was worth the money and time you had wasted", "كان الأمر يستحق المال والوقت اللذين أضعتهما"]],
+    c: 2,
+    why: "الابن حطم السيارة للمرة الثالثة خلال عام (\"This is the third accident you have had this year\")، وردة فعل الأب الاستنكارية وردّه الساخر تدل بوضوح على أن الأب كان غاضباً (The father was angry).",
+    concept: "Inferring Speaker Attitude & Tone (استنتاج شعور المتحدث ونبرته)",
+    others: "السؤال يسأل عن شعور الأب، بينما (A) عن الابن و(B) عن لون السيارة و(D) خارج السياق.",
+    note: "التعجب \"What? ... again?\" مع السخرية \"I'm sure it wasn't\" يعكسان الغضب.",
+    sum: "تكرار الحادث للمرة الثالثة واستنكار الأب = كان الأب غاضباً (The father was angry)."
+  },
+  {
+    n: 16,
+    q: "Which conversational skill is important for active listening?",
+    qa: "أي مهارة من مهارات المحادثة مهمة للاستماع الفعّال؟",
+    o: [["Interrupting frequently to share personal experiences", "المقاطعة بشكل متكرر لمشاركة التجارب الشخصية"], ["Avoiding eye contact to minimize distractions", "تجنب التواصل البصري لتقليل المشتتات"], ["Responding with empathy and understanding", "الاستجابة بتعاطف وتفهّم"], ["Checking your phone for messages while the other person speaks", "تفقد هاتفك بحثاً عن الرسائل بينما يتحدث الشخص الآخر"]],
+    c: 2,
+    why: "الاستماع الفعّال (Active listening) يتطلب التركيز والتفاعل الإيجابي مع المتحدث، والخيار الإيجابي والصحيح الوحيد هو الاستجابة بتعاطف وتفهّم (Responding with empathy and understanding).",
+    concept: "Communication & Active Listening Skills (مهارات التواصل والاستماع الفعال)",
+    others: "المقاطعة (A) وتجنب التواصل البصري (B) والانشغال بالهاتف (D) كلها معوقات للاستماع الفعال.",
+    note: "Active listening = انتباه + تواصل بصري + تعاطف وتفهّم.",
+    sum: "أهم مهارة للاستماع الفعّال = الاستجابة بتعاطف وتفهّم (Responding with empathy and understanding)."
+  },
+  {
+    n: 17,
+    q: "Jill: Tom has got very good ideas but he cannot explain them very well.\nSam: How do you know that he has got very good ideas?\nJill: He takes notes of his creative ideas, and I’ve read some of them.\nSam: I would like to be able to have a look at them.",
+    qa: "جيل: لدى توم أفكار جيدة جداً، لكنه لا يستطيع شرحها بشكل جيد.\nسام: كيف تعرفين أن لديه أفكاراً جيدة جداً؟\nجيل: إنه يدوّن أفكاره الإبداعية، وقد قرأت بعضاً منها.\nسام: أود أن أتمكن من الاطلاع عليها.",
+    o: [["Jill has ideas but cannot explain them", "لدى جيل أفكار لكنها لا تستطيع شرحها"], ["Sam has good ideas", "لدى سام أفكار جيدة"], ["Tom has great ideas but has trouble in explaining them", "لدى توم أفكار رائعة لكنه يواجه صعوبة في شرحها"], ["Sam and Jill can’t explain ideas well", "سام وجيل لا يستطيعان شرح الأفكار جيداً"]],
+    c: 2,
+    why: "جيل تلخص الفكرة في الجملة الأولى بأن توم لديه أفكار جيدة جداً لكنه لا يستطيع شرحها بشكل جيد، والخيار (C) يعيد صياغة هذه الفكرة بدقة.",
+    concept: "Main Idea Extraction (استخلاص الفكرة الرئيسية من الحوار)",
+    others: "الأفكار وصعوبة الشرح تخص توم (Tom) وليس جيل (A) أو سام (B, D).",
+    note: "cannot explain them very well = has trouble in explaining them.",
+    sum: "صاحب الأفكار الرائعة وصعوبة الشرح هو توم (Tom has great ideas but has trouble in explaining them)."
+  },
+  {
+    n: 18,
+    q: "She plays piano __________",
+    qa: "هي تعزف على البيانو __________",
+    o: [["Good", "جيد"], ["Goodly", "بشكل جيد"], ["Best", "بأفضل شكل"], ["Well", "بشكل جيد"]],
+    c: 3,
+    why: "الجملة تحتاج إلى ظرف (Adverb) لوصف طريقة أداء الفعل (plays / تعزف). كلمة \"Good\" صفة (Adjective)، والظرف الشاذ منها هو \"Well\" (بشكل جيد).",
+    concept: "Adjectives vs. Irregular Adverbs (الصفات والظروف الشاذة)",
+    others: "Good صفة تصف الأسماء، وGoodly غير مستخدمة هنا، وBest صيغة تفضيل.",
+    note: "صفة: Good -> ظرف: Well.",
+    sum: "وصف الفعل plays يتطلب الظرف الشاذ Well."
+  },
+  {
+    n: 19,
+    q: "We can drive slowly",
+    qa: "يمكننا القيادة ببطء.",
+    o: [["Express ability", "التعبير عن القدرة"], ["Express pleasure", "التعبير عن المتعة"], ["Express suggestions", "التعبير عن الاقتراحات"], ["Express dislike", "التعبير عن عدم الإعجاب"]],
+    c: 0,
+    why: "الفعل الناقص \"can\" (يستطيع) يُستخدم بشكل أساسي للتعبير عن القدرة أو الاستطاعة (Express ability).",
+    concept: "Modal Verbs — Can for Ability (استخدام can للتعبير عن القدرة)",
+    others: "الجملة لا تعبر عن متعة (B) أو اقتراح بصيغة سؤال/could (C) أو عدم إعجاب (D).",
+    note: "Subject + can + Base Verb = التعبير عن الاستطاعة والقدرة.",
+    sum: "الفعل الناقص can = التعبير عن القدرة (Express ability)."
+  },
+  {
+    n: 20,
+    q: "I couldn’t ---------------- you well",
+    qa: "لم أستطع أن __________ك جيداً.",
+    o: [["See", "أراك"], ["Saw", "رأيت"], ["Seen", "رأى / شوهد"], ["Seeing", "رؤية"]],
+    c: 0,
+    why: "بعد الأفعال الناقصة (Modal verbs) في الإثبات أو النفي مثل \"couldn't\"، يجب أن يأتي الفعل الرئيسي في صيغة المصدر المجرد (Base form) وهو \"See\".",
+    concept: "Modal Verbs + Infinitive (الأفعال الناقصة يتبعها مصدر مجرد)",
+    others: "Saw ماضٍ (B)، وSeen تصريف ثالث (C)، وSeeing صيغة -ing (D)، وجميعها لا تأتي بعد couldn't.",
+    note: "can / could / couldn't + Base Verb (بدون إضافات).",
+    sum: "بعد couldn't يأتي الفعل المجرد See."
+  },
+  {
+    n: 21,
+    q: "Your friend said to you “long time no see” means",
+    qa: "قال لك صديقك: \"Long time no see\"، ماذا تعني؟",
+    o: [["He is annoyed he hasn’t been with you", "إنه منزعج لأنه لم يكن معك"], ["He is angry", "إنه غاضب"], ["He is happy he hasn’t seen you", "إنه سعيد لأنه لم يرك"], ["He hasn’t seen you for a long time", "لم يرك منذ فترة طويلة"]],
+    c: 3,
+    why: "العبارة \"long time no see\" هي تحية ودية شائعة تُقال عندما تلتقي بشخص لم تره منذ زمن بعيد، وتعني أنه لم يرك منذ فترة طويلة (He hasn't seen you for a long time).",
+    concept: "Everyday Greetings & Idioms (التحيات والتعابير اليومية الشائعة)",
+    others: "العبارة ودية للترحيب ولا تدل على الانزعاج (A) أو الغضب (B) أو الفرح بعدم الرؤية (C).",
+    note: "Long time no see = مرّ وقت طويل منذ أن التقينا آخر مرة.",
+    sum: "Long time no see = لم يرك منذ فترة طويلة (He hasn't seen you for a long time)."
+  },
+  {
+    n: 22,
+    q: "---------------- he studied hard, he failed in the exam.",
+    qa: "________ أنه درس بجد، فقد رسب في الامتحان.",
+    o: [["Although", "على الرغم من أنه"], ["Since", "بما أنه / منذ أن"], ["Such", "مثل هذا / هكذا"], ["Yet", "مع ذلك"]],
+    c: 0,
+    why: "الجملة تحتوي على تناقض واضح بين \"الدراسة بجد\" و\"الرسوب في الامتحان\"، لذا نستخدم أداة الربط الدالة على التناقض في بداية الجملة وهي \"Although\" (على الرغم من).",
+    concept: "Conjunctions of Contrast (أدوات الربط الدالة على التناقض)",
+    others: "Since تدل على السبب أو الزمن (B)، وYet تأتي في وسط الجملة لا في بدايتها (D)، وSuch لا تربط جملتين هنا (C).",
+    note: "Although + جملة كاملة (فاعل + فعل) = للتعبير عن التناقض.",
+    sum: "وجود تناقض في بداية الجملة يتطلب Although."
+  },
+  {
+    n: 23,
+    q: "How -------------------- apples you want to buy?",
+    qa: "كم عدد التفاح الذي تريد شراءه؟",
+    o: [["Much", "كثير / كمية كبيرة"], ["Many", "كثير / عدد كبير"], ["Little", "قليل"], ["Few", "قليل / عدد قليل"]],
+    c: 1,
+    why: "كلمة \"apples\" (تفاح) هي اسم جمع معدود (Countable Noun)، وللسؤال عن العدد مع الأسماء المعدودة نستخدم أداة الاستفهام \"How many\".",
+    concept: "Quantifiers: How many vs. How much (أدوات الاستفهام للعدد والكمية)",
+    others: "Much وLittle تُستخدمان مع الأسماء غير المعدودة (A, C)، وHow few نادرة ولا تسأل عن العدد العام هنا (D).",
+    note: "How many + اسم جمع معدود | How much + اسم غير معدود.",
+    sum: "apples اسم معدود جمع -> نستخدم How many."
+  },
+  {
+    n: 24,
+    q: "I’m sorry, I can do -------------------- in this situation",
+    qa: "أنا آسف، لا أستطيع أن أفعل __________ في هذا الموقف.",
+    o: [["Anything", "أي شيء"], ["Some", "بعض"], ["Thing", "شيء"], ["Nothing", "لا شيء"]],
+    c: 3,
+    why: "المتحدث يعتذر (I'm sorry) مما يدل على عجزه عن المساعدة، وبما أن الفعل \"can do\" جاء في صيغة الإثبات، فإننا نحتاج إلى كلمة نفي لإعطاء المعنى الصحيح وهي \"Nothing\" (لا شيء).",
+    concept: "Indefinite Pronouns & Negation (الضمائر غير المحددة والنفي)",
+    others: "Anything تُستخدم في الجمل المنفية (can't do anything)، أما مع الفعل المثبت can do فنستخدم Nothing لتجنب النفي المزدوج.",
+    note: "can do nothing = cannot (can't) do anything.",
+    sum: "فعل مثبت (can do) + معنى النفي والاعتذار = Nothing."
+  },
+  {
+    n: 25,
+    q: "-------------------- to solve this problem. It seems unsolvable.",
+    qa: "________ لحل هذه المشكلة. يبدو أنها غير قابلة للحل.",
+    o: [["There is no point", "لا فائدة من ذلك"], ["There isn’t point", "لا توجد فائدة"], ["It’s not point", "هذا ليس مفيداً"], ["Point no", "لا فائدة"]],
+    c: 0,
+    why: "الجملة الثانية تؤكد أن المشكلة \"تبدو غير قابلة للحل\" (unsolvable)، والتعبير القواعدي الثابت الذي يسبق هذا المعنى ليدل على عدم الجدوى من المحاولة هو \"There is no point\" (لا فائدة من).",
+    concept: "Fixed Expressions (التعابير القواعدية الثابتة)",
+    others: "بقية الخيارات (B, C, D) تفتقر إلى الصياغة الإنجليزية الصحيحة للتعبير الثابت.",
+    note: "There is no point (in) + V-ing / to + V = لا جدوى / لا فائدة من.",
+    sum: "التعبير الصحيح لعدم الجدوى هو There is no point."
+  },
+  {
+    n: 26,
+    q: "Can I ask you -------------------- questions?",
+    qa: "هل يمكنني أن أطرح عليك __________ أسئلة؟",
+    o: [["A little", "قليل من"], ["Much", "كثير"], ["A few", "بضعة / عدد قليل من"], ["Some", "بعض"]],
+    c: 2,
+    why: "كلمة \"questions\" اسم جمع معدود (Countable plural noun)، ونستخدم \"A few\" مع الأسماء المعدودة للتعبير عن عدد قليل أو بضعة أسئلة.",
+    concept: "Quantifiers for Countable Nouns (محددات الكمية للأسماء المعدودة)",
+    others: "A little وMuch تُستخدمان مع الأسماء غير المعدودة فقط (A, B)، وA few هو الخيار المعتمد في مفتاح الإجابة لطلب طرح بضعة أسئلة.",
+    note: "A few + اسم جمع معدود | A little + اسم غير معدود.",
+    sum: "questions اسم معدود جمع -> نستخدم A few."
+  },
+  {
+    n: 27,
+    q: "I ----------- two sisters",
+    qa: "لديّ أختان.",
+    o: [["Has", "لديه / لديها"], ["Her", "لها"], ["Have", "لديّ"], ["She", "هي"]],
+    c: 2,
+    why: "للتعبير عن العلاقات العائلية والملكية في زمن المضارع البسيط، يأخذ الضمير \"I\" الفعل \"have\".",
+    concept: "Present Simple: Have vs. Has (تصريف فعل الملكية)",
+    others: "Has تُستخدم مع المفرد الغائب He/She/It (A)، بينما Her وShe ضمائر وليست أفعالاً (B, D).",
+    note: "I / You / We / They + have | He / She / It + has.",
+    sum: "الضمير I يأخذ الفعل Have."
+  },
+  {
+    n: 28,
+    q: "I’m tired and I ----------- something to drink.",
+    qa: "أنا متعب وأريد شيئاً لأشربه.",
+    o: [["Have wanted", "أردت"], ["Want to", "أريد أن"], ["Went to", "ذهبت إلى"], ["Want", "أريد"]],
+    c: 3,
+    why: "الجملة معطوفة على زمن الحاضر (\"I'm tired\")، والفعل \"want\" يتبع الفاعل \"I\" في زمن المضارع البسيط للتعبير عن رغبة حالية، ويليه الاسم \"something\" مباشرة دون الحاجة إلى to.",
+    concept: "Present Simple for Current States & Desires (المضارع البسيط للتعبير عن الرغبة الحالية)",
+    others: "Want to تحتاج إلى فعل بعدها وليس اسماً مثل something (B)، وWent to ماضٍ بمعنى ذهب (C)، وHave wanted مضارع تام غير مناسب هنا (A).",
+    note: "want + اسم (something) | want to + فعل مصدر.",
+    sum: "المعطوف على المضارع I'm tired مع وجود اسم بعد الفراغ يتطلب Want."
+  },
+  {
+    n: 29,
+    q: "Speaker 1: What is this machine and how does it work?\nSpeaker 2: Try -----------",
+    qa: "المتحدث الأول: ما هذه الآلة وكيف تعمل؟\nالمتحدث الثاني: حاول __________",
+    o: [["Your", "خاصتك / لك"], ["Self", "نفس"], ["Yourself", "بنفسك"], ["My", "لي / خاصتي"]],
+    c: 2,
+    why: "جملة أمرية موجهة للمخاطب (أنت)، لذا يُستخدم الضمير الانعكاسي (Reflexive Pronoun) العائد على المخاطب \"yourself\" ليعطي معنى \"جرّبها بنفسك\".",
+    concept: "Reflexive Pronouns (الضمائر الانعكاسية)",
+    others: "Your وMy صفات ملكية تحتاج اسماً بعدها (A, D)، وSelf ليست ضميراً انعكاسياً مستقلاً (B).",
+    note: "الضمير المستتر في جملة الأمر هو You، وضميره الانعكاسي هو yourself.",
+    sum: "Try yourself = جرّب بنفسك (ضمير انعكاسي للمخاطب)."
+  },
+  {
+    n: 30,
+    q: "Speaker one: That restaurant sells expensive food.\nSpeaker two: I agree with you to a point but they sell the best sandwiches in town.",
+    qa: "المتحدث الأول: ذلك المطعم يبيع طعاماً غالي الثمن.\nالمتحدث الثاني: أتفق معك إلى حدّ ما، لكنهم يبيعون أفضل السندويشات في المدينة.",
+    o: [["To condemn", "الإدانة"], ["To partly agree", "الموافقة جزئياً"], ["To disagree", "عدم الموافقة"], ["To wish", "التمني"]],
+    c: 1,
+    why: "التعبير الاصطلاحي \"I agree with you to a point, but...\" يعني \"أتفق معك إلى حدٍّ ما\"، والوظيفة اللغوية لهذه العبارة هي الموافقة الجزئية (To partly agree).",
+    concept: "Language Functions — Partial Agreement (الموافقة الجزئية)",
+    others: "وجود عبارة agree ... to a point ينفي الرفض التام (C) أو الإدانة (A) أو التمني (D).",
+    note: "agree to a point / agree up to a point = أتفق إلى حد ما.",
+    sum: "I agree with you to a point = الموافقة جزئياً (To partly agree)."
+  },
+  {
+    n: 31,
+    q: "Speaker A: I want to book a room for two nights.\nSpeaker B: I’m afraid that the hotel is full.",
+    qa: "المتحدث A: أريد حجز غرفة لمدة ليلتين.\nالمتحدث B: أخشى أن الفندق ممتلئ.",
+    o: [["To reject", "الرفض"], ["To warn", "التحذير"], ["To infer", "الاستنتاج"], ["To accept", "القبول"]],
+    c: 0,
+    why: "جملة \"I'm afraid that...\" تُستخدم في المحادثات الرسمية والخدمية كأسلوب مهذب للاعتذار عن تلبية الطلب ورفضه (To reject) بسبب امتلاء الفندق.",
+    concept: "Language Functions — Polite Rejection (الرفض المهذب)",
+    others: "امتلاء الفندق يعني عدم إمكانية الحجز، وهو عكس القبول (D)، وليس تحذيراً (B) أو استنتاجاً (C).",
+    note: "I'm afraid (that)... = أخشى أن... (أسلوب مهذب للرفض أو نقل خبر غير سار).",
+    sum: "I'm afraid that the hotel is full = رفض الطلب بأسلوب مهذب (To reject)."
+  },
+  {
+    n: 32,
+    q: "Could we go home now?",
+    qa: "هل يمكننا الذهاب إلى المنزل الآن؟",
+    o: [["To announce", "الإعلان"], ["To take permission", "طلب الإذن"], ["To direct", "التوجيه / إعطاء أمر"], ["To intimidate", "التخويف"]],
+    c: 1,
+    why: "صياغة السؤال باستخدام \"Could we + الفعل المجرد\" هي وظيفة لغوية مهذبة لطلب الإذن والاستئذان (To take / ask for permission).",
+    concept: "Language Functions — Asking for Permission (طلب الإذن)",
+    others: "السؤال المهذب بـ Could we ليس إعلاناً (A) ولا أمراً (C) ولا تخويفاً (D).",
+    note: "Can I / Could I / Could we + مصدر = صيغ طلب الإذن.",
+    sum: "Could we go home now? = طلب الإذن (To take permission)."
+  },
+  {
+    n: 33,
+    q: "Can I have my bills please?",
+    qa: "هل يمكنني الحصول على فواتيري من فضلك؟",
+    o: [["To request", "الطلب"], ["To suggest", "الاقتراح"], ["To confirm", "التأكيد"], ["To compromise", "التسوية / التوصل إلى حل وسط"]],
+    c: 0,
+    why: "يبدأ السؤال بـ \"Can I have...\" وينتهي بـ \"please\"، وهو التركيب الكلاسيكي لتقديم طلب مهذب (To request).",
+    concept: "Language Functions — Polite Request (الطلب المهذب)",
+    others: "الجملة ليست اقتراحاً (B) ولا تأكيداً (C) ولا تسوية (D).",
+    note: "Can I have ... please? = صيغة طلب مهذبة للحصول على شيء.",
+    sum: "Can I have ... please? = تقديم طلب (To request)."
+  },
+  {
+    n: 34,
+    q: "Speaker A: I have an interview with a big company tomorrow.\nSpeaker B: You should prepare for it.",
+    qa: "المتحدث A: لدي مقابلة مع شركة كبيرة غداً.\nالمتحدث B: يجب عليك أن تستعد لها.",
+    o: [["Apologize", "الاعتذار"], ["Advice", "النصيحة"], ["Necessity", "الضرورة"], ["Disagree", "عدم الموافقة"]],
+    c: 1,
+    why: "استخدام الفعل المساعد \"should\" يعبر وظيفياً وقواعدياً عن تقديم النصيحة والتوجيه (Advice).",
+    concept: "Modal Verbs — Should for Advice (استخدام should للنصيحة)",
+    others: "الضرورة القوية تُستخدم لها must/have to (C)، والجملة لا تحتوي اعتذاراً (A) أو اعتراضاً (D).",
+    note: "You should + Base Verb = أنصحك أن / ينبغي عليك.",
+    sum: "استخدام should = تقديم النصيحة (Advice)."
+  },
+  {
+    n: 35,
+    q: "He is going to the meeting tonight. “He” is:",
+    qa: "هو ذاهب إلى الاجتماع الليلة. كلمة \"He\" هي:",
+    o: [["Possessive pronoun", "ضمير ملكية"], ["Demonstrative pronoun", "اسم إشارة"], ["Relative pronoun", "ضمير موصول"], ["Personal pronoun", "ضمير شخصي"]],
+    c: 3,
+    why: "الضمير \"He\" يُصنف قواعدياً كضمير فاعل شخصي (Personal pronoun) يُشير إلى المفرد المذكر الغائب.",
+    concept: "Parts of Speech — Pronouns Classification (تصنيف الضمائر)",
+    others: "ضمائر الملكية مثل his/yours (A)، وأسماء الإشارة مثل this/that (B)، وضمائر الوصل مثل who/which (C).",
+    note: "الضمائر الشخصية (I, you, he, she, it, we, they) تحل محل الأسماء.",
+    sum: "He = ضمير شخصي (Personal pronoun)."
+  },
+  {
+    n: 36,
+    q: "Nina: --------------------------\nAziz: You have to wear glasses.\nNina: I already have contact lenses.\nAziz: You should make new glasses then.",
+    qa: "نينا: __________________________\nعزيز: يجب عليك ارتداء النظارات.\nنينا: لدي بالفعل عدسات لاصقة.\nعزيز: إذن يجب عليك صنع نظارات جديدة.",
+    o: [["I can’t see words on the board", "لا أستطيع رؤية الكلمات الموجودة على السبورة"], ["The class is noisy", "الصف صاخب"], ["Your sunglasses are stylish", "نظارتك الشمسية أنيقة"], ["I’m not interested in fashion", "أنا غير مهتمة بالموضة"]],
+    c: 0,
+    why: "توجيه عزيز لنينا بضرورة ارتداء نظارات أو صنع نظارات جديدة يفيد بأنها تعاني من مشكلة في الرؤية، وهي: \"لا أستطيع رؤية الكلمات على السبورة\" (I can't see words on the board).",
+    concept: "Contextual Dialogue Completion (إكمال الحوار وفق السياق)",
+    others: "ضوضاء الصف (B) أو الموضة والنظارات الشمسية (C, D) لا تستدعي نصيحة طبية بارتداء نظارات.",
+    note: "وجود كلمات مفتاحية مثل glasses و contact lenses يوجهنا مباشرة لمشكلة الإبصار.",
+    sum: "النصيحة بارتداء نظارات سببها عدم وضوح الرؤية (I can't see words on the board)."
+  },
+  {
+    n: 37,
+    q: "I was born ------- January.",
+    qa: "وُلدت في شهر يناير.",
+    o: [["Of", "من"], ["In", "في"], ["On", "على / في"], ["With", "مع"]],
+    c: 1,
+    why: "قاعدة حروف الجر مع الزمن: نستخدم حرف الجر \"in\" دائماً مع شهور السنة وفصولها والسنوات (مثل: in January).",
+    concept: "Prepositions of Time: In, On, At (حروف الجر الزمنية)",
+    others: "حرف الجر on يُستخدم مع الأيام والتواريخ المحددة باليوم (on Monday / on Jan 5th)، وليس مع الشهر منفرداً.",
+    note: "in + الشهور والسنوات | on + الأيام | at + الساعات.",
+    sum: "قبل أسماء الشهور (January) نستخدم حرف الجر In."
+  },
+  {
+    n: 38,
+    q: "We could go to the store.",
+    qa: "يمكننا الذهاب إلى المتجر.",
+    o: [["Offer", "عرض"], ["Request", "طلب"], ["Invite", "دعوة"], ["Suggest", "اقتراح"]],
+    c: 3,
+    why: "استخدام \"We could + المصدر\" هو التركيب المعتاد لتقديم اقتراح للقيام بنشاط مشترك (Suggest).",
+    concept: "Language Functions — Making Suggestions (تقديم الاقتراحات)",
+    others: "الجملة ليست عرض مساعدة لشخص آخر (A) ولا طلباً (B) ولا دعوة رسمية (C).",
+    note: "We could + Base Verb / Let's + Base Verb = أساليب تقديم الاقتراح.",
+    sum: "We could go... = تقديم اقتراح (Suggest)."
+  },
+  {
+    n: 39,
+    q: "No Walking on the grass.",
+    qa: "ممنوع المشي على العشب.",
+    o: [["To command", "إصدار أمر"], ["To wish", "التمني"], ["To deny", "الإنكار / الرفض"], ["To rest", "الراحة"]],
+    c: 0,
+    why: "صيغة النهي المكتوبة على اللافتات واللوائح (No + verb-ing) تُعد أمراً رسمياً ملزماً بالامتناع عن الفعل (To command / Prohibition).",
+    concept: "Public Signs & Prohibitions (اللافتات الإرشادية وصيغ المنع والأمر)",
+    others: "اللافتة تحظر المشي وهي ليست تمنياً (B) أو إنكاراً (C) أو راحة (D).",
+    note: "No + V-ing (مثل No smoking / No parking) = منع وأمر ملزم.",
+    sum: "No Walking on the grass = صيغة أمر ومنع (To command)."
+  },
+  {
+    n: 40,
+    q: "Maria: It’s pretty good. I think I’ve learned a lot of English so far.\nAli: Yeah, I only wish the classes were a little __________, though, because we don’t get enough chance to talk. But I like my teachers a lot.",
+    qa: "ماريا: إنه جيد جداً. أعتقد أنني تعلمت الكثير من اللغة الإنجليزية حتى الآن.\nعلي: نعم، أتمنى فقط لو كانت الصفوف __________ قليلاً، لأننا لا نحصل على فرصة كافية للتحدث. لكنني أحب معلميّ كثيراً.",
+    o: [["Higher", "أعلى"], ["Smaller", "أصغر"], ["Shorter", "أقصر"], ["Bigger", "أكبر"]],
+    c: 2,
+    why: "وفقاً لمفتاح الإجابة والشرح المرفق في المصدر: الإجابة المعتمدة في الامتحان هي \"Shorter\" (C).",
+    concept: "Dialogue Vocabulary & Exam Key Alignment (مفردات الحوار ومطابقة مفتاح الاختبار)",
+    others: "مفتاح الإجابة الرسمي في المصدر يحدد الخيار (C) Shorter كإجابة معتمدة لهذا السؤال.",
+    note: "تمت مطابقة هذا السؤال بدقة مع مفتاح الإجابة الرسمي المرفق في المصدر (40. C).",
+    sum: "الإجابة المعتمدة في مفتاح الاختبار لهذا السؤال هي Shorter (C)."
+  },
+  {
+    n: 41,
+    q: "___________ is a gift from my grandmother.",
+    qa: "___________ هدية من جدتي.",
+    o: [["The ring", "الخاتم"], ["The rings", "الخواتم"], ["The ringing", "الرنين"], ["The ringer", "الجرس / الشخص الذي يرن"]],
+    c: 0,
+    why: "الفعل المساعد \"is\" مفرد، لذا يجب أن يكون الفاعل اسماً مفرداً طبقاً لقاعدة مطابقة الفاعل لفعله (Subject-Verb Agreement) وهو \"The ring\" (الخاتم).",
+    concept: "Subject-Verb Agreement (مطابقة الفاعل والفعل)",
+    others: "The rings اسم جمع يتطلب are (B)، وThe ringing/The ringer لا تناسبان معنى الهدية هنا (C, D).",
+    note: "الفاعل المفرد يأخذ is، والفاعل الجمع يأخذ are.",
+    sum: "وجود الفعل المفرد is يتطلب الفاعل المفرد The ring."
+  },
+  {
+    n: 42,
+    q: "The past participle form of the verb “Fly” is:",
+    qa: "صيغة اسم المفعول (Past Participle) للفعل \"Fly\" هي:",
+    o: [["Flow", "يتدفق"], ["Flowing", "يطير / متدفق"], ["Flown", "طار (التصريف الثالث)"], ["Flew", "طار (ماضي بسيط)"]],
+    c: 2,
+    why: "تصريفات الفعل غير القياسي (Fly): المصدر Fly، والماضي البسيط Flew، واسم المفعول / التصريف الثالث (Past Participle) هو \"Flown\".",
+    concept: "Irregular Verbs Conjugation (تصريف الأفعال الشاذة)",
+    others: "Flew هو الماضي البسيط (D)، وFlowing اسم فاعل/مضارع مستمر (B)، وFlow فعل مختلف بمعنى يتدفق (A).",
+    note: "Fly -> Flew -> Flown.",
+    sum: "التصريف الثالث للفعل Fly هو Flown."
+  },
+  {
+    n: 43,
+    q: "Basketball is:",
+    qa: "كلمة Basketball هي:",
+    o: [["Countable noun", "اسم معدود"], ["Uncountable noun", "اسم غير معدود"], ["Compound noun", "اسم مركب"], ["Comparative noun", "اسم تفضيل / اسم مقارن"]],
+    c: 2,
+    why: "تتكون كلمة \"Basketball\" من دمج كلمتين مستقلتين (Basket + Ball) لإنتاج كلمة واحدة ذات معنى مستقل، ويُسمى هذا النوع لغوياً بالاسم المركب (Compound noun).",
+    concept: "Word Formation — Compound Nouns (الأسماء المركبة)",
+    others: "الهدف من السؤال اختبار بنية الكلمة المكونة من جزأين (Basket + Ball).",
+    note: "أمثلة أخرى للأسماء المركبة: football, bedroom, sunglasses.",
+    sum: "Basket + Ball = اسم مركب (Compound noun)."
+  },
+  {
+    n: 44,
+    q: "We had _______ the dinner before her father arrived.",
+    qa: "كنا قد أنهينا العشاء قبل أن يصل والدها.",
+    o: [["Finished", "أنهى / أنهينا"], ["Finishing", "إنهاء"], ["Finishes", "ينهي"], ["Finish", "ينهي / إنهاء"]],
+    c: 0,
+    why: "الجملة في زمن الماضي التام (Past Perfect) الذي يتكون من (had + التصريف الثالث P.P)، لأن حدث الانتهاء من العشاء وقع واكتمل قبل وصول الأب في الماضي (before her father arrived).",
+    concept: "Past Perfect Tense (زمن الماضي التام)",
+    others: "بعد had في زمن الماضي التام نستخدم التصريف الثالث Finished وليس -ing (B) أو المضارع (C, D).",
+    note: "had + Past Participle (Finished) ... before + Past Simple (arrived).",
+    sum: "had + التصريف الثالث للفعل finish = Finished."
+  },
+  {
+    n: 45,
+    q: "Let me get into the car, please.",
+    qa: "اسمح لي بالدخول إلى السيارة، من فضلك.",
+    o: [["Request", "طلب"], ["Suggest", "اقتراح"], ["Offer", "عرض"], ["Protesting", "احتجاج"]],
+    c: 0,
+    why: "العبارة تبدأ بـ \"Let me\" وتنتهي بكلمة الأدب \"please\"، وهي صياغة واضحة لتقديم طلب مهذب (Request).",
+    concept: "Language Functions — Polite Requests (الطلبات المهذبة)",
+    others: "الجملة لا تقدم اقتراحاً مشتركاً (B) ولا عرضاً للغير (C) ولا احتجاجاً (D).",
+    note: "Let me ... please = طلب السماح أو الإذن بأدب.",
+    sum: "Let me ... please = طلب (Request)."
+  },
+  {
+    n: 46,
+    q: "Dina travels more than 10 times a year.\nSara only travels once a year.\nWhat can you predict about Dina?",
+    qa: "دينا تسافر أكثر من 10 مرات في السنة.\nسارة تسافر مرة واحدة فقط في السنة.\nماذا يمكنك أن تستنتج عن دينا؟",
+    o: [["Dina loves food", "دينا تحب الطعام"], ["Sara studies a lot", "سارة تدرس كثيراً"], ["Dina travels for business", "دينا تسافر من أجل العمل"], ["Sara and Dina are good friends", "سارة ودينا صديقتان جيدتان"]],
+    c: 2,
+    why: "السفر المتكرر بكثافة (أكثر من 10 مرات في السنة) مقارنة بسارة التي تسافر مرة واحدة للسياحة يرجح منطقياً أن طبيعة أسفار دينا مرتبطة بالعمل والوظيفة (Dina travels for business).",
+    concept: "Logical Prediction & Inference (التنبؤ والاستنتاج المنطقي)",
+    others: "النص لم يذكر الطعام (A) ولا دراسة سارة (B) ولا صداقتهما (D).",
+    note: "الاستنتاج المنطقي يعتمد على المعطيات العددية في النص (10+ مرات سنوياً).",
+    sum: "السفر أكثر من 10 مرات سنوياً يرجح أنه سفر عمل (Dina travels for business)."
+  },
+  {
+    n: 47,
+    q: "Each of the students ----------- lost their book.",
+    qa: "كل واحد من الطلاب __________ كتابه.",
+    o: [["Have", "لديهم"], ["Has", "لديه"], ["Will", "سوف"], ["For", "من أجل"]],
+    c: 1,
+    why: "كلمة \"Each\" ضمير توزيعي يُعامل نحوياً كفاعل مفرد دائماً، حتى وإن جاء بعده اسم جمع مجرور (of the students)، والفاعل المفرد يتطلب الفعل \"Has\".",
+    concept: "Subject-Verb Agreement with Indefinite Pronouns (مطابقة الفعل مع Each)",
+    others: "Have تُستخدم مع الفاعل الجمع (A)، وWill لا تتبعها lost كتصريف ثالث بدون have (C).",
+    note: "Each / Every / Everyone / Everybody -> تعامل دائماً معاملة المفرد وتأخذ Has / Is.",
+    sum: "Each تعامل معاملة المفرد دائماً -> نختار Has."
+  },
+  {
+    n: 48,
+    q: "The book is yours. “Yours” is:",
+    qa: "الكتاب لك. كلمة \"Yours\" هي:",
+    o: [["Demonstrative pronoun", "ضمير إشارة"], ["Personal pronoun", "ضمير شخصي"], ["Possessive pronoun", "ضمير ملكية"], ["Adverb", "ظرف"]],
+    c: 2,
+    why: "كلمة \"Yours\" تُصنف قواعدياً كضمير ملكية (Possessive pronoun) لأنها تأتي منفردة في نهاية الجملة وتحل محل الاسم المملوك (على عكس صفة الملكية your التي تستلزم اسماً بعدها).",
+    concept: "Possessive Pronouns vs. Possessive Adjectives (ضمائر الملكية وصفات الملكية)",
+    others: "ليست اسم إشارة (A) ولا ضمير فاعل شخصي (B) ولا ظرفاً (D).",
+    note: "ضمائر الملكية المستقلة: mine, yours, his, hers, ours, theirs.",
+    sum: "Yours (تأتي دون اسم بعدها وتدل على الملكية) = Possessive pronoun."
+  },
+  {
+    n: 49,
+    q: "How -------------------- now?",
+    qa: "كيف تشعر الآن؟",
+    o: [["Are you feeling", "هل تشعر"], ["Do you feel", "هل تشعر"], ["Are you feel", "هل أنت تشعر"], ["You feeling", "أنت تشعر"]],
+    c: 1,
+    why: "تم اعتماد صيغة المضارع البسيط في السؤال عن الحال والشعور في مفتاح الاختبار الرسمي: \"How do you feel now?\".",
+    concept: "Present Simple for Feelings & States (المضارع البسيط للسؤال عن الشعور)",
+    others: "Are you feel (C) خطأ قواعدي لجمع فعل الكينونة مع المصدر، وYou feeling (D) ينقصها فعل مساعد.",
+    note: "أفعال الحواس والشعور (مثل feel) تُستخدم في صيغة المضارع البسيط في أسئلة الاختبار المعتمدة.",
+    sum: "الصيغة المعتمدة في الاختبار للسؤال عن الشعور هي Do you feel."
+  },
+  {
+    n: 50,
+    q: "Speaker A: How was your trip?\nSpeaker B: It was amazing, the weather was great and I had seen many beautiful places.\nWhat are they talking about?",
+    qa: "المتحدث A: كيف كانت رحلتك؟\nالمتحدث B: كانت رائعة، كان الطقس جميلاً وقد رأيت العديد من الأماكن الجميلة.\nعن ماذا يتحدثان؟",
+    o: [["The places", "الأماكن"], ["The trip", "الرحلة"], ["The weather", "الطقس"], ["The cost of the trip", "تكلفة الرحلة"]],
+    c: 1,
+    why: "السؤال الأساسي الذي افتتح الحوار كان عن الرحلة (\"How was your trip?\")، والتفاصيل المذكورة عن الطقس والأماكن كانت لوصف مجريات هذه الرحلة، فالموضوع الرئيسي هو الرحلة (The trip).",
+    concept: "Identifying Main Topic vs. Supporting Details (الموضوع الرئيسي والتفاصيل الداعمة)",
+    others: "الأماكن (A) والطقس (C) مجرد تفاصيل فرعية ضمن وصف الرحلة، والتكلفة (D) لم تُذكر.",
+    note: "السؤال الافتتاحي غالباً ما يحدد الموضوع الرئيسي للمحادثة.",
+    sum: "موضوع المحادثة الرئيسي هو الرحلة (The trip)."
+  },
+  {
+    n: 51,
+    q: "The weather is sunny -------------- very cold.",
+    qa: "الطقس مشمس __________ بارد جداً.",
+    o: [["Since", "منذ / لأن"], ["Is", "يكون"], ["But", "لكن"], ["Such", "مثل هذا"]],
+    c: 2,
+    why: "تُستخدم أداة الربط \"but\" للربط بين صفتين أو فكرتين متناقضتين (Contrast). المعنى هنا: الطقس مشمس ومع ذلك هو شديد البرودة، وهذا التناقض يستلزم \"But\".",
+    concept: "Coordinating Conjunctions — But for Contrast (أداة الربط but للتناقض)",
+    others: "Since تفيد السبب (A)، وIs تكرر الفعل المساعد (B)، وSuch لا تربط صفتين متناقضتين (D).",
+    note: "مشمس (sunny) + بارد جداً (very cold) = تناقض يُربط بـ but.",
+    sum: "الربط بين صفتين متناقضتين يتم باستخدام But."
+  },
+  {
+    n: 52,
+    q: "Many of the novels of Kurt Vonnegut __________ remarkable skepticism about the ultimate value of technological advances.",
+    qa: "تُظهر العديد من روايات كورت فونيغت __________ شكوكاً ملحوظة حول القيمة النهائية للتطورات التكنولوجية.",
+    o: [["Display", "تُظهر"], ["They display", "هي تُظهر"], ["Will have displayed", "ستكون قد أظهرت"], ["Had displayed", "كانت قد أظهرت"]],
+    c: 0,
+    why: "فاعل الجملة اسم جمع (\"Many of the novels\") والجملة تفتقر إلى فعل رئيسي، لذا تحتاج إلى فعل مضارع بسيط يتطابق مع الفاعل الجمع للتعبير عن حقيقة أدبية عامة وهو \"Display\".",
+    concept: "Subject-Verb Agreement & Literary Present (المضارع البسيط للحقائق الأدبية)",
+    others: "They display (B) تكرر الفاعل بضمير زائد، والأزمنة التامة المستقبلية والماضية (C, D) لا تناسب الحقائق الأدبية العامة.",
+    note: "نستخدم المضارع البسيط عند الحديث عن محتوى الكتب والروايات.",
+    sum: "الفاعل الجمع novels + حقيقة أدبية = فعل مضارع بسيط مجرد Display."
+  },
+  {
+    n: 53,
+    q: "She will get a scholarship if she __________ for one.",
+    qa: "ستحصل على منحة دراسية إذا __________ للحصول على واحدة.",
+    o: [["To apply", "أن تتقدم"], ["For apply", "من أجل التقديم"], ["Applies", "تتقدم"], ["Wouldn’t apply", "لن تتقدم"]],
+    c: 2,
+    why: "الجملة تتبع قاعدة الحالة الشرطية الأولى (First Conditional): بما أن جواب الشرط يحتوي على \"will get\" فإن جملة \"if\" تأتي في المضارع البسيط، ولأن الفاعل مفرد مؤنث (she) نختار \"Applies\".",
+    concept: "First Conditional (الحالة الشرطية الأولى)",
+    others: "المصدر To apply (A) وFor apply (B) غير صحيحين بعد الفاعل she، وWouldn't apply (D) تخص الحالة الثانية.",
+    note: "If + Present Simple (she applies), Subject + will + Base Verb.",
+    sum: "حالة شرطية أولى مع الفاعل المفرد she -> نختار المضارع البسيط Applies."
+  },
+  {
+    n: 54,
+    q: "I’m reading a Shakespearean play for my literature class.",
+    qa: "أنا أقرأ مسرحية لشكسبير من أجل مادة الأدب الخاصة بي.",
+    o: [["Descriptive adjective", "صفة وصفية"], ["Quantitative adjective", "صفة كمية"], ["Definite adjective", "صفة محددة"], ["Proper adjective", "صفة مشتقة من اسم علم"]],
+    c: 3,
+    why: "كلمة \"Shakespearean\" مشتقة من اسم علم لشخص (Shakespeare) وتبدأ بحرف كبير، والصفات المشتقة من أسماء الأعلام أو الدول والأشخاص تُصنف نحوياً كصفات مشتقة من اسم علم (Proper adjective).",
+    concept: "Types of Adjectives — Proper Adjectives (الصفات المشتقة من أسماء العلم)",
+    others: "ليست صفة كمية (B) ولا أداة تعريف (C)، وتصنيفها الدقيق لاشتقاقها من اسم علم هو Proper adjective.",
+    note: "أمثلة أخرى: Iraqi, American, Victorian, Shakespearean (تبدأ دائماً بحرف كبير).",
+    sum: "Shakespearean مشتقة من اسم علم -> Proper adjective."
+  },
+  {
+    n: 55,
+    q: "What shall I do for you?",
+    qa: "ماذا يمكنني أن أفعل لك؟",
+    o: [["To command", "لإصدار أمر"], ["To test", "للاختبار"], ["To offer", "لتقديم عرض / خدمة"], ["To request", "لطلب شيء"]],
+    c: 2,
+    why: "استخدام \"Shall I...?\" هو الأسلوب المهذب المتبع لتقديم المساعدة والخدمة للآخرين (To offer).",
+    concept: "Language Functions — Offering Help (تقديم العرض والمساعدة)",
+    others: "المتحدث يعرض خدماته على المخاطب، فليس أمراً (A) ولا اختباراً (B) ولا طلباً لنفسه (D).",
+    note: "Shall I + Base Verb? = هل أساعدك في... / ماذا أفعل لك؟ (عرض خدمة).",
+    sum: "What shall I do for you? = تقديم عرض ومساعدة (To offer)."
+  },
+  {
+    n: 56,
+    q: "You mustn’t play tennis inside the house.",
+    qa: "يجب ألاّ تلعب التنس داخل المنزل.",
+    o: [["Obligation", "الإلزام"], ["Suggestion", "الاقتراح"], ["Emphasis", "التأكيد"], ["A fact", "حقيقة"]],
+    c: 0,
+    why: "استخدام الفعل الناقص \"mustn't\" يدل على النهي القاطع والمنع والتحريم، وهو فرع من فروع الإلزام بعدم الفعل (Negative Obligation / Prohibition).",
+    concept: "Modal Verbs — Must / Mustn't for Obligation (الإلزام والمنع)",
+    others: "mustn't أقوى بكثير من مجرد اقتراح (B) وليست حقيقة علمية (D).",
+    note: "must (إلزام بالفعل) | mustn't (إلزام بالامتناع والمنع).",
+    sum: "استخدام mustn't يندرج تحت وظيفة الإلزام والمنع (Obligation)."
+  },
+  {
+    n: 57,
+    q: "I think this shirt is rather expensive.",
+    qa: "أعتقد أن هذا القميص غالي الثمن إلى حد ما.",
+    o: [["Expressing a statement", "التعبير عن تصريح"], ["Expressing an adjective", "التعبير عن صفة"], ["Expressing an opinion", "التعبير عن رأي"], ["Making a complaint", "تقديم شكوى"]],
+    c: 2,
+    why: "تبدأ الجملة بعبارة \"I think\" (أعتقد / أرى) وهي الصياغة الأساسية والدالة على التعبير عن الرأي الشخصي ووجهة النظر (Expressing an opinion).",
+    concept: "Language Functions — Expressing Opinions (التعبير عن الرأي)",
+    others: "وجود I think يحدد الوظيفة مباشرة كرأي شخصي وليس شكوى رسمية (D).",
+    note: "I think / In my opinion / I believe = عبارات التعبير عن الرأي.",
+    sum: "عبارة I think = التعبير عن رأي (Expressing an opinion)."
+  },
+  {
+    n: 58,
+    q: "Have you thought about travelling abroad.",
+    qa: "هل فكرت في السفر إلى الخارج؟",
+    o: [["Advise", "نصيحة"], ["Oblige", "إلزام"], ["Regret", "ندم"], ["Request", "طلب"]],
+    c: 0,
+    why: "السؤال بصيغة \"Have you thought about...?\" (هل فكرت في كذا؟) هو أسلوب مهذب وغير مباشر لتقديم النصيحة والاقتراح لشخص ما (Advise).",
+    concept: "Language Functions — Indirect Advice (النصيحة غير المباشرة)",
+    others: "ليس فيه إلزام (B) ولا ندم (C) ولا طلب خدمة (D).",
+    note: "Have you thought about + V-ing? = أسلوب مهذب لطرح فكرة أو نصيحة.",
+    sum: "Have you thought about...? = تقديم نصيحة (Advise)."
+  },
+  {
+    n: 59,
+    q: "She sings beautifully.",
+    qa: "هي تغني بشكل جميل.",
+    o: [["Adverb of manner", "ظرف طريقة"], ["Adverb of time", "ظرف زمان"], ["Adverb of certainty", "ظرف يقين"], ["Adverb of frequency", "ظرف تكرار"]],
+    c: 0,
+    why: "كلمة \"beautifully\" ظرف ينتهي بـ (-ly) يوضح طريقة وكيفية أداء فعل الغناء، لذا يُصنف كظرف حال / طريقة (Adverb of manner).",
+    concept: "Types of Adverbs — Adverbs of Manner (ظروف الطريقة والحال)",
+    others: "لا يدل على وقت (B) ولا يقين (C) ولا تكرار مثل always (D).",
+    note: "ظروف الطريقة تجيب عن السؤال (كيف؟ How?) وغالباً تنتهي بـ -ly.",
+    sum: "beautifully يصف كيفية الغناء -> Adverb of manner."
+  },
+  {
+    n: 60,
+    q: "I have a meeting on Monday.",
+    qa: "لدي اجتماع يوم الاثنين.",
+    o: [["Expressing location", "التعبير عن المكان"], ["Expressing time", "التعبير عن الوقت"], ["Expressing direction", "التعبير عن الاتجاه"], ["Indicating a specific place", "الإشارة إلى مكان محدد"]],
+    c: 1,
+    why: "شبه الجملة \"on Monday\" تدل على يوم وزمن حدوث الاجتماع (يوم الاثنين)، والوظيفة الدلالية لها هي التعبير عن الوقت (Expressing time).",
+    concept: "Prepositional Phrases of Time (شبه الجملة الدالة على الزمن)",
+    others: "Monday يوم من أيام الأسبوع وليس مكاناً (A, D) ولا اتجاهاً (C).",
+    note: "on + أيام الأسبوع (on Monday) = تحديد الزمن.",
+    sum: "on Monday = التعبير عن الوقت (Expressing time)."
+  },
+  {
+    n: 61,
+    q: "Customer: Could you hand me the menu please.\nWaiter: Here you go.\nCustomer: …\nWaiter: We don’t serve seafood today, I am sorry.",
+    qa: "الزبون: هل يمكنك أن تعطيني قائمة الطعام من فضلك؟\nالنادل: تفضل.\nالزبون: …\nالنادل: نحن لا نقدم المأكولات البحرية اليوم، أنا آسف.",
+    o: [["Is that seat taken?", "هل هذا المقعد مشغول؟"], ["I am unable to read it", "لا أستطيع قراءتها"], ["The choices are too many", "الخيارات كثيرة جداً"], ["Which page is for fish please?", "أي صفحة مخصصة للأسماك من فضلك؟"]],
+    c: 3,
+    why: "رد النادل بالاعتذار عن عدم تقديم مأكولات بحرية اليوم (\"We don't serve seafood today\") يعني بالضرورة أن الزبون استفسر عن الأسماك في القائمة: \"أي صفحة مخصصة للأسماك من فضلك؟\".",
+    concept: "Contextual Clues in Service Dialogues (قرائن السياق في حوارات المطاعم)",
+    others: "المقاعد (A) أو عدم القدرة على القراءة (B) أو كثرة الخيارات (C) لا علاقة لها بالمأكولات البحرية (seafood).",
+    note: "ربط كلمة fish بكلمة seafood في رد النادل يحسم الإجابة فوراً.",
+    sum: "اعتذار النادل عن عدم توفر seafood يسبقه سؤال الزبون عن السمك (Which page is for fish please?)."
+  },
+  {
+    n: 62,
+    q: "Basil: Our friend is in a big trouble.\nHatim: I heard about that. I wish I can help but it’s really impossible to give a hand.",
+    qa: "باسل: صديقنا في مشكلة كبيرة.\nحاتم: سمعت عن ذلك. أتمنى لو كنت أستطيع المساعدة، لكن من المستحيل حقاً تقديم المساعدة.",
+    o: [["Expressing disagreement", "التعبير عن عدم الموافقة"], ["Express wish", "التعبير عن التمني"], ["Express regret", "التعبير عن الندم"], ["Express annoyance", "التعبير عن الانزعاج"]],
+    c: 1,
+    why: "استخدام حاتم للفعل \"wish\" في جملة \"I wish I can help\" (أتمنى لو كان بإمكاني المساعدة) يعكس صراحة وظيفة التمني (Express wish).",
+    concept: "Language Functions — Expressing Wishes (التعبير عن التمني)",
+    others: "الفعل الصريح wish يحدد الوظيفة مباشرة كتعبير عن التمني وليس اعتراضاً (A) أو انزعاجاً (D).",
+    note: "I wish ... = أتمنى لو... (وظيفة التمني).",
+    sum: "استخدام I wish = التعبير عن التمني (Express wish)."
+  },
+  {
+    n: 63,
+    q: "This book belongs to John.",
+    qa: "هذا الكتاب ملك لجون.",
+    o: [["Stating possession", "التعبير عن الملكية"], ["Indicating source or origin", "الإشارة إلى المصدر أو الأصل"], ["Location", "المكان"], ["Describing relationship", "وصف العلاقة"]],
+    c: 0,
+    why: "الفعل الاصطلاحي \"belongs to\" يعني يعود ملكه إلى / يخص شخصاً ما، ووظيفته هي بيان الملكية (Stating possession).",
+    concept: "Verbs of Possession (أفعال الملكية)",
+    others: "لا يدل على مكان الكتاب (C) ولا مصدره الجغرافي (B).",
+    note: "belong to = يخص / يملك (تعبير عن الملكية).",
+    sum: "belongs to = التعبير عن الملكية (Stating possession)."
+  },
+  {
+    n: 64,
+    q: "Man: How are you going to travel?\nWoman: Actually, I am not flying. I’m going to the conference by bus. I have to leave tomorrow because it’s going to take two days to get there.\nHow is the woman travelling?",
+    qa: "الرجل: كيف ستسافرين؟\nالمرأة: في الواقع، لن أسافر بالطائرة. سأذهب إلى المؤتمر بالحافلة. يجب أن أغادر غداً لأن الوصول إلى هناك سيستغرق يومين.\nكيف تسافر المرأة؟",
+    o: [["By plane", "بالطائرة"], ["By flying", "بالطيران"], ["By bus", "بالحافلة"], ["By car", "بالسيارة"]],
+    c: 2,
+    why: "صرحت المرأة بوضوح بأنها لن تسافر جواً، بل ستذهب بواسطة الحافلة: \"I'm going to the conference by bus\".",
+    concept: "Direct Detail Comprehension (استخراج المعلومات المباشرة من النص)",
+    others: "نفت السفر بالطائرة (I am not flying) مما يستبعد (A, B)، ولم تذكر السيارة (D).",
+    note: "by + وسيلة النقل (by bus) بدون أداة تعريف.",
+    sum: "I'm going ... by bus -> ستسافر بالحافلة (By bus)."
+  },
+  {
+    n: 65,
+    q: "Tom: ........................................ Does she have a favorite type of cuisine?\nAdam: She loves Italian cuisine, especially pasta and pizza.",
+    qa: "توم: ........................................ هل لديها نوع مفضل من المأكولات؟\nآدم: إنها تحب المطبخ الإيطالي، وخاصة المعكرونة والبيتزا.",
+    o: [["Where does she like to go for dinner?", "إلى أين تحب أن تذهب لتناول العشاء؟"], ["Is she a fan of spicy food", "هل تحب الطعام الحار؟"], ["Does she enjoy cooking international dishes", "هل تستمتع بطهي الأطباق العالمية؟"], ["What is her go to comfort food", "ما طعامها المفضل الذي تلجأ إليه للشعور بالراحة؟"]],
+    c: 1,
+    why: "يمثل الخيار (B) استفساراً تمهيدياً من توم عن ذوقها في أنواع الطعام (هل هي من محبي الطعام الحار؟ وهل لديها نوع مطبخ مفضل؟) ليجيبه آدم بأنها تفضل المطبخ الإيطالي.",
+    concept: "Conversational Flow & Exam Key Alignment (تسلسل الحوار ومطابقة مفتاح الاختبار)",
+    others: "سؤال توم عن الطعام الحار يتبع بسؤال عام عن المطبخ المفضل، وهو الخيار المعتمد في مفتاح الإجابة الرسمي (65. B).",
+    note: "مطابق لمفتاح الإجابة الرسمي في المصدر (65. B).",
+    sum: "السؤال التمهيدي المعتمد في الحوار هو Is she a fan of spicy food (B)."
+  },
+  {
+    n: 66,
+    q: "What does the idiom “cost an arm and a leg” mean?",
+    qa: "ماذا يعني التعبير الاصطلاحي \"cost an arm and a leg\"؟",
+    o: [["To be very cheap", "أن يكون رخيصاً جداً"], ["To be very expensive", "أن يكون غالياً جداً"], ["To be free", "أن يكون مجانياً"], ["To be affordable", "أن يكون سعره في المتناول"]],
+    c: 1,
+    why: "هذا التعبير الاصطلاحي (Idiom) يُستخدم مجازياً للإشارة إلى أن الشيء باهظ الثمن ومكلف للغاية (To be very expensive).",
+    concept: "English Idioms — Money & Cost (التعابير الاصطلاحية المتعلقة بالتكلفة)",
+    others: "الخيارات A وC وD تعني الرخص أو المجانية وهي عكس معنى المصطلح تماماً.",
+    note: "cost an arm and a leg = يكلف ثروة / غالٍ جداً.",
+    sum: "cost an arm and a leg = غالي الثمن جداً (To be very expensive)."
+  },
+  {
+    n: 67,
+    q: "Sami: How may I help you madam Lily?\nMadam Lily: I’d like to arrange an appointment for visiting Dr. Najy on Tuesday in the afternoon at 4 o’clock, please.\nWhen does Madam Lily want to visit Dr. Najy?",
+    qa: "سامي: كيف يمكنني مساعدتكِ يا سيدة ليلي؟\nالسيدة ليلي: أود تحديد موعد لزيارة الدكتور ناجي يوم الثلاثاء بعد الظهر في الساعة الرابعة، من فضلك.\nمتى تريد السيدة ليلي زيارة الدكتور ناجي؟",
+    o: [["Three o’clock in the afternoon", "الساعة الثالثة بعد الظهر"], ["Four o’clock in the afternoon", "الساعة الرابعة بعد الظهر"], ["Five o’clock in the afternoon", "الساعة الخامسة بعد الظهر"], ["Six o’clock in the afternoon", "الساعة السادسة بعد الظهر"]],
+    c: 1,
+    why: "حددت السيدة ليلي موعد الزيارة نصياً بقولها: \"in the afternoon at 4 o'clock\" (الساعة الرابعة بعد الظهر).",
+    concept: "Reading Comprehension — Specific Time Details (استخراج تفاصيل الوقت بدقة)",
+    others: "الأوقات في A وC وD تختلف عن الرقم 4 المذكور صراحة في الحوار.",
+    note: "4 o'clock in the afternoon = Four o'clock in the afternoon.",
+    sum: "الموعد المحدد في النص هو الساعة الرابعة بعد الظهر (Four o'clock in the afternoon)."
+  },
+  {
+    n: 68,
+    q: "Speaker A: What is that hunting gear for?\nSpeaker B: …",
+    qa: "المتحدث A: ما الغرض من معدات الصيد تلك؟\nالمتحدث B: …",
+    o: [["It is mine", "إنها ملكي"], ["It is deer season", "إنه موسم صيد الغزلان"], ["It is on the table", "إنها على الطاولة"], ["It is a shotgun", "إنها بندقية صيد"]],
+    c: 1,
+    why: "استفسر المتحدث الأول عن الغرض والسبب من وجود معدات الصيد (\"What ... for?\")، والرد المنطقي الذي يقدم سبباً هو: \"إنه موسم صيد الغزلان\" (It is deer season).",
+    concept: "Question-Response Matching: Purpose (مطابقة السؤال عن الغرض بالإجابة المناسبة)",
+    others: "It is mine تجيب عن الملكية (Whose)، وon the table عن المكان (Where)، وa shotgun عن الماهية (What is that).",
+    note: "السؤال بـ (What ... for?) يسأل عن السبب أو الغرض (Why).",
+    sum: "السؤال عن سبب إحضار معدات الصيد جوابه: إنه موسم الصيد (It is deer season)."
+  },
+  {
+    n: 69,
+    q: "Speaker A: -----------------------------\nSpeaker B: Wow, there are a lot of people. Your school is bigger than my school.",
+    qa: "المتحدث A: _____________________________\nالمتحدث B: واو، هناك الكثير من الأشخاص. مدرستك أكبر من مدرستي.",
+    o: [["Is your school big?", "هل مدرستك كبيرة؟"], ["How many students are there in your school?", "كم عدد الطلاب الموجودين في مدرستك؟"], ["There are more than five hundred students in my school.", "يوجد أكثر من خمسمائة طالب في مدرستي"], ["We have 50 minutes for lunch", "لدينا 50 دقيقة لتناول الغداء"]],
+    c: 2,
+    why: "رد المتحدث الثاني بالتعجب من كثرة الأشخاص وكبر حجم المدرسة استند إلى معلومة كمية ذكرها المتحدث الأول عن عدد طلاب مدرسته الكبير: \"يوجد أكثر من خمسمائة طالب في مدرستي\".",
+    concept: "Dialogue Inference — Numerical Clues (الاستنتاج الحواري عبر القرائن العددية)",
+    others: "الأسئلة في A وB لا تتناسب مع رد B الذي يعلق على معلومة سمعها للتو، وD تتحدث عن وقت الغداء.",
+    note: "عبارة \"Wow, there are a lot of people\" رد فعل طبيعي على سماع رقم كبير للطلاب.",
+    sum: "التعجب من كثرة الطلاب سببه جملة: يوجد أكثر من 500 طالب في مدرستي (C)."
+  },
+  {
+    n: 70,
+    q: "“I’m afraid I can’t ------------------------ it”",
+    qa: "\"أخشى أنني لا أستطيع __________ ذلك.\"",
+    o: [["Make", "أصنع / أفعل"], ["Think", "أفكر"], ["Live", "أعيش"], ["Come", "آتي"]],
+    c: 0,
+    why: "التعبير الاصطلاحي \"make it\" يُستخدم للاعتذار عن عدم التمكن من الحضور إلى مناسبة أو الالتزام بموعد معين (\"I can't make it\").",
+    concept: "Idiomatic Verb Collocations — Make it (المتلازمات اللفظية الاصطلاحية)",
+    others: "الفعل Come لا يتبعه الضمير it بهذا المعنى (نقول I can't come دون it).",
+    note: "I can't make it = أعتذر، لن أتمكن من الحضور / الحضور في الموعد.",
+    sum: "التعبير الثابت للاعتذار عن الحضور هو I can't make it."
+  },
+  {
+    n: 71,
+    q: "“It is raining cats and dogs” this sentence refers to the fact that -----------------------------",
+    qa: "الجملة \"It is raining cats and dogs\" تشير إلى حقيقة أن __________.",
+    o: [["There are too many animals in the streets", "هناك الكثير من الحيوانات في الشوارع"], ["There are too many animals in your house", "هناك الكثير من الحيوانات في منزلك"], ["Raining", "تمطر"], ["It is raining heavily", "إنها تمطر بغزارة"]],
+    c: 3,
+    why: "المصطلح الإنجليزي الشهير \"raining cats and dogs\" لا يُترجم حرفياً، بل يعني أن الأمطار تهطل بغزارة وشدة (It is raining heavily).",
+    concept: "Weather Idioms (التعابير الاصطلاحية الخاصة بالطقس)",
+    others: "الخياران A وB ترجمة حرفية خاطئة، وC ناقصة المعنى ولا توضح شدة المطر.",
+    note: "rain cats and dogs = rain very heavily.",
+    sum: "raining cats and dogs = تمطر بغزارة (It is raining heavily)."
+  },
+  {
+    n: 72,
+    q: "All the following words have the same meaning except:",
+    qa: "جميع الكلمات التالية لها المعنى نفسه ما عدا:",
+    o: [["Glad", "سعيد"], ["Delightful", "مسرور / ممتع"], ["Thrilled", "سعيد جداً / مبتهج"], ["Dumbfounded", "مذهول / مندهش جداً"]],
+    c: 3,
+    why: "الكلمات الثلاث الأولى (Glad, Delightful, Thrilled) تعبر عن السعادة والابتهاج والسرور، بينما كلمة \"Dumbfounded\" تعني مذهول / فاقد للنطق من شدة المفاجأة أو الصدمة وهي الكلمة المختلفة.",
+    concept: "Vocabulary — Synonyms & Odd Word Out (المترادفات والكلمة الشاذة)",
+    others: "Glad وDelightful وThrilled كلها تنتمي لحقل الفرح والبهجة.",
+    note: "Dumbfounded = مذهول / مصدوم (شعور بالدهشة لا الفرح).",
+    sum: "الكلمة المختلفة عن معاني السعادة هي Dumbfounded (مذهول)."
+  },
+  {
+    n: 73,
+    q: "Change the sentence to indirect speech: “She said, I am reading a book”",
+    qa: "حوّل الجملة إلى الكلام غير المباشر: \"قالت: أنا أقرأ كتاباً.\"",
+    o: [["She said that she reads a book", "قالت إنها تقرأ كتاباً"], ["She said that she was reading a book", "قالت إنها كانت تقرأ كتاباً"], ["She said that she read a book", "قالت إنها قرأت كتاباً"], ["She said that she will read a book", "قالت إنها ستقرأ كتاباً"]],
+    c: 1,
+    why: "عند التحويل إلى الكلام غير المباشر (Reported Speech) وفعل القول في الماضي (said)، يتغير ضمير المتكلم \"I\" إلى \"she\" ويتراجع زمن المضارع المستمر خطوة إلى الماضي ليصبح ماضياً مستمراً: \"am reading\" تصبح \"was reading\".",
+    concept: "Reported / Indirect Speech (الكلام المنقول غير المباشر)",
+    others: "reads مضارع بسيط (A)، وread ماضٍ بسيط (C)، وwill read مستقبل (D)، بينما الأصل مضارع مستمر يتحول لماضٍ مستمر.",
+    note: "Direct: am/is reading -> Indirect: was reading.",
+    sum: "المضارع المستمر (am reading) يتحول في الكلام المنقول إلى ماضٍ مستمر (was reading)."
+  },
+  {
+    n: 74,
+    q: "He finally ---------------- his bad habits",
+    qa: "لقد __________ عاداته السيئة أخيراً.",
+    o: [["Gave in", "استسلم"], ["Gave out", "نفد / انتهى"], ["Gave away", "تبرع بـ / أعطى مجاناً"], ["Gave up", "تخلى عن"]],
+    c: 3,
+    why: "الفعل الظرفي (Phrasal Verb) الذي يعني التوقف والإقلاع عن عادة سيئة هو \"give up\"، وصيغته في الماضي هي \"Gave up\".",
+    concept: "Phrasal Verbs with Give (الأفعال المركبة مع give)",
+    others: "Gave in تعني استسلم للضغط (A)، وGave out تعني وزّع أو نفد (B)، وGave away تعني تبرع بشيء (C).",
+    note: "give up + bad habits / smoking = يقلع عن / يتخلى عن.",
+    sum: "الإقلاع عن العادات السيئة = Gave up."
+  },
+  {
+    n: 75,
+    q: "If I had enough money, I ---------------- that radio.",
+    qa: "لو كان لديّ ما يكفي من المال، __________ ذلك الراديو.",
+    o: [["Buy", "أشتري"], ["Would have bought", "كنت سأشتري"], ["Would buy", "سأشتري / سوف أشتري"], ["Bought", "اشتريت"]],
+    c: 2,
+    why: "هذه الجملة تتبع الحالة الشرطية الثانية (Second Conditional): بما أن فعل الشرط جاء ماضياً بسيطاً (\"had\")، فإن جواب الشرط يستلزم \"would + الفعل المجرد\" وهو \"Would buy\".",
+    concept: "Second Conditional (الحالة الشرطية الثانية)",
+    others: "Would have bought (B) تخص الحالة الثالثة (لو كان هناك had had)، وBuy (A) مضارع، وBought (D) تفتقر إلى would.",
+    note: "If + Past Simple (had), Subject + would + Base Verb (would buy).",
+    sum: "ماضٍ بسيط (had) في جملة if يتطلب would + المصدر (Would buy)."
+  },
+  {
+    n: 76,
+    q: "Uranium, ----------------, is an exceedingly rare and potentially dangerous element.",
+    qa: "اليورانيوم، __________، عنصر نادر جداً ومن المحتمل أن يكون خطيراً.",
+    o: [["Found in trace quantities", "الموجود بكميات ضئيلة جداً"], ["Finding in trace quantities", "يجد بكميات ضئيلة جداً"], ["Find in trace quantities", "يجد بكميات ضئيلة جداً"], ["To be found in trace quantities", "ليتم العثور عليه بكميات ضئيلة جداً"]],
+    c: 0,
+    why: "الجملة تحتوي على شبه جملة موصولة مختصرة ومبنية للمجهول (Reduced Relative Clause)، أصلها: \"which is found in trace quantities\"، وعند اختصار ضمير الوصل مع فعل الكينونة نكتفي بالتصريف الثالث \"Found in trace quantities\".",
+    concept: "Reduced Passive Relative Clauses (اختصار جمل الوصل المبنية للمجهول)",
+    others: "اليورانيوم مفعول به يُعثر عليه وليس فاعلاً، لذا نستبعد صيغة المعلوم Finding (B) وFind (C).",
+    note: "which is found -> تُختصر مباشرة إلى التصريف الثالث Found.",
+    sum: "جملة الوصل المبنية للمجهول المختصرة تبدأ بالتصريف الثالث Found."
+  },
+  {
+    n: 77,
+    q: "Hary -------------------- his father’s car when the accident happened.",
+    qa: "كان هاري __________ سيارة والده عندما وقع الحادث.",
+    o: [["Was driving", "يقود"], ["Drove", "قاد"], ["Had driven", "كان قد قاد"], ["Has been driving", "كان يقود منذ فترة"]],
+    c: 0,
+    why: "قاعدة أداة الربط \"when\" التي تربط بين حدث مستمر في الماضي قطعه حدث مفاجئ (the accident happened - ماضٍ بسيط): الحدث الأطول المستمر يُصاغ في زمن الماضي المستمر مع الفاعل المفرد Hary وهو \"Was driving\".",
+    concept: "Past Continuous Interrupted by Past Simple (الماضي المستمر والماضي البسيط مع when)",
+    others: "القيادة كانت مستمرة لحظة وقوع الحادث، لذا الماضي المستمر Was driving أدق من الماضي البسيط Drove (B).",
+    note: "Past Continuous (was driving) + when + Past Simple (happened).",
+    sum: "حدث مستمر في الماضي قطعه حادث مفاجئ -> ماضٍ مستمر (Was driving)."
+  },
+  {
+    n: 79,
+    q: "Sorry, I can’t talk. I -------------------- right now.",
+    qa: "آسف، لا أستطيع التحدث. أنا __________ الآن.",
+    o: [["Driving", "أقود"], ["Am driving", "أقود الآن"], ["Drives", "يقود"], ["Drive", "أقود"]],
+    c: 1,
+    why: "وجود الدلالة الزمنية \"right now\" تشير إلى حدث يقع في لحظة التكلم، مما يستلزم استخدام زمن المضارع المستمر (Present Continuous) مع الضمير \"I\" وهو \"Am driving\".",
+    concept: "Present Continuous for Actions Happening Now (المضارع المستمر للأحداث الجارية الآن)",
+    others: "Driving (A) تفتقر إلى فعل الكينونة am، وDrives/Drive (C, D) مضارع بسيط للعادات لا للحظة الحالية.",
+    note: "right now / at the moment / now = دلالات المضارع المستمر (am/is/are + V-ing).",
+    sum: "وجود right now + الفاعل I = مضارع مستمر (Am driving)."
+  },
+  {
+    n: 80,
+    q: "Rise your hands --------------------",
+    qa: "ارفع يديك __________.",
+    o: [["Down", "إلى الأسفل"], ["Up", "إلى الأعلى"], ["Of", "من"], ["On", "على"]],
+    c: 1,
+    why: "التعبير الشائع لحركة رفع الأيدي للأعلى يقترن دائماً بظرف الاتجاه \"Up\" (إلى الأعلى).",
+    concept: "Directional Adverbs & Verb Collocations (ظروف الاتجاه والمتلازمات الفعلية)",
+    others: "Down تعني للأسفل وهو عكس الرفع، وOf/On حروف جر لا تناسب المعنى.",
+    note: "Hands up / Raise your hands up = ارفع يديك للأعلى.",
+    sum: "رفع الأيدي يقترن بظرف الاتجاه Up."
+  },
+  {
+    n: 81,
+    q: "You mustn’t play tennis inside the house.",
+    qa: "يجب ألاّ تلعب التنس داخل المنزل.",
+    o: [["Thesis", "أطروحة"], ["Obligation", "إلزام"], ["State a fact", "بيان حقيقة"], ["Suggestion", "اقتراح"]],
+    c: 1,
+    why: "استخدام الفعل الناقص \"mustn't\" يعبر عن النهي القاطع والمنع والتحريم، وهو وجه من أوجه الإلزام بالامتناع عن الفعل (Obligation / Prohibition).",
+    concept: "Modal Verbs — Mustn't for Negative Obligation (الإلزام والمنع)",
+    others: "ليست أطروحة (A) ولا حقيقة علمية (C) ولا مجرد اقتراح (D).",
+    note: "must / mustn't يعبران عن الإلزام القوي.",
+    sum: "استخدام mustn't يعبر عن الإلزام والمنع (Obligation)."
+  },
+  {
+    n: 82,
+    q: "Jack was reading a book when the phone ---------------",
+    qa: "كان جاك يقرأ كتاباً عندما __________ الهاتف.",
+    o: [["Ringing", "يرن"], ["Rang", "رنّ"], ["Was ringing", "كان يرن"], ["Ringed", "رنّ"]],
+    c: 1,
+    why: "الحدث المفاجئ الذي يقع بعد \"when\" ويقطع الحدث المستمر (was reading) يجب أن يكون في زمن الماضي البسيط (Past Simple)، والفعل \"ring\" فعل شاذ وتصريفه الثاني في الماضي هو \"Rang\".",
+    concept: "Irregular Past Simple after When (الماضي البسيط الشاذ بعد when)",
+    others: "Ringed (D) خطأ لأن الفعل شاذ وليس قياسياً، وRinging (A) ناقصة الفعل المساعد.",
+    note: "تصريفات الفعل الشاذ: Ring -> Rang -> Rung.",
+    sum: "الماضي البسيط الشاذ من ring هو Rang."
+  },
+  {
+    n: 83,
+    q: "The -------------------- is mightier than the sword.",
+    qa: "الـ __________ أقوى من السيف.",
+    o: [["Pen", "القلم"], ["Knife", "السكين"], ["Stone", "الحجر"], ["Wood", "الخشب"]],
+    c: 0,
+    why: "هذا مَثل إنجليزي شهير وثابت: \"The pen is mightier than the sword\" (القلم أمضى من السيف)، للدلالة على أن قوة الكلمة والفكر أعظم من قوة السلاح.",
+    concept: "Famous English Proverbs (الأمثال الإنجليزية الشهيرة)",
+    others: "الكلمات Knife وStone وWood ليست جزءاً من هذا المثل الإنجليزي المعروف.",
+    note: "The pen is mightier than the sword = القلم أقوى من السيف.",
+    sum: "تكملة المثل الشهير هي كلمة Pen."
+  },
+  {
+    n: 84,
+    q: "The street is closed. There --------------- been an accident.",
+    qa: "الشارع مغلق. لقد __________ حادث.",
+    o: [["Had", "كان لديه / قد كان"], ["Have", "لديهم / قد"], ["Has", "حدث / يوجد"], ["None", "لا شيء مما سبق"]],
+    c: 2,
+    why: "إغلاق الشارع حدث حاضر ناتج عن حادث وقع للتو وله أثر قائم (مضارع تام - Present Perfect)، وبما أن الاسم بعد الفراغ مفرد (an accident) نستخدم \"Has\" لتصبح \"There has been\".",
+    concept: "Present Perfect with There is/are (المضارع التام للتعبير عن أثر حاضر)",
+    others: "Have تُستخدم مع الجمع (B)، وHad للماضي التام بينما الجملة الأولى في المضارع is closed (A).",
+    note: "There has been + اسم مفرد | There have been + اسم جمع.",
+    sum: "أثر حاضر (is closed) + اسم مفرد (an accident) = Has."
+  },
+  {
+    n: 85,
+    q: "Tom is supposed --------------- at the meeting right now.",
+    qa: "من المفترض أن يكون توم __________ في الاجتماع الآن.",
+    o: [["To be", "موجوداً / يكون"], ["Being", "يكون / وجود"], ["Is", "هو"], ["Been", "كان"]],
+    c: 0,
+    why: "التركيب القواعدي الثابت للتعبير عن الواجب والتوقع هو (be supposed to + المصدر المجرد)، وبذلك يلزم بعد \"is supposed\" استخدام \"To be\".",
+    concept: "Modals of Expectation — Be Supposed To (التعبير عن التوقع والواجب)",
+    others: "Being (B) وIs (C) وBeen (D) لا تتبع الصيغة القواعدية supposed to + مصدر.",
+    note: "am / is / are + supposed to + Base Verb = من المفترض أن.",
+    sum: "بعد is supposed يأتي دائماً to + المصدر (To be)."
+  },
+  {
+    n: 86,
+    q: "The course ---------------- three modules.",
+    qa: "تتكون الدورة من ثلاثة وحدات.",
+    o: [["Comprises", "تتضمن / تشتمل على"], ["Comprising", "متضمنة"], ["Consists", "تتكون"], ["Consists of", "تتكون من"]],
+    c: 3,
+    why: "الفعل \"consist\" يحتاج دائماً إلى حرف الجر \"of\" ليعطي المعنى الصحيح (يتكون من / يتألف من)، لذا الإجابة المعتمدة هي \"Consists of\".",
+    concept: "Dependent Prepositions — Consist of (الأفعال المقترنة بحروف جر)",
+    others: "Consists (C) ناقصة حرف الجر of، وComprising (B) تفتقر لفعل مساعد، وConsists of هو التعبير المعتمد في مفتاح الاختبار.",
+    note: "consist of = يتكون من (لا يُستخدم consist بدون of).",
+    sum: "الفعل consist يقترن دائماً بحرف الجر of -> Consists of."
+  },
+  {
+    n: 87,
+    q: "He is very brave. He’s not scared ---------------- anything.",
+    qa: "إنه شجاع جداً. إنه لا يخاف من أي شيء.",
+    o: [["On", "على"], ["Of", "من"], ["To", "إلى"], ["By", "بواسطة"]],
+    c: 1,
+    why: "الصفة \"scared\" (خائف) تأخذ دائماً حرف الجر الملازم \"of\" (Dependent preposition)، فنقول: \"scared of something\".",
+    concept: "Adjective + Preposition Collocations (الصفات المقترنة بحروف جر)",
+    others: "حروف الجر On وTo وBy لا تُستخدم مع الصفة scared.",
+    note: "scared of / afraid of / frightened of = خائف من.",
+    sum: "الصفة scared تأخذ حرف الجر Of."
+  },
+  {
+    n: 88,
+    q: "Tokyo is ---------------- city I’ve ever lived in.",
+    qa: "طوكيو هي __________ مدينة عشت فيها على الإطلاق.",
+    o: [["The most big", "الأكبر بشكل"], ["The bigger", "الأكبر"], ["The biggest", "الأكبر"], ["The more big", "الأكثر كِبَراً"]],
+    c: 2,
+    why: "عند المقارنة بصيغة التفضيل العليا (Superlative) مع الصفات القصيرة ذات المقطع الواحد مثل \"big\"، نضاعف الحرف الساكن الأخير ونضيف (the ... -est) لتصبح \"The biggest\"، وتؤكد عبارة \"I've ever lived in\" صيغة التفضيل.",
+    concept: "Superlative Adjectives (صفات التفضيل العليا)",
+    others: "The most big (A) وThe more big (D) خطأ لأن big صفة قصيرة، وThe bigger (B) للمقارنة بين اثنين.",
+    note: "big (مقطع واحد ينتهي بساكن مسبوق بعلة) -> the biggest.",
+    sum: "وجود I've ever lived in يتطلب صيغة التفضيل العليا The biggest."
+  },
+  {
+    n: 89,
+    q: "Sam used to ---------------- his father when he was very young.",
+    qa: "اعتاد سام أن __________ والده عندما كان صغيراً جداً.",
+    o: [["Help", "يساعد"], ["To help", "أن يساعد"], ["Helping", "يساعد / مساعدة"], ["Helped", "ساعد"]],
+    c: 0,
+    why: "قاعدة التعبير عن العادة في الماضي هي (used to + الفعل المصدر المجرد)، وبما أن \"to\" موجودة أصلاً في الجملة بعد \"used\"، نضع الفعل في المصدر المباشر \"Help\".",
+    concept: "Past Habits — Used To + Infinitive (التعبير عن العادات الماضية)",
+    others: "To help (B) تكرر حرف الجر to، وHelping (C) تُستخدم فقط إذا سُبقت used بـ is/was/got، وHelped (D) ماضٍ.",
+    note: "Subject + used to + Base Verb = اعتاد أن يفعل في الماضي.",
+    sum: "بعد used to يأتي الفعل في المصدر المجرد Help."
+  },
+  {
+    n: 90,
+    q: "All the following words have the same meaning except:",
+    qa: "جميع الكلمات التالية لها المعنى نفسه ما عدا:",
+    o: [["Agape", "مذهول / فاغر الفم من الدهشة"], ["Aghast", "مذعور / مذهول"], ["Thunderstruck", "مصعوق / مذهول جداً"], ["Upsetting", "مزعج / يسبب الانزعاج"]],
+    c: 3,
+    why: "الكلمات الثلاث الأولى (Agape, Aghast, Thunderstruck) تشترك جميعها في معنى الدهشة الشديدة والمفاجأة، بينما كلمة \"Upsetting\" تعني محزن / مسبب للضيق والانزعاج وهي الكلمة الخارجة عن هذا المعنى.",
+    concept: "Advanced Vocabulary — Synonyms & Odd Word Out (المفردات المتقدمة والمترادفات)",
+    others: "Agape وAghast وThunderstruck كلها تصف حالة الانبهار والصدمة والدهشة.",
+    note: "Upsetting = محزن أو مثير للضيق (ليست بمعنى الدهشة).",
+    sum: "الكلمة المختلفة عن معاني الدهشة هي Upsetting (مزعج/محزن)."
+  },
+  {
+    n: 91,
+    q: "The café usually --------------- at 7:30 in the morning.",
+    qa: "المقهى عادةً __________ في الساعة 7:30 صباحاً.",
+    o: [["Opens", "يفتح"], ["Open", "يفتحون / افتح"], ["Opening", "فتح / افتتاح"], ["Opened", "فتح"]],
+    c: 0,
+    why: "تدل الجملة على جدول مواعيد وعادة متكررة (بوجود ظرف التكرار \"usually\")، مما يستلزم زمن المضارع البسيط (Present Simple)، ولأن الفاعل مفرد (The café) نضيف (s) المفرد الغائب: \"Opens\".",
+    concept: "Present Simple for Schedules & Habits (المضارع البسيط للجداول والعادات)",
+    others: "Open (B) للفاعل الجمع، وOpening (C) بدون فعل مساعد، وOpened (D) للماضي.",
+    note: "usually / always / every day + فاعل مفرد -> فعل ينتهي بـ -s.",
+    sum: "الفاعل المفرد The café + ظرف التكرار usually = Opens."
+  },
+  {
+    n: 92,
+    q: "--------------- it is raining heavily, Dana insists on going out.",
+    qa: "________ تمطر بغزارة، تصر دانا على الخروج.",
+    o: [["In spite of", "على الرغم من"], ["But", "لكن"], ["Although", "على الرغم من أن"], ["Because", "لأن"]],
+    c: 2,
+    why: "تفيد الجملة معنى التناقض (رغم غزارة المطر، إلا أنها تصر على الخروج)، وأداة الربط \"Although\" (على الرغم من) يأتي بعدها جملة كاملة تحتوي على فاعل وفعل (it is raining heavily).",
+    concept: "Conjunctions of Contrast: Although vs. In spite of (الفرق بين Although و In spite of)",
+    others: "In spite of (A) يتبعها اسم أو V-ing وليس جملة كاملة، وBut (B) لا تأتي في بداية الجملة، وBecause (D) تفيد السبب لا التناقض.",
+    note: "Although + جملة كاملة (Subject + Verb) | In spite of + اسم أو V-ing.",
+    sum: "تعبير عن التناقض متبوع بجملة كاملة (it is raining) -> نختار Although."
+  },
+  {
+    n: 93,
+    q: "A: “Are you coming to the party tonight?”\nB: I have to study for my exam.\nQuestion: Why is B not attending the party?",
+    qa: "A: \"هل ستأتي إلى الحفلة الليلة؟\"\nB: يجب أن أدرس لامتحاني.\nالسؤال: لماذا لا يحضر B الحفلة؟",
+    o: [["They are busy with work", "لأنهم مشغولون بالعمل"], ["They have an exam to study for", "لديهم امتحان يجب أن يدرسوا له"], ["They don’t like parties", "لا يحبون الحفلات"], ["They are out of town", "هم خارج المدينة"]],
+    c: 1,
+    why: "أوضح المتحدث B أن سبب عدم ذهابه للحفلة هو اضطراره للدراسة من أجل الامتحان (\"I have to study for my exam\")، وهو ما يتطابق تماماً مع الخيار (B).",
+    concept: "Listening & Reading Comprehension — Identifying Reasons (تحديد الأسباب في الحوار)",
+    others: "العمل (A) أو كره الحفلات (C) أو السفر خارج المدينة (D) لم تُذكر في الحوار.",
+    note: "have to study for my exam = have an exam to study for.",
+    sum: "سبب الاعتذار عن الحفلة هو الدراسة للامتحان (They have an exam to study for)."
+  },
+  {
+    n: 94,
+    q: "Woman: I don’t think that our English teacher is very interesting.\nMan: Neither do I.\nWhat does the man mean?",
+    qa: "المرأة: لا أعتقد أن مدرس اللغة الإنجليزية لدينا ممتع جداً.\nالرجل: وأنا أيضاً لا أعتقد ذلك.\nماذا يقصد الرجل؟",
+    o: [["He disagrees with the woman", "إنه لا يوافق المرأة"], ["He thinks the English teacher is interesting", "يعتقد أن مدرس اللغة الإنجليزية ممتع"], ["He shares the woman’s opinion", "يشارك المرأة رأيها"], ["He doesn’t think the woman’s idea is good", "لا يعتقد أن فكرة المرأة جيدة"]],
+    c: 2,
+    why: "عبارة \"Neither do I\" تُستخدم للموافقة والتأييد لجملة منفية سابقة بمعنى \"ولا أنا كذلك\"، مما يعني أن الرجل يشارك المرأة ذات الرأي (He shares the woman's opinion).",
+    concept: "Agreeing with Negative Statements — Neither / So (الموافقة على الجمل المنفية)",
+    others: "الرجل يوافقها الرأي ولا يعارضها (A, D)، ولا يرى المدرس ممتعاً (B).",
+    note: "So do I (للموافقة على جملة مثبتة) | Neither do I (للموافقة على جملة منفية).",
+    sum: "Neither do I = موافقة وتأييد للرأي المنفي (He shares the woman's opinion)."
+  },
+  {
+    n: 95,
+    q: "Is your English -------- better? Yes, it is.",
+    qa: "هل لغتك الإنجليزية تتحسن؟ نعم، إنها تتحسن.",
+    o: [["Getting", "تتحسن / تصبح"], ["Got", "أصبحت / تحسنت"], ["Was getting", "كانت تتحسن"], ["Got", "أصبحت / تحسنت"]],
+    c: 0,
+    why: "الجملة في زمن المضارع المستمر (Present Continuous) للسؤال عن حالة تطور وتحسن تدريجي، ويبدأ السؤال بفعل الكينونة \"Is\" متبوعاً بالفاعل، مما يستوجب وضع الفعل بصيغة (-ing): \"Is your English getting better?\".",
+    concept: "Present Continuous Questions (الأسئلة في زمن المضارع المستمر)",
+    others: "Got (B, D) ماضٍ بسيط، وWas getting (C) تكرر الفعل المساعد.",
+    note: "Is + Subject + V-ing? = سؤال في المضارع المستمر.",
+    sum: "وجود Is في بداية السؤال يتطلب الفعل بصيغة -ing (Getting)."
+  },
+  {
+    n: 96,
+    q: "Speaker A: Our soccer team has lost 10–0 to the rivals.\nSpeaker B: --------",
+    qa: "المتحدث A: خسر فريق كرة القدم لدينا أمام المنافسين بنتيجة 10–0.\nالمتحدث B: __________",
+    o: [["What a great news", "يا لها من أخبار رائعة"], ["What a shame", "يا لها من خسارة مؤسفة"], ["Victorious", "منتصرون"], ["Heroes", "أبطال"]],
+    c: 1,
+    why: "عند سماع خبر سيئ أو خسارة ثقيلة (10–0)، يُستخدم التعبير الاصطلاحي \"What a shame\" لإظهار خيبة الأمل والأسف والتعاطف (يا للأسف / يا للخسارة).",
+    concept: "Conversational Responses — Sympathy & Disappointment (الردود الاجتماعية والتعاطف)",
+    others: "الأخبار الرائعة (A) والانتصار (C) والأبطال (D) تناقض الخسارة الثقيلة.",
+    note: "What a shame! / What a pity! = يا للأسف / يا للخسارة.",
+    sum: "الرد المناسب على خبر خسارة الفريق هو What a shame."
+  },
+  {
+    n: 97,
+    q: "John: I’m sorry, the class with Dr. Jacob is closed.\nAbeer: Already, the first day of registration has passed.\nJohn: Yes, but it is available the second term.\nHow does John advise the woman to proceed?",
+    qa: "جون: أنا آسف، الصف مع الدكتور جاكوب مغلق.\nعبير: بالفعل، لقد مرّ اليوم الأول للتسجيل.\nجون: نعم، لكنه متاح في الفصل الدراسي الثاني.\nكيف ينصح جون المرأة بأن تتصرف؟",
+    o: [["Register now", "التسجيل الآن"], ["Wait to the next semester", "الانتظار إلى الفصل الدراسي القادم"], ["Do not register in Dr. Jacob’s class", "عدم التسجيل في صف الدكتور جاكوب"], ["Join another class", "الانضمام إلى صف آخر"]],
+    c: 1,
+    why: "أخبر جون عبير بأن المادة مغلقة حالياً لكنها ستكون متاحة في الفصل الدراسي الثاني (\"available the second term\")، وهذا توجيه لها بالانتظار حتى الفصل الدراسي القادم للتسجيل فيه (Wait to the next semester).",
+    concept: "Dialogue Comprehension & Paraphrasing (استيعاب الحوار وإعادة الصياغة)",
+    others: "التسجيل الآن غير ممكن لأنه مغلق (A)، ولم يطلب منها ترك المادة نهائياً (C) أو اختيار صف آخر (D).",
+    note: "second term = next semester (الفصل الدراسي الثاني / القادم).",
+    sum: "توفر المادة في الفصل الثاني يعني الانتظار للفصل القادم (Wait to the next semester)."
+  },
+  {
+    n: 98,
+    q: "Philip: How did you like the movie you saw last night?\nSally: I can’t say it was the best I’ve ever seen.\nPhilip: __________\nSally: Certainly not. Do not waste your time.\nWhat does Philip tell Sally?",
+    qa: "فيليب: ما رأيك في الفيلم الذي شاهدته الليلة الماضية؟\nسالي: لا أستطيع القول إنه كان أفضل فيلم شاهدته على الإطلاق.\nفيليب: __________\nسالي: بالتأكيد لا. لا تضيع وقتك.\nماذا يقول فيليب لسالي؟",
+    o: [["Did you go alone or with a friend from work?", "هل ذهبتِ بمفردك أم مع صديق من العمل؟"], ["Hadn’t you read the reviewers before you went to see it?", "ألم تقرئي آراء النقاد قبل أن تذهبي لمشاهدته؟"], ["What do you mean by saying it descended?", "ماذا تقصدين بقولك إنه انحدر؟"], ["Then, you wouldn’t recommend it, would you?", "إذن، لن تنصحي به، أليس كذلك؟"]],
+    c: 3,
+    why: "ردت سالي بعبارة \"بالتأكيد لا، لا تضيع وقتك\" (Certainly not. Do not waste your time)، مما يوضح أن فيليب استنتج أنها لن توصي بالفيلم فقال: \"إذن، لن تنصحي بمشاهدته، أليس كذلك؟\".",
+    concept: "Question Tags & Conversational Inference (الأسئلة الذيلية والاستنتاج الحواري)",
+    others: "الأسئلة في A وB وC لا تتوافق مع إجابة سالي القاطعة بالنفي \"Certainly not. Do not waste your time\".",
+    note: "رد سالي \"Do not waste your time\" يؤكد عدم التوصية بالفيلم (wouldn't recommend it).",
+    sum: "استنتاج فيليب من عدم إعجاب سالي بالفيلم هو: لن تنصحي به، أليس كذلك؟ (D)."
+  },
+  {
+    n: 99,
+    q: "What does the proverb “The pen is mightier than the sword” mean?",
+    qa: "ماذا يعني المثل \"The pen is mightier than the sword\"؟",
+    o: [["Writing is more powerful than fighting", "الكتابة أقوى تأثيراً من القتال"], ["Swords are dangerous", "السيوف خطيرة"], ["Pens are valuable", "الأقلام ذات قيمة"], ["Fighting is important", "القتال مهم"]],
+    c: 0,
+    why: "المفهوم الدلالي لهذا المثل هو أن الكتابة، والكلمة، ونشر الأفكار تمتلك تأثيراً ونفوذاً أعظم من القوة العسكرية والقتال (Writing is more powerful than fighting).",
+    concept: "Interpreting English Proverbs (تفسير معاني الأمثال الإنجليزية)",
+    others: "المثل مجازي وليس المقصود منه القيمة المادية للأقلام (C) أو خطورة السيوف بحد ذاتها (B).",
+    note: "The pen (الكتابة والفكر) > The sword (الحرب والقتال).",
+    sum: "المعنى المجازي للمثل هو أن الكتابة أقوى من القتال (Writing is more powerful than fighting)."
+  },
+  {
+    n: 100,
+    q: "Jade: Would you like to see my new car?\nKaren: I’d love to. But I am a bit busy now.\nWhat does Karen mean?",
+    qa: "جايد: هل تودين رؤية سيارتي الجديدة؟\nكارين: بكل سرور. لكنني مشغولة قليلاً الآن.\nماذا تقصد كارين؟",
+    o: [["Jade is not interested in the offer", "جايد غير مهتمة بالعرض"], ["Karen can go and see Jade’s car", "كارين تستطيع الذهاب ورؤية سيارة جايد"], ["Karen likes to go but maybe later", "كارين ترغب في الذهاب ولكن ربما في وقت لاحق"], ["Karen already went", "كارين ذهبت بالفعل"]],
+    c: 2,
+    why: "قول كارين \"I'd love to\" يوضح رغبتها في رؤية السيارة، واستدراكها بـ \"But I am a bit busy now\" يعني أنها مشغولة حالياً وتفضل الذهاب في وقت لاحق.",
+    concept: "Polite Deferral in Conversations (التأجيل المهذب في المحادثات)",
+    others: "انشغالها الآن ينفي ذهابها فوراً (B) أو ذهابها مسبقاً (D)، وجايد هي صاحبة الدعوة لا المدعوة (A).",
+    note: "I'd love to, but I'm busy now = أرغب بذلك ولكن في وقت لاحق.",
+    sum: "I'd love to + busy now = ترغب في الذهاب ولكن ربما لاحقاً (Karen likes to go but maybe later)."
+  }
+];
+
+const STORAGE_KEY = "nat_eng_exam_state_v3";
+
+const DEFAULT_STATE = {
+  currentIndex: 0,
+  activeTab: "all",       // 'all' | 'solved' | 'unsolved' | 'full-solved' | 'stats'
+  viewMode: "focus",      // 'focus' | 'list'
+  gradingMode: "instant", // 'instant' | 'exam'
+  showFullExplanations: true,
+  lastExamSummary: null,  // { total, answered, correct, incorrect, unanswered, accuracy }
+  searchQuery: "",
+  statusFilter: "all",    // 'all' | 'unsolved' | 'solved' | 'correct' | 'incorrect' | 'marked'
+  draftSelections: {},    // { [qNum]: optionIndex }
+  submittedAnswers: {},   // { [qNum]: optionIndex }
+  markedQuestions: {},    // { [qNum]: true }
+  theme: "dark",
+  accent: "#3b82f6",
+  showTranslations: true
+};
+
+let state = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("nat_eng_exam_state_v2") || localStorage.getItem("nat_eng_exam_state_v1");
+    if (!raw) return { ...DEFAULT_STATE };
+    return { ...DEFAULT_STATE, ...JSON.parse(raw) };
+  } catch (e) {
+    return { ...DEFAULT_STATE };
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    // Ignore storage quota errors
+  }
+}
+
+function applyAppearance() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.documentElement.style.setProperty("--accent", state.accent);
+  document.documentElement.style.setProperty("--accent-hover", shadeColor(state.accent, -14));
+  document.documentElement.style.setProperty("--accent-soft", hexToRgba(state.accent, 0.15));
+  document.body.classList.toggle("hide-translations", !state.showTranslations);
+
+  document.querySelectorAll("[data-theme-choice]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.themeChoice === state.theme);
+  });
+  document.querySelectorAll(".accent-dot").forEach(dot => {
+    dot.classList.toggle("active", dot.dataset.accent.toLowerCase() === state.accent.toLowerCase());
+  });
+  const picker = document.getElementById("customAccentPicker");
+  if (picker) picker.value = state.accent;
+  const toggleTr = document.getElementById("toggleTranslations");
+  if (toggleTr) toggleTr.checked = state.showTranslations;
+  const quickTrLabel = document.getElementById("quickTrLabel");
+  if (quickTrLabel) quickTrLabel.textContent = state.showTranslations ? "Translation: ON" : "Translation: OFF";
+
+  const gradingBtn = document.getElementById("gradingModeBtn");
+  const gradingLabel = document.getElementById("gradingModeLabel");
+  const gradingSelect = document.getElementById("gradingModeSelect");
+  if (gradingBtn && gradingLabel) {
+    gradingBtn.classList.toggle("btn-exam-active", state.gradingMode === "exam");
+    gradingLabel.textContent = state.gradingMode === "exam"
+      ? "Answer: Grade at End (النهاية)"
+      : "Answer: Instant (فوري)";
+  }
+  if (gradingSelect) {
+    gradingSelect.value = state.gradingMode;
+  }
+}
+
+function hexToRgba(hex, alpha) {
+  const clean = hex.replace("#", "");
+  if (clean.length !== 6) return `rgba(59,130,246,${alpha})`;
+  const r = parseInt(clean.substring(0, 2), 16);
+  const g = parseInt(clean.substring(2, 4), 16);
+  const b = parseInt(clean.substring(4, 6), 16);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+function shadeColor(hex, percent) {
+  const clean = hex.replace("#", "");
+  if (clean.length !== 6) return hex;
+  let r = parseInt(clean.substring(0, 2), 16);
+  let g = parseInt(clean.substring(2, 4), 16);
+  let b = parseInt(clean.substring(4, 6), 16);
+  r = Math.min(255, Math.max(0, Math.round(r * (100 + percent) / 100)));
+  g = Math.min(255, Math.max(0, Math.round(g * (100 + percent) / 100)));
+  b = Math.min(255, Math.max(0, Math.round(b * (100 + percent) / 100)));
+  return "#" + [r, g, b].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+
+/* Auto-hide Top Bar Logic on Scroll & Navigation */
+const topbarEl = document.getElementById("topbar");
+const revealPillEl = document.getElementById("topbarRevealPill");
+let lastScrollY = window.scrollY;
+
+function hideTopbar() {
+  if (!topbarEl) return;
+  topbarEl.classList.add("topbar-hidden");
+  document.body.classList.add("topbar-is-hidden");
+  if (revealPillEl) revealPillEl.classList.add("visible");
+}
+
+function showTopbar() {
+  if (!topbarEl) return;
+  topbarEl.classList.remove("topbar-hidden");
+  document.body.classList.remove("topbar-is-hidden");
+  if (revealPillEl) revealPillEl.classList.remove("visible");
+}
+
+window.addEventListener("scroll", () => {
+  const currentY = window.scrollY;
+  if (currentY <= 24) {
+    showTopbar();
+  } else if (currentY > lastScrollY + 8 && currentY > 64) {
+    hideTopbar();
+  } else if (currentY < lastScrollY - 12) {
+    showTopbar();
+  }
+  lastScrollY = currentY;
+}, { passive: true });
+
+if (revealPillEl) {
+  revealPillEl.addEventListener("click", () => {
+    showTopbar();
+  });
+}
+
+function computeStats() {
+  const total = QUESTIONS.length;
+  let solved = 0;
+  let correct = 0;
+  let incorrect = 0;
+  let marked = 0;
+  let pendingExamPicks = 0;
+
+  QUESTIONS.forEach(item => {
+    if (state.markedQuestions[item.n]) marked++;
+    if (Object.prototype.hasOwnProperty.call(state.submittedAnswers, item.n)) {
+      solved++;
+      if (state.submittedAnswers[item.n] === item.c) {
+        correct++;
+      } else {
+        incorrect++;
+      }
+    } else if (Object.prototype.hasOwnProperty.call(state.draftSelections, item.n)) {
+      pendingExamPicks++;
+    }
+  });
+
+  const unsolved = total - solved;
+  const accuracy = solved > 0 ? Math.round((correct / solved) * 100) : 0;
+  const progress = Math.round((solved / total) * 100);
+  return { total, solved, unsolved, correct, incorrect, marked, pendingExamPicks, accuracy, progress };
+}
+
+function getFilteredQuestions(baseScope = "all") {
+  const query = state.searchQuery.trim().toLowerCase();
+  return QUESTIONS.filter(item => {
+    const isSolved = Object.prototype.hasOwnProperty.call(state.submittedAnswers, item.n);
+    const isCorrect = isSolved && state.submittedAnswers[item.n] === item.c;
+    const isMarked = !!state.markedQuestions[item.n];
+
+    if (baseScope === "solved" && !isSolved) return false;
+    if (baseScope === "unsolved" && isSolved) return false;
+
+    if (baseScope !== "full-solved") {
+      if (state.statusFilter === "solved" && !isSolved) return false;
+      if (state.statusFilter === "unsolved" && isSolved) return false;
+      if (state.statusFilter === "correct" && !isCorrect) return false;
+      if (state.statusFilter === "incorrect" && (!isSolved || isCorrect)) return false;
+      if (state.statusFilter === "marked" && !isMarked) return false;
+    }
+
+    if (query) {
+      const numMatch = String(item.n) === query || `q${item.n}` === query;
+      const enMatch = item.q.toLowerCase().includes(query) || item.o.some(opt => opt[0].toLowerCase().includes(query));
+      const arMatch = item.qa.includes(query) || item.o.some(opt => opt[1].includes(query));
+      return numMatch || enMatch || arMatch;
+    }
+    return true;
+  });
+}
+
+function updateFloatingArrows() {
+  const bar = document.getElementById("floatingArrowsBar");
+  const prevBtn = document.getElementById("floatPrevBtn");
+  const nextBtn = document.getElementById("floatNextBtn");
+  const counterEl = document.getElementById("floatCounter");
+
+  if (state.activeTab === "stats") {
+    bar.style.display = "none";
+    return;
+  }
+  bar.style.display = "flex";
+
+  if (state.activeTab === "all" && state.viewMode === "focus") {
+    const filtered = getFilteredQuestions("all");
+    const currentItem = QUESTIONS[state.currentIndex];
+    const pos = filtered.findIndex(q => q.n === (currentItem && currentItem.n));
+    prevBtn.style.display = "grid";
+    nextBtn.style.display = "grid";
+    counterEl.style.display = "inline-block";
+    prevBtn.disabled = pos <= 0;
+    nextBtn.disabled = pos === -1 || pos >= filtered.length - 1;
+    counterEl.textContent = pos !== -1 ? `${pos + 1} / ${filtered.length}` : `0 / 0`;
+  } else {
+    prevBtn.style.display = "none";
+    nextBtn.style.display = "none";
+    counterEl.style.display = "none";
+  }
+}
+
+function renderSidebarAndBadges() {
+  const stats = computeStats();
+  document.getElementById("badgeAll").textContent = stats.total;
+  document.getElementById("badgeSolved").textContent = stats.solved;
+  document.getElementById("badgeUnsolved").textContent = stats.unsolved;
+  document.getElementById("badgeFullSolved").textContent = stats.total;
+  document.getElementById("badgeAccuracy").textContent = `${stats.accuracy}%`;
+  document.getElementById("sidebarProgressText").textContent = `${stats.solved} / ${stats.total} (${stats.progress}%)`;
+  document.getElementById("sidebarProgressBar").style.width = `${stats.progress}%`;
+  document.getElementById("markedCountLabel").textContent = `${stats.marked} Marked`;
+
+  document.querySelectorAll(".nav-tab").forEach(tab => {
+    tab.classList.toggle("active", tab.dataset.tab === state.activeTab);
+  });
+
+  const grid = document.getElementById("paletteGrid");
+  const currentQ = QUESTIONS[state.currentIndex];
+  grid.innerHTML = QUESTIONS.map((item, idx) => {
+    const isSolved = Object.prototype.hasOwnProperty.call(state.submittedAnswers, item.n);
+    const isCorrect = isSolved && state.submittedAnswers[item.n] === item.c;
+    const isExamPicked = !isSolved && state.gradingMode === "exam" && Object.prototype.hasOwnProperty.call(state.draftSelections, item.n);
+    const isMarked = !!state.markedQuestions[item.n];
+    const classes = ["q-node"];
+    if (currentQ && currentQ.n === item.n && state.activeTab === "all" && state.viewMode === "focus") {
+      classes.push("current");
+    }
+    if (isSolved) {
+      classes.push(isCorrect ? "correct" : "incorrect");
+    } else if (isExamPicked) {
+      classes.push("exam-picked");
+    }
+    if (isMarked) {
+      classes.push("marked");
+    }
+    return `<button class="${classes.join(" ")}" data-jump-index="${idx}" title="Question ${item.n}">${item.n}</button>`;
+  }).join("");
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+/* Render each English sentence/line paired with its small-font Arabic translation directly below it */
+function renderBilingualSentencesHTML(enText, arText) {
+  const enLines = enText.split("\n").map(s => s.trim()).filter(Boolean);
+  const arLines = arText.split("\n").map(s => s.trim()).filter(Boolean);
+
+  if (enLines.length === arLines.length) {
+    return `
+      <div class="q-bilingual-block">
+        ${enLines.map((line, i) => `
+          <div class="sentence-pair">
+            <div class="sentence-en">${escapeHtml(line)}</div>
+            <div class="sentence-ar-small">${escapeHtml(arLines[i])}</div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  return `
+    <div class="q-bilingual-block">
+      <div class="sentence-pair">
+        <div class="sentence-en" style="white-space:pre-line">${escapeHtml(enText)}</div>
+        <div class="sentence-ar-small" style="white-space:pre-line">${escapeHtml(arText)}</div>
+      </div>
+    </div>
+  `;
+}
+
+function buildExplanationHTML(item, letters) {
+  return `
+    <div class="explanation-panel" id="exp-panel-${item.n}">
+      <div class="exp-header">
+        <h3>
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          Detailed Educational Explanation — الشرح التعليمي المفصل
+        </h3>
+        <span class="badge" style="color:var(--color-correct);border-color:var(--color-correct);">Answer: ${letters[item.c]}</span>
+      </div>
+      <div class="exp-grid">
+        <div class="exp-block">
+          <div class="exp-block-title"><span>1. Correct Answer</span><span class="ar-lbl">الإجابة الصحيحة</span></div>
+          <div class="exp-block-body"><strong>${letters[item.c]} — ${escapeHtml(item.o[item.c][0])}</strong><br><span style="color:var(--text-muted);font-size:0.78rem;">${escapeHtml(item.o[item.c][1])}</span></div>
+        </div>
+        <div class="exp-block">
+          <div class="exp-block-title"><span>2. Linguistic Concept</span><span class="ar-lbl">القاعدة / المفهوم</span></div>
+          <div class="exp-block-body">${escapeHtml(item.concept)}</div>
+        </div>
+        <div class="exp-block">
+          <div class="exp-block-title"><span>3. Why This Answer Is Correct</span><span class="ar-lbl">لماذا هذه الإجابة صحيحة</span></div>
+          <div class="exp-block-body rtl">${escapeHtml(item.why)}</div>
+        </div>
+        <div class="exp-block">
+          <div class="exp-block-title"><span>4. Why Other Options Are Incorrect</span><span class="ar-lbl">تحليل الخيارات المستبعدة</span></div>
+          <div class="exp-block-body rtl">${escapeHtml(item.others)}</div>
+        </div>
+        <div class="exp-block">
+          <div class="exp-block-title"><span>5. Important Technical Note</span><span class="ar-lbl">ملاحظة فنية</span></div>
+          <div class="exp-block-body rtl">${escapeHtml(item.note)}</div>
+        </div>
+        <div class="exp-block exp-summary">
+          <div class="exp-block-title"><span>6. Quick Memory Summary</span><span class="ar-lbl">ملخص سريع للحفظ</span></div>
+          <div class="exp-block-body rtl"><strong>${escapeHtml(item.sum)}</strong></div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function buildQuestionCardHTML(item, options = {}) {
+  const { showNavButtons = false, listIndex = 0, listTotal = 1, answerKeyMode = false } = options;
+  const letters = ["A", "B", "C", "D"];
+  const isSolved = Object.prototype.hasOwnProperty.call(state.submittedAnswers, item.n);
+  const submittedOpt = isSolved ? state.submittedAnswers[item.n] : null;
+  const draftOpt = Object.prototype.hasOwnProperty.call(state.draftSelections, item.n) ? state.draftSelections[item.n] : null;
+  const activeSelection = isSolved ? submittedOpt : draftOpt;
+  const isCorrect = isSolved && submittedOpt === item.c;
+  const isMarked = !!state.markedQuestions[item.n];
+  const isExamMode = state.gradingMode === "exam";
+
+  let statusBadge = `<span class="status-pill unanswered">Unanswered</span>`;
+  if (answerKeyMode) {
+    statusBadge = `<span class="status-pill correct">✓ Solved Key: ${letters[item.c]}</span>`;
+  } else if (isSolved) {
+    statusBadge = isCorrect
+      ? `<span class="status-pill correct">✓ Correct Answer</span>`
+      : `<span class="status-pill incorrect">✕ Incorrect Answer</span>`;
+  } else if (isExamMode && draftOpt !== null) {
+    statusBadge = `<span class="status-pill exam-recorded">● Recorded: ${letters[draftOpt]} (Pending End Grade)</span>`;
+  }
+
+  const optionsHTML = item.o.map((optPair, idx) => {
+    const optClasses = ["option-item"];
+    let tagHTML = "";
+
+    if (answerKeyMode) {
+      optClasses.push("locked");
+      if (idx === item.c) {
+        optClasses.push("correct-opt");
+        tagHTML = `<span class="opt-tag" style="background:var(--color-correct);color:#fff;">✓ Correct Answer</span>`;
+      } else if (isSolved && idx === submittedOpt && idx !== item.c) {
+        optClasses.push("incorrect-opt");
+        tagHTML = `<span class="opt-tag" style="background:var(--color-incorrect);color:#fff;">Your Previous Choice</span>`;
+      }
+    } else if (isSolved) {
+      optClasses.push("locked");
+      if (idx === item.c) {
+        optClasses.push("correct-opt");
+        tagHTML = `<span class="opt-tag" style="background:var(--color-correct);color:#fff;">Correct</span>`;
+      } else if (idx === submittedOpt) {
+        optClasses.push("incorrect-opt");
+        tagHTML = `<span class="opt-tag" style="background:var(--color-incorrect);color:#fff;">Your Choice</span>`;
+      }
+    } else if (idx === draftOpt) {
+      optClasses.push("selected");
+      tagHTML = `<span class="opt-tag" style="background:var(--color-selected);color:#fff;">${isExamMode ? "Saved Choice" : "Selected"}</span>`;
+    }
+
+    return `
+      <button type="button" class="${optClasses.join(" ")}" data-qnum="${item.n}" data-opt="${idx}">
+        <div class="opt-left">
+          <span class="opt-letter">${letters[idx]}</span>
+          <div class="opt-text-wrap">
+            <span class="opt-en">${escapeHtml(optPair[0])}</span>
+            <span class="opt-ar-small">${escapeHtml(optPair[1])}</span>
+          </div>
+        </div>
+        ${tagHTML}
+      </button>
+    `;
+  }).join("");
+
+  let feedbackHTML = "";
+  if (!answerKeyMode && isSolved) {
+    const correctLetter = letters[item.c];
+    const correctText = escapeHtml(item.o[item.c][0]);
+    const userLetter = letters[submittedOpt];
+    feedbackHTML = isCorrect
+      ? `<div class="feedback-banner is-correct">
+           <span>✓ Excellent! Your answer (${userLetter}) is correct.</span>
+           <span>Correct Answer: ${correctLetter} — ${correctText}</span>
+         </div>`
+      : `<div class="feedback-banner is-incorrect">
+           <span>✕ Incorrect. You selected (${userLetter}).</span>
+           <span>Correct Answer: ${correctLetter} — ${correctText}</span>
+         </div>`;
+  }
+
+  const shouldShowExplanation = answerKeyMode
+    ? state.showFullExplanations
+    : isSolved;
+
+  const explanationHTML = shouldShowExplanation ? buildExplanationHTML(item, letters) : "";
+
+  const prevDisabled = listIndex <= 0 ? "disabled" : "";
+  const nextDisabled = listIndex >= listTotal - 1 ? "disabled" : "";
+
+  const topArrowControls = showNavButtons ? `
+    <button type="button" class="btn btn-icon-only" data-action="prev" ${prevDisabled} title="Previous Question (←)">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button type="button" class="btn btn-icon-only" data-action="next" ${nextDisabled} title="Next Question (→)">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  ` : "";
+
+  let rightActionHTML = "";
+  if (answerKeyMode) {
+    rightActionHTML = `<span style="font-size:0.82rem;color:var(--color-correct);font-weight:700;">✓ Solution &amp; Full Explanation Included</span>`;
+  } else if (isSolved) {
+    rightActionHTML = `<span style="font-size:0.82rem;color:var(--text-muted);font-weight:600;">✓ Answer Locked &amp; Saved</span>`;
+  } else if (isExamMode) {
+    rightActionHTML = `
+      <span style="font-size:0.8rem;color:var(--text-muted);font-weight:600;">
+        ${draftOpt !== null ? "✓ Choice saved for final grading" : "Select an option to record"}
+      </span>
+      ${showNavButtons && listIndex < listTotal - 1 ? `
+        <button type="button" class="btn btn-primary" data-action="next">
+          Save &amp; Next →
+        </button>
+      ` : `
+        <button type="button" class="btn btn-success" data-action="finish-exam">
+          Finish &amp; Reveal All Answers
+        </button>
+      `}
+    `;
+  } else {
+    rightActionHTML = `
+      <button type="button" class="btn btn-primary" data-action="submit" data-qnum="${item.n}" ${activeSelection === null ? "disabled" : ""}>
+        Submit Answer
+      </button>
+    `;
+  }
+
+  return `
+    <article class="question-card" id="q-card-${item.n}">
+      <div class="q-card-header">
+        <div class="q-meta">
+          <span class="q-number-pill">Question ${item.n}</span>
+          ${statusBadge}
+          ${isMarked ? `<span class="status-pill" style="background:var(--color-review-bg);border-color:var(--color-review);color:var(--color-review);">★ Marked</span>` : ""}
+        </div>
+        <div class="nav-group">
+          ${topArrowControls}
+          <button type="button" class="btn ${isMarked ? "btn-review-active" : ""}" data-action="mark" data-qnum="${item.n}">
+            ${isMarked ? "★ Marked" : "☆ Mark"}
+          </button>
+          ${shouldShowExplanation ? `<button type="button" class="btn" data-action="review-exp" data-qnum="${item.n}">Explanation</button>` : ""}
+        </div>
+      </div>
+
+      ${renderBilingualSentencesHTML(item.q, item.qa)}
+
+      <div class="options-list">
+        ${optionsHTML}
+      </div>
+
+      ${feedbackHTML}
+
+      <div class="q-card-actions">
+        <div class="nav-group">
+          ${showNavButtons ? `
+            <button type="button" class="btn" data-action="prev" ${prevDisabled}>
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+              Previous
+            </button>
+            <button type="button" class="btn" data-action="next" ${nextDisabled}>
+              Next
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          ` : `
+            <button type="button" class="btn" data-action="focus-open" data-qnum="${item.n}">Open in Focus Mode →</button>
+          `}
+        </div>
+        <div class="nav-group">
+          ${rightActionHTML}
+        </div>
+      </div>
+
+      ${explanationHTML}
+    </article>
+  `;
+}
+
+function renderExamBanner() {
+  const container = document.getElementById("examModeBannerContainer");
+  if (!container) return;
+
+  if (state.activeTab === "full-solved" || state.activeTab === "stats") {
+    container.innerHTML = "";
+    return;
+  }
+
+  const stats = computeStats();
+  const totalRecorded = stats.solved + stats.pendingExamPicks;
+
+  if (state.gradingMode === "exam") {
+    container.innerHTML = `
+      <div class="exam-mode-banner">
+        <div class="exam-banner-info">
+          <div class="exam-banner-title">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Grade-at-End Exam Mode Active — وضع الاختبار والتصحيح في النهاية</span>
+          </div>
+          <div class="exam-banner-sub">
+            Select your answers across questions without immediate reveal. Recorded: <strong>${totalRecorded} / ${stats.total}</strong> (Pending reveal: <strong>${stats.pendingExamPicks}</strong>).
+          </div>
+        </div>
+        <div class="nav-group">
+          <button type="button" class="btn btn-success" data-action="finish-exam" ${stats.pendingExamPicks === 0 ? "disabled" : ""}>
+            ✓ Finish Exam &amp; Reveal All Answers (${stats.pendingExamPicks})
+          </button>
+        </div>
+      </div>
+    `;
+  } else if (state.lastExamSummary) {
+    const s = state.lastExamSummary;
+    container.innerHTML = `
+      <div class="exam-mode-banner" style="border-color:var(--color-correct);border-left-color:var(--color-correct);">
+        <div class="exam-banner-info">
+          <div class="exam-banner-title" style="color:var(--color-correct);">
+            <span>🎉 Final Exam Graded — تم تصحيح الاختبار وإظهار جميع الإجابات!</span>
+          </div>
+          <div class="exam-banner-sub">
+            Graded Now: <strong>${s.gradedCount}</strong> | Total Solved: <strong>${s.solved} / ${s.total}</strong> |
+            Correct: <strong style="color:var(--color-correct)">${s.correct}</strong> |
+            Incorrect: <strong style="color:var(--color-incorrect)">${s.incorrect}</strong> |
+            Accuracy: <strong>${s.accuracy}%</strong>
+          </div>
+        </div>
+        <div class="nav-group">
+          <button type="button" class="btn btn-primary" data-action="goto-stats">View Full Results</button>
+          <button type="button" class="btn" data-action="dismiss-exam-summary">✕</button>
+        </div>
+      </div>
+    `;
+  } else {
+    container.innerHTML = "";
+  }
+}
+
+function finishExamAndRevealAll() {
+  const pendingKeys = Object.keys(state.draftSelections);
+  let newlyGraded = 0;
+
+  pendingKeys.forEach(k => {
+    const qNum = Number(k);
+    if (!Object.prototype.hasOwnProperty.call(state.submittedAnswers, qNum)) {
+      state.submittedAnswers[qNum] = state.draftSelections[qNum];
+      newlyGraded++;
+    }
+  });
+
+  const stats = computeStats();
+  state.lastExamSummary = {
+    gradedCount: newlyGraded,
+    total: stats.total,
+    solved: stats.solved,
+    correct: stats.correct,
+    incorrect: stats.incorrect,
+    accuracy: stats.accuracy
+  };
+  state.gradingMode = "instant";
+  saveState();
+  applyAppearance();
+  renderWorkspace();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderStatsPage() {
+  const stats = computeStats();
+  return `
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Questions</div>
+        <div class="stat-value">${stats.total}</div>
+        <div class="stat-sub">Complete National Exam Set</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Solved Questions</div>
+        <div class="stat-value" style="color:var(--accent)">${stats.solved}</div>
+        <div class="stat-sub">${stats.progress}% of exam completed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Unsolved Questions</div>
+        <div class="stat-value" style="color:var(--color-unanswered)">${stats.unsolved}</div>
+        <div class="stat-sub">Remaining to answer</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Correct Answers</div>
+        <div class="stat-value" style="color:var(--color-correct)">${stats.correct}</div>
+        <div class="stat-sub">Verified matches</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Incorrect Answers</div>
+        <div class="stat-value" style="color:var(--color-incorrect)">${stats.incorrect}</div>
+        <div class="stat-sub">Available for review</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Overall Accuracy</div>
+        <div class="stat-value" style="color:var(--color-correct)">${stats.accuracy}%</div>
+        <div class="stat-sub">Based on ${stats.solved} solved</div>
+      </div>
+    </section>
+
+    <section class="bars-card">
+      <div>
+        <div class="progress-row">
+          <span>Quiz Completion Progress (${stats.solved} / ${stats.total})</span>
+          <span>${stats.progress}%</span>
+        </div>
+        <div class="big-bar-track">
+          <div class="big-bar-fill" style="width:${stats.progress}%;background:var(--accent);"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="progress-row">
+          <span>Answer Accuracy Rate (${stats.correct} Correct / ${stats.solved} Solved)</span>
+          <span>${stats.accuracy}%</span>
+        </div>
+        <div class="big-bar-track">
+          <div class="big-bar-fill" style="width:${stats.accuracy}%;background:var(--color-correct);"></div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:0.65rem;flex-wrap:wrap;padding-top:0.4rem;">
+        <button class="btn btn-primary" data-stat-nav="unsolved">Continue Unsolved Questions (${stats.unsolved}) →</button>
+        <button class="btn" data-stat-nav="solved-incorrect">Review Incorrect Answers (${stats.incorrect})</button>
+        <button class="btn" data-stat-nav="full-solved">Open محلولات كامل (All 99 Solved)</button>
+        <button class="btn btn-danger" id="statsResetBtn">Restart Quiz</button>
+      </div>
+    </section>
+  `;
+}
+
+function renderWorkspace() {
+  renderSidebarAndBadges();
+  renderExamBanner();
+  const workspace = document.getElementById("workspace");
+  const toolbar = document.getElementById("toolbar");
+  const viewModeSelect = document.getElementById("viewModeSelect");
+  const statusFilter = document.getElementById("statusFilter");
+  const gradingModeSelect = document.getElementById("gradingModeSelect");
+
+  if (state.activeTab === "stats") {
+    toolbar.style.display = "none";
+    workspace.innerHTML = renderStatsPage();
+    updateFloatingArrows();
+    return;
+  }
+
+  toolbar.style.display = "flex";
+  viewModeSelect.style.display = state.activeTab === "all" ? "inline-block" : "none";
+  statusFilter.style.display = state.activeTab === "full-solved" ? "none" : "inline-block";
+  gradingModeSelect.style.display = state.activeTab === "full-solved" ? "none" : "inline-block";
+
+  if (state.activeTab === "full-solved") {
+    const fullList = getFilteredQuestions("full-solved");
+    const headerBanner = `
+      <div class="toolbar" style="margin-bottom:0.2rem;border-left:4px solid var(--color-correct);">
+        <div>
+          <strong style="color:var(--color-correct);">محلولات كامل — Complete Answer Key &amp; Detailed Explanations (${fullList.length} / ${QUESTIONS.length})</strong>
+          <div style="color:var(--text-muted);font-size:0.82rem;margin-top:0.15rem;">
+            جميع الأسئلة محلولة بالكامل مع تمييز الإجابة الصحيحة والشرح التعليمي المفصل للمراجعة السريعة.
+          </div>
+        </div>
+        <div class="nav-group">
+          <button type="button" class="btn ${state.showFullExplanations ? "btn-primary" : ""}" data-action="toggle-full-exp">
+            ${state.showFullExplanations ? "✓ Explanations: Shown" : "Explanations: Hidden"}
+          </button>
+        </div>
+      </div>
+    `;
+    if (fullList.length === 0) {
+      workspace.innerHTML = headerBanner + `<div class="empty-state"><h3>No matching questions found</h3><p>Try clearing your search term.</p></div>`;
+      updateFloatingArrows();
+      return;
+    }
+    workspace.innerHTML = headerBanner + `<div class="list-stack">${fullList.map(item => buildQuestionCardHTML(item, { answerKeyMode: true })).join("")}</div>`;
+    updateFloatingArrows();
+    return;
+  }
+
+  if (state.activeTab === "all") {
+    const filtered = getFilteredQuestions("all");
+    if (filtered.length === 0) {
+      workspace.innerHTML = `<div class="empty-state"><h3>No matching questions found</h3><p>Try clearing your search term or changing the status filter.</p></div>`;
+      updateFloatingArrows();
+      return;
+    }
+
+    if (state.viewMode === "focus") {
+      let currentItem = QUESTIONS[state.currentIndex] || filtered[0];
+      let idxInFiltered = filtered.findIndex(q => q.n === currentItem.n);
+      if (idxInFiltered === -1) {
+        idxInFiltered = 0;
+        currentItem = filtered[0];
+        state.currentIndex = QUESTIONS.findIndex(q => q.n === currentItem.n);
+      }
+      workspace.innerHTML = buildQuestionCardHTML(currentItem, {
+        showNavButtons: true,
+        listIndex: idxInFiltered,
+        listTotal: filtered.length
+      });
+    } else {
+      workspace.innerHTML = `<div class="list-stack">${filtered.map(item => buildQuestionCardHTML(item)).join("")}</div>`;
+    }
+    updateFloatingArrows();
+    return;
+  }
+
+  if (state.activeTab === "solved") {
+    const solvedList = getFilteredQuestions("solved");
+    const stats = computeStats();
+    const headerBanner = `
+      <div class="toolbar" style="margin-bottom:0.2rem;">
+        <div>
+          <strong>Solved Questions (${stats.solved})</strong>
+          <span style="color:var(--text-muted);font-size:0.84rem;margin-left:0.6rem;">
+            Correct: <strong style="color:var(--color-correct)">${stats.correct}</strong> |
+            Incorrect: <strong style="color:var(--color-incorrect)">${stats.incorrect}</strong>
+          </span>
+        </div>
+      </div>
+    `;
+    if (solvedList.length === 0) {
+      workspace.innerHTML = headerBanner + `<div class="empty-state"><h3>No solved questions yet</h3><p>Answer questions in the "All Questions" or "Unsolved Questions" tab (or finish an Exam-Mode attempt) and they will appear here with full review details.</p></div>`;
+      updateFloatingArrows();
+      return;
+    }
+    workspace.innerHTML = headerBanner + `<div class="list-stack">${solvedList.map(item => buildQuestionCardHTML(item)).join("")}</div>`;
+    updateFloatingArrows();
+    return;
+  }
+
+  if (state.activeTab === "unsolved") {
+    const unsolvedList = getFilteredQuestions("unsolved");
+    const stats = computeStats();
+    const headerBanner = `
+      <div class="toolbar" style="margin-bottom:0.2rem;">
+        <div>
+          <strong>Unsolved Questions — Remaining: <span style="color:var(--accent)">${stats.unsolved}</span></strong>
+          <span style="color:var(--text-muted);font-size:0.84rem;margin-left:0.6rem;">Answer directly below; completed questions move automatically to Solved Questions.</span>
+        </div>
+      </div>
+    `;
+    if (unsolvedList.length === 0) {
+      workspace.innerHTML = headerBanner + `<div class="empty-state"><h3>🎉 All Questions Solved!</h3><p>You have answered every question. Visit "Statistics &amp; Results" or "Solved Questions" to review your performance.</p></div>`;
+      updateFloatingArrows();
+      return;
+    }
+    workspace.innerHTML = headerBanner + `<div class="list-stack">${unsolvedList.map(item => buildQuestionCardHTML(item)).join("")}</div>`;
+    updateFloatingArrows();
+  }
+}
+
+function navigateFocusStep(direction) {
+  const filtered = getFilteredQuestions("all");
+  const currentItem = QUESTIONS[state.currentIndex];
+  if (!currentItem) return;
+  const pos = filtered.findIndex(q => q.n === currentItem.n);
+  const nextPos = direction === "next" ? pos + 1 : pos - 1;
+  if (nextPos >= 0 && nextPos < filtered.length) {
+    const targetQ = filtered[nextPos];
+    state.currentIndex = QUESTIONS.findIndex(q => q.n === targetQ.n);
+    saveState();
+    hideTopbar();
+    renderWorkspace();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+// Event Delegation
+document.addEventListener("click", e => {
+  // Option selection
+  const optBtn = e.target.closest(".option-item");
+  if (optBtn && !optBtn.classList.contains("locked")) {
+    const qNum = Number(optBtn.dataset.qnum);
+    const optIdx = Number(optBtn.dataset.opt);
+    state.draftSelections[qNum] = optIdx;
+    saveState();
+    renderWorkspace();
+    return;
+  }
+
+  // Card & banner action buttons
+  const actionBtn = e.target.closest("[data-action]");
+  if (actionBtn) {
+    const action = actionBtn.dataset.action;
+    const qNum = Number(actionBtn.dataset.qnum);
+
+    if (action === "submit") {
+      if (Object.prototype.hasOwnProperty.call(state.draftSelections, qNum) && !Object.prototype.hasOwnProperty.call(state.submittedAnswers, qNum)) {
+        state.submittedAnswers[qNum] = state.draftSelections[qNum];
+        saveState();
+        renderWorkspace();
+      }
+      return;
+    }
+
+    if (action === "finish-exam") {
+      finishExamAndRevealAll();
+      return;
+    }
+
+    if (action === "goto-stats") {
+      state.activeTab = "stats";
+      saveState();
+      renderWorkspace();
+      return;
+    }
+
+    if (action === "dismiss-exam-summary") {
+      state.lastExamSummary = null;
+      saveState();
+      renderExamBanner();
+      return;
+    }
+
+    if (action === "toggle-full-exp") {
+      state.showFullExplanations = !state.showFullExplanations;
+      saveState();
+      renderWorkspace();
+      return;
+    }
+
+    if (action === "mark") {
+      if (state.markedQuestions[qNum]) {
+        delete state.markedQuestions[qNum];
+      } else {
+        state.markedQuestions[qNum] = true;
+      }
+      saveState();
+      renderWorkspace();
+      return;
+    }
+
+    if (action === "review-exp") {
+      const expEl = document.getElementById(`exp-panel-${qNum}`);
+      if (expEl) expEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      return;
+    }
+
+    if (action === "focus-open") {
+      const idx = QUESTIONS.findIndex(q => q.n === qNum);
+      if (idx !== -1) {
+        state.currentIndex = idx;
+        state.activeTab = "all";
+        state.viewMode = "focus";
+        state.statusFilter = "all";
+        document.getElementById("statusFilter").value = "all";
+        document.getElementById("viewModeSelect").value = "focus";
+        saveState();
+        hideTopbar();
+        renderWorkspace();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
+
+    if (action === "prev" || action === "next") {
+      navigateFocusStep(action);
+      return;
+    }
+  }
+
+  // Palette jump
+  const jumpBtn = e.target.closest("[data-jump-index]");
+  if (jumpBtn) {
+    state.currentIndex = Number(jumpBtn.dataset.jumpIndex);
+    state.activeTab = "all";
+    state.viewMode = "focus";
+    state.statusFilter = "all";
+    document.getElementById("statusFilter").value = "all";
+    document.getElementById("viewModeSelect").value = "focus";
+    saveState();
+    hideTopbar();
+    renderWorkspace();
+    closeSidebar();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+
+  // Sidebar Tabs
+  const navTab = e.target.closest(".nav-tab");
+  if (navTab) {
+    state.activeTab = navTab.dataset.tab;
+    saveState();
+    renderWorkspace();
+    closeSidebar();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+
+  // Stats quick navigation
+  const statNav = e.target.closest("[data-stat-nav]");
+  if (statNav) {
+    const target = statNav.dataset.statNav;
+    if (target === "unsolved") {
+      state.activeTab = "unsolved";
+      state.statusFilter = "all";
+    } else if (target === "solved-incorrect") {
+      state.activeTab = "solved";
+      state.statusFilter = "incorrect";
+    } else if (target === "full-solved") {
+      state.activeTab = "full-solved";
+      state.statusFilter = "all";
+    }
+    document.getElementById("statusFilter").value = state.statusFilter;
+    saveState();
+    renderWorkspace();
+    return;
+  }
+
+  // Theme choice
+  const themeBtn = e.target.closest("[data-theme-choice]");
+  if (themeBtn) {
+    state.theme = themeBtn.dataset.themeChoice;
+    saveState();
+    applyAppearance();
+    return;
+  }
+
+  // Accent swatch
+  const accentBtn = e.target.closest("[data-accent]");
+  if (accentBtn) {
+    state.accent = accentBtn.dataset.accent;
+    saveState();
+    applyAppearance();
+    return;
+  }
+
+  if (e.target.id === "statsResetBtn") {
+    document.getElementById("resetModal").classList.add("open");
+  }
+});
+
+// Floating Arrows & Keyboard Arrow Support
+document.getElementById("floatPrevBtn").addEventListener("click", () => navigateFocusStep("prev"));
+document.getElementById("floatNextBtn").addEventListener("click", () => navigateFocusStep("next"));
+document.getElementById("floatTopBtn").addEventListener("click", () => {
+  showTopbar();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA") return;
+  if (state.activeTab === "all" && state.viewMode === "focus") {
+    if (e.key === "ArrowLeft") {
+      navigateFocusStep("prev");
+    } else if (e.key === "ArrowRight") {
+      navigateFocusStep("next");
+    }
+  }
+});
+
+// Grading Mode Switchers (Topbar + Toolbar)
+function setGradingMode(mode) {
+  state.gradingMode = mode;
+  if (mode === "exam") {
+    state.lastExamSummary = null;
+  }
+  saveState();
+  applyAppearance();
+  renderWorkspace();
+}
+
+document.getElementById("gradingModeBtn").addEventListener("click", () => {
+  setGradingMode(state.gradingMode === "instant" ? "exam" : "instant");
+});
+
+document.getElementById("gradingModeSelect").addEventListener("change", e => {
+  setGradingMode(e.target.value);
+});
+
+// Topbar & Control Listeners
+document.getElementById("quickTrBtn").addEventListener("click", () => {
+  state.showTranslations = !state.showTranslations;
+  saveState();
+  applyAppearance();
+});
+
+document.getElementById("randomBtn").addEventListener("click", () => {
+  const unsolved = QUESTIONS.filter(q => !Object.prototype.hasOwnProperty.call(state.submittedAnswers, q.n));
+  const pool = unsolved.length > 0 ? unsolved : QUESTIONS;
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  state.currentIndex = QUESTIONS.findIndex(q => q.n === pick.n);
+  state.activeTab = "all";
+  state.viewMode = "focus";
+  state.statusFilter = "all";
+  document.getElementById("statusFilter").value = "all";
+  document.getElementById("viewModeSelect").value = "focus";
+  saveState();
+  hideTopbar();
+  renderWorkspace();
+});
+
+document.getElementById("searchInput").addEventListener("input", e => {
+  state.searchQuery = e.target.value;
+  saveState();
+  renderWorkspace();
+});
+
+document.getElementById("statusFilter").addEventListener("change", e => {
+  state.statusFilter = e.target.value;
+  saveState();
+  renderWorkspace();
+});
+
+document.getElementById("viewModeSelect").addEventListener("change", e => {
+  state.viewMode = e.target.value;
+  saveState();
+  renderWorkspace();
+});
+
+// Appearance Modal
+const appearanceModal = document.getElementById("appearanceModal");
+document.getElementById("appearanceBtn").addEventListener("click", () => appearanceModal.classList.add("open"));
+document.getElementById("closeAppearanceBtn").addEventListener("click", () => appearanceModal.classList.remove("open"));
+appearanceModal.addEventListener("click", e => {
+  if (e.target === appearanceModal) appearanceModal.classList.remove("open");
+});
+
+document.getElementById("customAccentPicker").addEventListener("input", e => {
+  state.accent = e.target.value;
+  saveState();
+  applyAppearance();
+});
+
+document.getElementById("toggleTranslations").addEventListener("change", e => {
+  state.showTranslations = e.target.checked;
+  saveState();
+  applyAppearance();
+});
+
+// Reset Progress Modal
+const resetModal = document.getElementById("resetModal");
+document.getElementById("resetBtn").addEventListener("click", () => resetModal.classList.add("open"));
+document.getElementById("closeResetBtn").addEventListener("click", () => resetModal.classList.remove("open"));
+document.getElementById("cancelResetBtn").addEventListener("click", () => resetModal.classList.remove("open"));
+resetModal.addEventListener("click", e => {
+  if (e.target === resetModal) resetModal.classList.remove("open");
+});
+
+document.getElementById("confirmResetBtn").addEventListener("click", () => {
+  const preservedTheme = state.theme;
+  const preservedAccent = state.accent;
+  const preservedTr = state.showTranslations;
+  const preservedGrading = state.gradingMode;
+  state = {
+    ...DEFAULT_STATE,
+    draftSelections: {},
+    submittedAnswers: {},
+    markedQuestions: {},
+    lastExamSummary: null,
+    gradingMode: preservedGrading,
+    theme: preservedTheme,
+    accent: preservedAccent,
+    showTranslations: preservedTr
+  };
+  document.getElementById("searchInput").value = "";
+  document.getElementById("statusFilter").value = "all";
+  document.getElementById("viewModeSelect").value = "focus";
+  saveState();
+  applyAppearance();
+  renderWorkspace();
+  resetModal.classList.remove("open");
+});
+
+// Mobile Sidebar Drawer
+const sidebar = document.getElementById("sidebar");
+const sidebarOverlay = document.getElementById("sidebarOverlay");
+function closeSidebar() {
+  sidebar.classList.remove("open");
+  sidebarOverlay.classList.remove("open");
+}
+document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+  sidebar.classList.toggle("open");
+  sidebarOverlay.classList.toggle("open");
+});
+sidebarOverlay.addEventListener("click", closeSidebar);
+
+// Initialize UI from Saved State
+document.getElementById("searchInput").value = state.searchQuery;
+document.getElementById("statusFilter").value = state.statusFilter;
+document.getElementById("viewModeSelect").value = state.viewMode;
+document.getElementById("gradingModeSelect").value = state.gradingMode;
+applyAppearance();
+renderWorkspace();
+</script>
+</body>
+</html>

@@ -1,0 +1,3397 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="indigo">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+<title>National English Exam Platform (Part 6) — Interactive Practice & Complete Answer Key</title>
+<style>
+  :root {
+    --accent: #6366f1;
+    --accent-hover: #4f46e5;
+    --accent-soft: rgba(99, 102, 241, 0.14);
+    --accent-border: rgba(99, 102, 241, 0.38);
+
+    --bg-main: #0f172a;
+    --bg-sidebar: #111827;
+    --bg-card: #1e293b;
+    --bg-card-alt: #162032;
+    --bg-input: #0f172a;
+    --bg-hover: rgba(255, 255, 255, 0.05);
+    --border-color: #334155;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+
+    --success: #10b981;
+    --success-soft: rgba(16, 185, 129, 0.14);
+    --success-border: rgba(16, 185, 129, 0.45);
+    --danger: #ef4444;
+    --danger-soft: rgba(239, 68, 68, 0.14);
+    --danger-border: rgba(239, 68, 68, 0.45);
+    --warning: #f59e0b;
+    --warning-soft: rgba(245, 158, 11, 0.15);
+
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --sidebar-width: 278px;
+    --topbar-height: 62px;
+    --font-en: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-ar: "Segoe UI", Tahoma, "Noto Sans Arabic", "Geeza Pro", Arial, sans-serif;
+  }
+
+  /* THEMES */
+  [data-theme="light"] {
+    --bg-main: #f1f5f9;
+    --bg-sidebar: #ffffff;
+    --bg-card: #ffffff;
+    --bg-card-alt: #f8fafc;
+    --bg-input: #f8fafc;
+    --bg-hover: rgba(15, 23, 42, 0.04);
+    --border-color: #cbd5e1;
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 8px 20px rgba(15, 23, 42, 0.09);
+  }
+
+  [data-theme="midnight"] {
+    --bg-main: #070b19;
+    --bg-sidebar: #0b1126;
+    --bg-card: #111936;
+    --bg-card-alt: #0d142c;
+    --bg-input: #070b19;
+    --bg-hover: rgba(99, 102, 241, 0.08);
+    --border-color: #1e2b58;
+    --text-primary: #eef2ff;
+    --text-secondary: #c7d2fe;
+    --text-muted: #818cf8;
+  }
+
+  [data-theme="gray"] {
+    --bg-main: #18181b;
+    --bg-sidebar: #202024;
+    --bg-card: #27272a;
+    --bg-card-alt: #222225;
+    --bg-input: #18181b;
+    --bg-hover: rgba(255, 255, 255, 0.06);
+    --border-color: #3f3f46;
+    --text-primary: #fafafa;
+    --text-secondary: #d4d4d8;
+    --text-muted: #a1a1aa;
+  }
+
+  [data-theme="amoled"] {
+    --bg-main: #000000;
+    --bg-sidebar: #050505;
+    --bg-card: #0c0c0e;
+    --bg-card-alt: #08080a;
+    --bg-input: #000000;
+    --bg-hover: rgba(255, 255, 255, 0.07);
+    --border-color: #222226;
+    --text-primary: #ffffff;
+    --text-secondary: #d4d4d8;
+    --text-muted: #8e8e93;
+  }
+
+  /* ACCENTS */
+  [data-accent="indigo"] { --accent: #6366f1; --accent-hover: #4f46e5; --accent-soft: rgba(99, 102, 241, 0.14); --accent-border: rgba(99, 102, 241, 0.42); }
+  [data-accent="emerald"] { --accent: #10b981; --accent-hover: #059669; --accent-soft: rgba(16, 185, 129, 0.14); --accent-border: rgba(16, 185, 129, 0.42); }
+  [data-accent="cyan"] { --accent: #06b6d4; --accent-hover: #0891b2; --accent-soft: rgba(6, 182, 212, 0.14); --accent-border: rgba(6, 182, 212, 0.42); }
+  [data-accent="amber"] { --accent: #f59e0b; --accent-hover: #d97706; --accent-soft: rgba(245, 158, 11, 0.15); --accent-border: rgba(245, 158, 11, 0.45); }
+  [data-accent="rose"] { --accent: #f43f5e; --accent-hover: #e11d48; --accent-soft: rgba(244, 63, 94, 0.14); --accent-border: rgba(244, 63, 94, 0.42); }
+  [data-accent="violet"] { --accent: #8b5cf6; --accent-hover: #7c3aed; --accent-soft: rgba(139, 92, 246, 0.14); --accent-border: rgba(139, 92, 246, 0.42); }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: var(--font-en);
+    line-height: 1.55;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    min-height: 100vh;
+  }
+
+  button, input, select {
+    font-family: inherit;
+    color: inherit;
+  }
+
+  /* AUTO-HIDING TOP BAR */
+  .topbar {
+    position: fixed;
+    top: 0;
+    left: var(--sidebar-width);
+    right: 0;
+    height: var(--topbar-height);
+    background: var(--bg-sidebar);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    gap: 12px;
+    z-index: 900;
+    transition: transform 0.28s ease, left 0.28s ease;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .topbar.hidden-bar {
+    transform: translateY(-100%);
+  }
+
+  .topbar-reveal-btn {
+    position: fixed;
+    top: 10px;
+    right: 16px;
+    z-index: 950;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    display: none;
+    align-items: center;
+    gap: 6px;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .topbar-reveal-btn.visible {
+    display: inline-flex;
+  }
+
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .mobile-menu-btn {
+    display: none;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .topbar-title-group {
+    min-width: 0;
+  }
+
+  .topbar-title {
+    font-size: 1rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar-subtitle {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .mode-switcher {
+    display: inline-flex;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    padding: 3px;
+  }
+
+  .mode-btn {
+    border: none;
+    background: transparent;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .mode-btn.active {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  /* SIDEBAR */
+  .sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.58);
+    z-index: 990;
+  }
+
+  .sidebar-backdrop.open {
+    display: block;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--sidebar-width);
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    transition: transform 0.28s ease;
+    overflow-y: auto;
+  }
+
+  .sidebar-header {
+    padding: 18px 18px 14px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .brand-text h1 {
+    font-size: 0.96rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .brand-text span {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+
+  .sidebar-close-btn {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 5px 9px;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+
+  .nav-section {
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .nav-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    padding: 0 8px 4px;
+    font-weight: 700;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .nav-item:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+  }
+
+  .nav-item.active {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--text-primary);
+  }
+
+  .nav-item-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+
+  .nav-item-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nav-badge {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+
+  .nav-item.active .nav-badge {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* SIDEBAR PROGRESS & APPEARANCE */
+  .sidebar-box {
+    margin: 4px 12px 12px;
+    padding: 12px;
+    background: var(--bg-card-alt);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+  }
+
+  .sidebar-box-title {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .mini-progress-track {
+    width: 100%;
+    height: 7px;
+    background: var(--bg-input);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  .mini-progress-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  .mini-stats-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+  }
+
+  .theme-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .theme-chip {
+    border: 1px solid var(--border-color);
+    background: var(--bg-input);
+    border-radius: 6px;
+    padding: 5px 4px;
+    font-size: 0.73rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s ease;
+  }
+
+  .theme-chip.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--text-primary);
+  }
+
+  .accent-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .accent-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+
+  .accent-dot:hover {
+    transform: scale(1.1);
+  }
+
+  .accent-dot.active {
+    border-color: var(--text-primary);
+    transform: scale(1.12);
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding: 14px 16px;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  .sidebar-footer strong {
+    color: var(--text-secondary);
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* MAIN CONTENT */
+  .main-wrapper {
+    margin-left: var(--sidebar-width);
+    padding-top: calc(var(--topbar-height) + 18px);
+    padding-bottom: 70px;
+    padding-left: 22px;
+    padding-right: 22px;
+    max-width: 1280px;
+  }
+
+  /* EXAM MODE BANNER */
+  .exam-banner {
+    background: var(--warning-soft);
+    border: 1px solid var(--warning);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .exam-banner.visible {
+    display: flex;
+  }
+
+  .exam-banner-text {
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  /* TOOLBAR */
+  .controls-bar {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .search-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1 1 250px;
+  }
+
+  .input-control, .select-control {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+    font-size: 0.86rem;
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.18s ease;
+  }
+
+  .input-control {
+    width: 100%;
+  }
+
+  .input-control:focus, .select-control:focus {
+    border-color: var(--accent);
+  }
+
+  .toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card-alt);
+    color: var(--text-primary);
+    transition: all 0.18s ease;
+    min-height: 38px;
+  }
+
+  .btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--bg-hover);
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  .btn-success {
+    background: var(--success);
+    border-color: var(--success);
+    color: #fff;
+  }
+
+  .btn-danger {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fff;
+  }
+
+  .btn-sm {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    min-height: 32px;
+  }
+
+  /* QUESTION PALETTE */
+  .palette-wrapper {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    margin-bottom: 16px;
+  }
+
+  .palette-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .palette-title {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
+
+  .palette-legend {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+  }
+
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+    gap: 6px;
+    max-height: 175px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  .palette-grid.collapsed {
+    display: none;
+  }
+
+  .palette-num {
+    height: 34px;
+    border-radius: 7px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-input);
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.15s ease;
+  }
+
+  .palette-num:hover {
+    border-color: var(--accent);
+  }
+
+  .palette-num.current {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    color: var(--text-primary);
+  }
+
+  .palette-num.answered-neutral {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--text-primary);
+  }
+
+  .palette-num.answered-correct {
+    background: var(--success-soft);
+    border-color: var(--success);
+    color: var(--success);
+  }
+
+  .palette-num.answered-incorrect {
+    background: var(--danger-soft);
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+
+  .palette-num.marked::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--warning);
+  }
+
+  /* QUESTION CARD */
+  .question-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.2s ease;
+  }
+
+  .question-card.status-correct {
+    border-color: var(--success-border);
+  }
+
+  .question-card.status-incorrect {
+    border-color: var(--danger-border);
+  }
+
+  .q-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+    flex-wrap: wrap;
+  }
+
+  .q-meta-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .q-number-badge {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.84rem;
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+
+  .q-progress-pill {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .status-pill {
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .status-pill.correct {
+    background: var(--success-soft);
+    color: var(--success);
+    border: 1px solid var(--success-border);
+  }
+
+  .status-pill.incorrect {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border: 1px solid var(--danger-border);
+  }
+
+  .status-pill.saved {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+
+  .mark-btn {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 6px 11px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--text-secondary);
+  }
+
+  .mark-btn.marked {
+    background: var(--warning-soft);
+    border-color: var(--warning);
+    color: var(--warning);
+  }
+
+  /* BILINGUAL QUESTION & OPTIONS */
+  .q-stem-block {
+    margin-bottom: 16px;
+  }
+
+  .en-text {
+    direction: ltr;
+    text-align: left;
+    font-family: var(--font-en);
+    font-size: 1.06rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.6;
+  }
+
+  .ar-translation {
+    direction: rtl;
+    text-align: right;
+    font-family: var(--font-ar);
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    margin-top: 5px;
+    line-height: 1.6;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    background: var(--bg-card-alt);
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    transition: all 0.16s ease;
+  }
+
+  .option-item:hover:not(.readonly) {
+    border-color: var(--accent);
+    background: var(--bg-hover);
+  }
+
+  .option-item.readonly {
+    cursor: default;
+  }
+
+  .option-item.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .option-item.correct-answer {
+    border-color: var(--success);
+    background: var(--success-soft);
+  }
+
+  .option-item.wrong-answer {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+
+  .option-letter {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.84rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .option-item.selected .option-letter {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .option-item.correct-answer .option-letter {
+    background: var(--success);
+    border-color: var(--success);
+    color: #fff;
+  }
+
+  .option-item.wrong-answer .option-letter {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fff;
+  }
+
+  .option-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .option-en {
+    direction: ltr;
+    text-align: left;
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .option-ar {
+    direction: rtl;
+    text-align: right;
+    font-family: var(--font-ar);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+
+  .option-tag {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    align-self: center;
+  }
+
+  .option-tag.tag-correct {
+    background: var(--success);
+    color: #fff;
+  }
+
+  .option-tag.tag-yours {
+    background: var(--danger);
+    color: #fff;
+  }
+
+  /* EXPLANATION BOX */
+  .explanation-box {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-right: 4px solid var(--accent);
+    direction: rtl;
+    text-align: right;
+    font-family: var(--font-ar);
+  }
+
+  .explanation-header {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .explanation-text {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+  }
+
+  /* CARD ACTIONS */
+  .q-card-actions {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .q-nav-group, .q-submit-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* FLOATING NAVIGATION ARROWS */
+  .floating-arrows {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 880;
+  }
+
+  .float-arrow-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    transition: all 0.2s ease;
+  }
+
+  .float-arrow-btn:hover:not(:disabled) {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+
+  .float-arrow-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* COMPLETE ANSWER KEY HEADER */
+  .section-hero {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .section-hero h2 {
+    font-size: 1.18rem;
+    font-weight: 800;
+  }
+
+  .section-hero p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+
+  /* STATISTICS DASHBOARD */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .stat-value {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .stat-value.success { color: var(--success); }
+  .stat-value.danger { color: var(--danger); }
+  .stat-value.accent { color: var(--accent); }
+
+  .progress-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+
+  .progress-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+
+  .big-progress-track {
+    width: 100%;
+    height: 14px;
+    background: var(--bg-input);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+  }
+
+  .big-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--success));
+    width: 0%;
+    transition: width 0.35s ease;
+  }
+
+  .stats-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* EMPTY STATE */
+  .empty-state {
+    background: var(--bg-card);
+    border: 1px dashed var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--text-muted);
+  }
+
+  .empty-state h3 {
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    font-size: 1.05rem;
+  }
+
+  /* PAGE FOOTER */
+  .main-footer {
+    margin-top: 32px;
+    padding: 18px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+
+  .main-footer span {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 960px) {
+    .sidebar {
+      transform: translateX(-100%);
+    }
+
+    .sidebar.open {
+      transform: translateX(0);
+    }
+
+    .sidebar-close-btn {
+      display: inline-flex;
+    }
+
+    .topbar {
+      left: 0;
+      padding: 0 12px;
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+    }
+
+    .main-wrapper {
+      margin-left: 0;
+      padding-left: 12px;
+      padding-right: 12px;
+      padding-top: calc(var(--topbar-height) + 14px);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .topbar-subtitle {
+      display: none;
+    }
+
+    .mode-btn {
+      padding: 5px 8px;
+      font-size: 0.72rem;
+    }
+
+    .question-card {
+      padding: 15px;
+    }
+
+    .en-text {
+      font-size: 0.98rem;
+    }
+
+    .ar-translation {
+      font-size: 0.82rem;
+    }
+
+    .option-item {
+      padding: 10px 11px;
+    }
+
+    .floating-arrows {
+      bottom: 14px;
+      right: 14px;
+      gap: 8px;
+    }
+
+    .float-arrow-btn {
+      width: 42px;
+      height: 42px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR REVEAL BUTTON WHEN AUTO-HIDDEN -->
+<button id="topbarRevealBtn" class="topbar-reveal-btn" type="button" title="Show Top Navigation Bar">
+  ▼ Show Bar
+</button>
+
+<!-- TOP NAVIGATION BAR -->
+<header id="topbar" class="topbar">
+  <div class="topbar-left">
+    <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Open Navigation Menu">
+      ☰
+    </button>
+    <div class="topbar-title-group">
+      <div class="topbar-title" id="topbarSectionTitle">All Questions</div>
+      <div class="topbar-subtitle" id="topbarDynamicSummary">Loading database...</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="mode-switcher" role="group" aria-label="Examination Mode">
+      <button type="button" class="mode-btn active" id="modeImmediateBtn" data-mode="immediate">Immediate Feedback</button>
+      <button type="button" class="mode-btn" id="modeExamBtn" data-mode="exam">Exam Mode</button>
+    </div>
+  </div>
+</header>
+
+<!-- SIDEBAR BACKDROP -->
+<div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+<!-- SIDEBAR -->
+<aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+  <div class="sidebar-header">
+    <div class="brand">
+      <div class="brand-badge">EN</div>
+      <div class="brand-text">
+        <h1>National Exam Hub — Part 6</h1>
+        <span id="sidebarTotalLabel">Dynamic Question Bank</span>
+      </div>
+    </div>
+    <button id="sidebarCloseBtn" class="sidebar-close-btn" type="button" aria-label="Close Menu">✕</button>
+  </div>
+
+  <nav class="nav-section">
+    <div class="nav-label">Navigation Sections</div>
+    <button type="button" class="nav-item active" data-tab="all">
+      <span class="nav-item-left"><span>📋</span><span class="nav-item-title">All Questions</span></span>
+      <span class="nav-badge" id="badgeAll">0</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="solved">
+      <span class="nav-item-left"><span>✅</span><span class="nav-item-title">Solved Questions</span></span>
+      <span class="nav-badge" id="badgeSolved">0</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="unsolved">
+      <span class="nav-item-left"><span>⏳</span><span class="nav-item-title">Unsolved Questions</span></span>
+      <span class="nav-badge" id="badgeUnsolved">0</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="answer-key">
+      <span class="nav-item-left"><span>📖</span><span class="nav-item-title">محلولات كامل — Answer Key</span></span>
+      <span class="nav-badge" id="badgeKey">0</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="stats">
+      <span class="nav-item-left"><span>📊</span><span class="nav-item-title">Statistics & Results</span></span>
+      <span class="nav-badge" id="badgeAccuracy">0%</span>
+    </button>
+  </nav>
+
+  <div class="sidebar-box">
+    <div class="sidebar-box-title">
+      <span>Overall Progress</span>
+      <span id="sidebarProgressPct">0%</span>
+    </div>
+    <div class="mini-progress-track">
+      <div class="mini-progress-fill" id="sidebarProgressFill"></div>
+    </div>
+    <div class="mini-stats-row">
+      <span id="sidebarCorrectCount">Correct: 0</span>
+      <span id="sidebarIncorrectCount">Incorrect: 0</span>
+    </div>
+  </div>
+
+  <div class="sidebar-box">
+    <div class="sidebar-box-title">
+      <span>Theme & Accent</span>
+    </div>
+    <div class="theme-grid" id="themeSelector">
+      <button type="button" class="theme-chip active" data-theme-val="dark">Dark</button>
+      <button type="button" class="theme-chip" data-theme-val="light">Light</button>
+      <button type="button" class="theme-chip" data-theme-val="midnight">Midnight</button>
+      <button type="button" class="theme-chip" data-theme-val="gray">Gray</button>
+      <button type="button" class="theme-chip" data-theme-val="amoled">AMOLED</button>
+    </div>
+    <div class="accent-row" id="accentSelector">
+      <button type="button" class="accent-dot active" data-accent-val="indigo" style="background:#6366f1;" title="Indigo"></button>
+      <button type="button" class="accent-dot" data-accent-val="emerald" style="background:#10b981;" title="Emerald"></button>
+      <button type="button" class="accent-dot" data-accent-val="cyan" style="background:#06b6d4;" title="Cyan"></button>
+      <button type="button" class="accent-dot" data-accent-val="amber" style="background:#f59e0b;" title="Amber"></button>
+      <button type="button" class="accent-dot" data-accent-val="rose" style="background:#f43f5e;" title="Rose"></button>
+      <button type="button" class="accent-dot" data-accent-val="violet" style="background:#8b5cf6;" title="Violet"></button>
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    Examination Platform
+    <strong>Developed by Electrical Engineer Ammar Yaseer</strong>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main-wrapper" id="mainTop">
+  <!-- EXAM MODE STATUS BANNER -->
+  <div id="examModeBanner" class="exam-banner">
+    <div class="exam-banner-text" id="examBannerText">
+      Exam Mode Active: Answers and explanations are hidden until you click "Finish Exam".
+    </div>
+    <div>
+      <button type="button" class="btn btn-success btn-sm" id="finishExamBannerBtn">Finish Exam & Reveal Results</button>
+    </div>
+  </div>
+
+  <!-- DYNAMIC VIEW CONTAINER -->
+  <div id="viewContainer"></div>
+
+  <footer class="main-footer">
+    Developed by <span>Electrical Engineer Ammar Yaseer</span>
+  </footer>
+</main>
+
+<!-- FLOATING NAVIGATION ARROWS -->
+<div class="floating-arrows" id="floatingArrows">
+  <button type="button" class="float-arrow-btn" id="floatPrevBtn" title="Previous Question">‹</button>
+  <button type="button" class="float-arrow-btn" id="floatNextBtn" title="Next Question">›</button>
+  <button type="button" class="float-arrow-btn" id="floatTopBtn" title="Scroll to Top">↑</button>
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    id: 1,
+    q: "Let’s ---------------- football.",
+    qAr: "لنلعب ---------------- كرة القدم.",
+    options: ["play", "To play", "playing", "played"],
+    optionsAr: ["نلعب", "أن نلعب", "اللعب", "لعب"],
+    correct: 0,
+    exp: "1- القاعدة النحوية الثابتة هي أن كلمة Let's تُتبع دائماً بالفعل في صيغة المصدر المجرد (Base form)"
+  },
+  {
+    id: 2,
+    q: "How about ---------------- lunch.",
+    qAr: "ما رأيك في ---------------- الغداء؟",
+    options: ["having", "have", "To have", "To has"],
+    optionsAr: ["تناول", "تتناول", "أن تتناول", "أن يتناول"],
+    correct: 0,
+    exp: "2- عبارة How about (ما رأيك في...) هي أسلوب لتقديم اقتراح، وتُتبع دائماً إما باسم (Noun) أو بفعل مضاف إليه (ing) ليعمل كاسم (Gerund)"
+  },
+  {
+    id: 3,
+    q: "Man: It’s your turn to call the names on the list if you want to. Woman: I think I’ll pass this time.",
+    qAr: "الرجل: حان دورك لمناداة الأسماء الموجودة في القائمة إذا أردت. المرأة: أعتقد أنني سأعتذر عن ذلك هذه المرة.",
+    options: ["Spend something with the man", "Make a list of the names", "Pass out the names", "Let someone else call the names"],
+    optionsAr: ["قضاء شيء مع الرجل", "إعداد قائمة بالأسماء", "توزيع الأسماء", "السماح لشخص آخر بمناداة الأسماء"],
+    correct: 3,
+    exp: "3- الرجل يخبرها أن دورها قد حان لمناداة الأسماء. المرأة ترد بعبارة I'll pass this time (سأعتذر عن ذلك هذه المرة)، وهو مصطلح يُستخدم لتفويت الفرصة أو الدور لشخص اخر المعنى المطابق هو السماح لشخص آخر بمناداة الأسماء (Let someone else call the names)"
+  },
+  {
+    id: 4,
+    q: "Would you like ----------- to the zoo",
+    qAr: "هل ترغب ----------- إلى حديقة الحيوانات؟",
+    options: ["Go", "To go", "Going", "Went"],
+    optionsAr: ["تذهب", "أن تذهب", "ذاهبًا", "ذهبت"],
+    correct: 1,
+    exp: "4- التركيبة الثابتة لتقديم دعوة أو عرض مهذب هي Would you like متبوعة بـ (to + مصدر الفعل)"
+  },
+  {
+    id: 5,
+    q: "Woman: Did you see Paul driving around in his mustang? Man: Then, he did get a new car. Narrator: What had the man thought?",
+    qAr: "المرأة: هل رأيت بولًا يقود سيارته الماستنغ؟ الرجل: إذًا، لقد حصل فعلًا على سيارة جديدة. الراوي: ماذا كان الرجل يعتقد؟",
+    options: ["Paul would definitely get mustang", "Paul did not know to drive", "Paul did not like Mustang", "Paul would not get a new car"],
+    optionsAr: ["كان بول سيحصل بالتأكيد على سيارة ماستنغ", "لم يكن بول يعرف القيادة", "بول لم يكن يحب الماستنغ", "بول لن يحصل على سيارة جديدة"],
+    correct: 3,
+    exp: "5- المرأة تخبر الرجل بأنها رأت بول يقود سيارة (mustang) جديدة رد الرجل Then, he did get a new car (إذن، لقد حصل فعلاً على سيارة جديدة) بنبرة المفاجأة، يدل بوضوح على أنه كان يعتقد العكس تماماً في السابق: أن بول لن يحصل على سيارة جديدة (Paul would not get a new car)"
+  },
+  {
+    id: 6,
+    q: "----------- you like reading books?",
+    qAr: "----------- هل تحب قراءة الكتب؟",
+    options: ["Did", "Is", "Are", "Do"],
+    optionsAr: ["هل فعلت", "هل يكون", "هل تكون", "هل"],
+    correct: 3,
+    exp: "6- السؤال يسأل عن حقيقة أو تفضيل عام (هل تحب قراءة الكتب؟)، مما يستلزم استخدام زمن المضارع البسيط."
+  },
+  {
+    id: 7,
+    q: "Every day ----------- starts at 9 and finishes at 3.",
+    qAr: "كل يوم ----------- يبدأ في الساعة 9 وينتهي في الساعة 3.",
+    options: ["school", "a school", "the school", "an school"],
+    optionsAr: ["المدرسة", "مدرسة", "المدرسة", "مدرسة"],
+    correct: 0,
+    exp: "7- عند الحديث عن المدرسة كمؤسسة تعليمية أو نشاط روتيني عام يذهب إليه الطلاب، فإن الكلمة تُستخدم كاسم غير معدود (Uncountable) ولا تسبقها أدوات تنكير أو تعريف (مثل a, the)"
+  },
+  {
+    id: 8,
+    q: "Do you smoke? Yes, but I don’t now.",
+    qAr: "هل تدخن؟ نعم، لكنني لا أدخن الآن.",
+    options: ["Past habit", "Present habit", "Future plan", "None"],
+    optionsAr: ["عادة في الماضي", "عادة في الحاضر", "خطة مستقبلية", "لا شيء"],
+    correct: 1,
+    exp: "8- استخدام don’t يدل على عادة في الحاضر"
+  },
+  {
+    id: 9,
+    q: "Son: Can I leave dad? Father: -----------",
+    qAr: "الابن: هل يمكنني المغادرة يا أبي؟ الأب: -----------",
+    options: ["Yes, you can", "Yes, didn’t", "Yes, don’t", "Yes, is"],
+    optionsAr: ["نعم، يمكنك", "نعم، لم", "نعم، لا تفعل", "نعم، يكون"],
+    correct: 0,
+    exp: "9- الابن يطلب الإذن باستخدام الفعل الناقص Can الإجابة الصحيحة قواعدياً للموافقة على هذا الطلب هي تكرار نفس الفعل المساعد: نعم، يمكنك (Yes, you can)"
+  },
+  {
+    id: 10,
+    q: "Rise your hands -----------",
+    qAr: "ارفع يديك -----------",
+    options: ["up", "on", "to", "down"],
+    optionsAr: ["إلى الأعلى", "على", "إلى", "إلى الأسفل"],
+    correct: 0,
+    exp: "10- الظرف المناسب الذي يصاحب رفع اليدين إلى الأعلى هو up لتصبح العبارة ارفعوا أيديكم (Rise your hands up)"
+  },
+  {
+    id: 11,
+    q: "Ahmed: Can you help me please? Salesman: Certainly, how can I help you.",
+    qAr: "أحمد: هل يمكنك مساعدتي من فضلك؟ البائع: بالتأكيد، كيف يمكنني مساعدتك؟",
+    options: ["Asking help", "Offering help", "Advice", "Request"],
+    optionsAr: ["طلب المساعدة", "تقديم المساعدة", "نصيحة", "طلب"],
+    correct: 0,
+    exp: "11- أحمد يبدأ الحوار بطلب مباشر: \"هل يمكنك مساعدتي من فضلك؟ (Can you help me please?) للدلالة على طلب المساعدة (Asking help)"
+  },
+  {
+    id: 12,
+    q: "You should talk with your boss.",
+    qAr: "ينبغي أن تتحدث مع رئيسك في العمل.",
+    options: ["Suggest", "Offer", "Advice", "Questions"],
+    optionsAr: ["اقتراح", "عرض", "نصيحة", "أسئلة"],
+    correct: 2,
+    exp: "12- استخدام الفعل الناقص should (يجب أن / ينبغي أن) هو الأسلوب الأكثر شيوعاً لتقديم النصيحة (Advice)"
+  },
+  {
+    id: 13,
+    q: "The official world cup website ----------- a record number of hits last week.",
+    qAr: "سجّل الموقع الرسمي لكأس العالم ----------- عددًا قياسيًا من الزيارات الأسبوع الماضي.",
+    options: ["scored", "score", "scoring", "is scoring"],
+    optionsAr: ["سجّل", "يسجل", "تسجيل", "يسجل الآن"],
+    correct: 0,
+    exp: "13- الجملة تصف حدثاً وقع وانتهى في الماضي وهو ما يحدده بوضوح ظرف الزمان last week (الأسبوع الماضي) لذلك، يجب استخدام الفعل في زمن الماضي البسيط، وهو \"scored\" (سجل)"
+  },
+  {
+    id: 14,
+    q: "Sally ----------- shopping every day.",
+    qAr: "سالي ----------- للتسوق كل يوم.",
+    options: ["is going", "go", "going", "goes"],
+    optionsAr: ["ذاهبة", "يذهب", "ذاهب", "تذهب"],
+    correct: 3,
+    exp: "14- الجملة تتحدث عن عادة متكررة، وهو ما توضحه عبارة every day (كل يوم) للتعبير عن العادات نستخدم زمن المضارع البسيط بما أن الفاعل (Sally) مفرد غائب، نضيف (es) للفعل go ليصبح goes (تذهب)."
+  },
+  {
+    id: 15,
+    q: "Ali: How was my defense guys? Ahmed: Well done, it was great.",
+    qAr: "علي: كيف كان دفاعي يا شباب؟ أحمد: أحسنت، كان رائعًا.",
+    options: ["To congratulate", "To inform", "To oblige", "To instruct"],
+    optionsAr: ["للتهنئة", "للإخبار", "للإلزام", "لإعطاء التعليمات"],
+    correct: 0,
+    exp: "15- استخدام عبارة Well done دلالة على التهنئة (To congratulate)"
+  },
+  {
+    id: 16,
+    q: "Mary: How was Spain? Tom: I (think) it is a piece of art.",
+    qAr: "ماري: كيف كانت إسبانيا؟ توم: أعتقد أنها عمل فني.",
+    options: ["To express contrast", "To express opinion", "To express regret", "To express condolence"],
+    optionsAr: ["للتعبير عن التناقض", "للتعبير عن الرأي", "للتعبير عن الندم", "للتعبير عن التعزية"],
+    correct: 1,
+    exp: "16- استخدام I think للدلالة على التعبير عن الرأي (To express opinion)"
+  },
+  {
+    id: 17,
+    q: "The policeman was in his car -------- the traffic carefully.",
+    qAr: "كان الشرطي في سيارته -------- حركة المرور بعناية.",
+    options: ["looking", "watching", "seeing", "hearing"],
+    optionsAr: ["ينظر", "يراقب", "يرى", "يسمع"],
+    correct: 1,
+    exp: "17- الفعل المناسب لوصف شخص يراقب أو يتابع حركة المرور باهتمام هو watching"
+  },
+  {
+    id: 18,
+    q: "Absolutely! That’s a fantastic idea.",
+    qAr: "بالتأكيد! إنها فكرة رائعة جدًا.",
+    options: ["Making promises", "Making complaints", "Asking for opinions", "Expressing agreement"],
+    optionsAr: ["تقديم الوعود", "تقديم الشكاوى", "طلب الآراء", "التعبير عن الموافقة"],
+    correct: 3,
+    exp: "18- عبارة Absolutely! (بالتأكيد!) تُستخدم للرد بحماس وموافقة للدلالة على التعبير عن الموافقة (Expressing agreement)"
+  },
+  {
+    id: 19,
+    q: "I can’t walk anymore. I’m -------- tired.",
+    qAr: "لا أستطيع المشي أكثر من ذلك. أنا -------- متعب.",
+    options: ["too", "so that", "much", "so such"],
+    optionsAr: ["أكثر من اللازم", "لدرجة أن", "كثيرًا", "هكذا جدًا"],
+    correct: 0,
+    exp: "19- لوصف الحالة السلبية والجمل المنفية نستخدم ظرف الدرجة too (جداً / أكثر من اللازم) قبل الصفة، لتصبح I'm too tired (أنا متعب جداً لدرجة تمنعني من المشي)"
+  },
+  {
+    id: 20,
+    q: "Most of the alumina arrived -------- buses.",
+    qAr: "وصلت معظم كميات الألومينا على متن حافلات.",
+    options: ["with", "by", "from", "in"],
+    optionsAr: ["مع", "بواسطة", "من", "في"],
+    correct: 1,
+    exp: "20- عند الحديث عن وسائل النقل (مثل الحافلات، السيارات، القطارات) نستخدم دائماً حرف الجر by"
+  },
+  {
+    id: 21,
+    q: "This is a boring place to live. There’s -------- to do.",
+    qAr: "هذا مكان ممل للعيش فيه. ليس هناك -------- ما يمكن فعله.",
+    options: ["little", "many", "few", "any"],
+    optionsAr: ["القليل", "كثير", "قليل من الأشياء المعدودة", "أيّ"],
+    correct: 0,
+    exp: "21- كلمة little تُستخدم للتعبير عن كمية ضئيلة جداً تكاد تكون معدومة (أشياء قليلة جداً للقيام بها)"
+  },
+  {
+    id: 22,
+    q: "The North Pole -------- a latitude of 90 degrees north.",
+    qAr: "يمتلك القطب الشمالي -------- دائرة عرض تبلغ 90 درجة شمالًا.",
+    options: ["It has", "Has", "Which is having", "are having"],
+    optionsAr: ["إنه يمتلك", "يمتلك", "الذي يمتلك", "يمتلكون"],
+    correct: 1,
+    exp: "22- الفاعل في هذه الجملة هو \"القطب الشمالي (The North Pole) وهو اسم مفرد غائب الفعل الصحيح للمفرد في هو Has (يمتلك / يقع على) الخيار الأول (It has) خاطئ لأنه يكرر الفاعل بوضع الضمير It بعده مباشرة"
+  },
+  {
+    id: 23,
+    q: "Change the sentence to indirect speech “The teacher said, you must submit your assignment on time”",
+    qAr: "حوّل الجملة إلى الكلام غير المباشر: \"قال المعلم: يجب عليكم تسليم واجبكم في الوقت المحدد.\"",
+    options: ["The teacher said that we must submit our assignment on time.", "The teacher said that we had to submit our assignment on time.", "The teacher says that we have to submit our assignment on time.", "The teacher says, you must submit your assignment on time."],
+    optionsAr: ["قال المعلم إنه يجب علينا تسليم واجبنا في الوقت المحدد.", "قال المعلم إنه كان علينا تسليم واجبنا في الوقت المحدد.", "يقول المعلم إنه يجب علينا تسليم واجبنا في الوقت المحدد.", "يقول المعلم: يجب عليكم تسليم واجبكم في الوقت المحدد."],
+    correct: 1,
+    exp: "23- عند تحويل الجملة إلى الكلام غير المباشر (Indirect speech) وكان فعل القول في الماضي (said) يجب تحويل الفعل الداخلي إلى الماضي الفعل الناقص must يتحول عادةً إلى had to للتعبير عن الإلزام في الماضي"
+  },
+  {
+    id: 24,
+    q: "She is lucky. She has __________ problems",
+    qAr: "إنها محظوظة. لديها __________ من المشكلات.",
+    options: ["few", "so many", "little", "much"],
+    optionsAr: ["القليل من", "الكثير من", "القليل", "الكثير"],
+    correct: 0,
+    exp: "24- كلمة problems هي اسم جمع معدود، وللتعبير عن القلة القليلة (بمعنى سلبي يقترب من النفي) مع الأسماء المعدودة نستخدم few"
+  },
+  {
+    id: 25,
+    q: "If he __________ one minute later, he __________ the train",
+    qAr: "لو أنه __________ بعد دقيقة واحدة، فإنه __________ القطار.",
+    options: ["arrived – would have arrived", "had arrived – would have missed", "would have arrived – would have missed", "would arrive – would miss"],
+    optionsAr: ["وصل – لكان قد وصل", "كان قد وصل – لكان قد فاته", "لكان قد وصل – لكان قد فاته", "سيصل – سيفوّت"],
+    correct: 1,
+    exp: "25- هذه جملة شرطية من الحالة الثالثة (Third Conditional) القاعدة تتطلب استخدام الماضي التام (had + past participle) في جملة الشرط، وتركيبة (would have + past participle) في جواب الشرط"
+  },
+  {
+    id: 26,
+    q: "I __________ been hit by a car, but luckily I just managed to get out of the way.",
+    qAr: "كان من الممكن أن __________ تصدمني سيارة، لكن لحسن الحظ تمكنت من الابتعاد عن الطريق في الوقت المناسب.",
+    options: ["could have", "should have", "can have", "must have"],
+    optionsAr: ["لم يكن من الممكن أن", "كان ينبغي أن", "يمكن أن", "لا بد أن"],
+    correct: 0,
+    exp: "26- الجملة تصف موقفاً في الماضي كان من الممكن أن يحدث (التعرض للدهس) لكنه لم يحدث لحسن الحظ التركيبة القواعدية الصحيحة للتعبير عن كان من الممكن أن هي (could have + past participle)"
+  },
+  {
+    id: 27,
+    q: "A debate competition __________ in our school every year.",
+    qAr: "تُنظَّم مسابقة للمناظرات __________ في مدرستنا كل عام.",
+    options: ["is organized", "was organized", "has been organized", "will have been organized"],
+    optionsAr: ["يتم تنظيمها", "تم تنظيمها", "تم تنظيمها", "سيتم تنظيمها"],
+    correct: 0,
+    exp: "27- الجملة مبنية للمجهول (Passive Voice) في المضارع البسيط، والتركيبة الصحيحة للمفرد هي (is + التصريف الثالث)، لتصبح الإجابة is organized (تُنظم)"
+  },
+  {
+    id: 28,
+    q: "He would have seen me if he __________ been there.",
+    qAr: "لكان قد رآني لو أنه __________ هناك.",
+    options: ["had", "has", "have", "having"],
+    optionsAr: ["كان", "يكون", "يملك", "كونه"],
+    correct: 0,
+    exp: "28- هذه الجملة تمثل الحالة الشرطية الثالثة (Third Conditional) والتي تعبر عن مواقف تخيلية في الماضي. قاعدة هذه الحالة تتطلب وجود (would have + التصريف الثالث) في جواب الشرط، ووجود الماضي التام (Past Perfect) في جملة الشرط (if)"
+  },
+  {
+    id: 29,
+    q: "How __________ people can you see outside.",
+    qAr: "كم عدد الأشخاص الذين يمكنك رؤيتهم في الخارج؟",
+    options: ["far", "much", "many", "often"],
+    optionsAr: ["بعيدًا", "كثيرًا", "عددًا كبيرًا من", "غالبًا"],
+    correct: 2,
+    exp: "29- كلمة \"people\" (أشخاص) هي اسم جمع معدود (Countable Noun) للسؤال عن العدد مع الأسماء المعدودة نستخدم أداة الاستفهام How many"
+  },
+  {
+    id: 30,
+    q: "Can I have __________ tea?",
+    qAr: "هل يمكنني الحصول على __________ شاي؟",
+    options: ["a", "the", "any", "some"],
+    optionsAr: ["واحد / أداة نكرة", "الـ", "أيّ", "بعض"],
+    correct: 3,
+    exp: "30- طلب مهذب (Polite request) استخدام some (بعض) بدلاً من any عندما يكون السؤال عبارة عن عرض أو طلب لشيء غير معدود مثل الشاي"
+  },
+  {
+    id: 31,
+    q: "She knows that she __________ to pay.",
+    qAr: "هي تعرف أنها __________ أن تدفع.",
+    options: ["had", "needn’t", "Should", "ought"],
+    optionsAr: ["كان لديها", "ليس من الضروري أن", "ينبغي أن", "ينبغي"],
+    correct: 3,
+    exp: "31- الجملة تعبر عن الإلزام أو ما ينبغي فعله الفراغ متبوع بحرف الجر to Should لا يأخذ to بعده أبداً (نقول should pay)"
+  },
+  {
+    id: 32,
+    q: "Can you tell me __________ the station is?",
+    qAr: "هل يمكنك أن تخبرني __________ المحطة؟",
+    options: ["Who", "What", "When", "Where"],
+    optionsAr: ["من", "ماذا", "متى", "أين"],
+    correct: 3,
+    exp: "32- السؤال يستفسر عن موقع أو مكان المحطة أداة الاستفهام الصحيحة للسؤال عن المكان هي Where"
+  },
+  {
+    id: 33,
+    q: "It’s difficult to understand him because he speaks __________ quickly.",
+    qAr: "من الصعب فهمه لأنه يتحدث بسرعة __________.",
+    options: ["such", "many", "so", "like"],
+    optionsAr: ["مثل هذا", "كثير", "جدًا", "مثل"],
+    correct: 2,
+    exp: "33- الشرح: كلمة quickly هي ظرف (Adverb) يصف سرعة التحدث لتعظيم درجة الظرف أو الصفة والتأكيد عليها نستخدم كلمة so قبلها مباشرة، لتصبح so quickly (بسرعة كبيرة جداً)"
+  },
+  {
+    id: 34,
+    q: "It’s a very good room, it is __________ room in the hotel.",
+    qAr: "إنها غرفة جيدة جدًا، إنها __________ غرفة في الفندق.",
+    options: ["the best", "gooder", "better", "the good"],
+    optionsAr: ["الأفضل", "الأكثر جودة", "أفضل", "الجيدة"],
+    correct: 0,
+    exp: "34- المتحدث يقارن هذه الغرفة بجميع الغرف الأخرى في الفندق، مما يتطلب استخدام صيغة التفضيل (Superlative) صفة التفضيل العليا من الصفة غير المنتظمة good هي the best (الأفضل)"
+  },
+  {
+    id: 35,
+    q: "It’s time to __________ a new car.",
+    qAr: "حان الوقت لـ __________ سيارة جديدة.",
+    options: ["buy", "bought", "buying", "by"],
+    optionsAr: ["شراء", "اشترى", "شراءً", "بواسطة"],
+    correct: 0,
+    exp: "35- التركيبة It's time to يجب أن تُتبع دائماً بفعل في صيغة المصدر المجرد (Infinitive) بدون أي إضافات، وهو الفعل \"buy\" (شراء)"
+  },
+  {
+    id: 36,
+    q: "I’m too tired to walk home, I think __________ a taxi",
+    qAr: "أنا متعب جدًا بحيث لا أستطيع المشي إلى المنزل، أعتقد أنني __________ سيارة أجرة.",
+    options: ["I’m taking", "I take", "I’ll take", "I have taken"],
+    optionsAr: ["سأستقل", "أستقل", "سأستقل", "لقد استقللت"],
+    correct: 2,
+    exp: "36- المتحدث يتخذ قراراً عفوياً وليد اللحظة (Spontaneous decision) بأخذ سيارة أجرة بسبب شعوره بالتعب في اللغة الإنكليزية القرارات السريعة التي تُتخذ وقت التحدث تتطلب استخدام زمن المستقبل البسيط مع will لتصبح I'll take"
+  },
+  {
+    id: 37,
+    q: "You __________ the cleaning. I would have done it tonight.",
+    qAr: "لم يكن من الضروري أن __________ التنظيف. كنت سأقوم به الليلة.",
+    options: ["needn’t have done", "couldn’t have done", "can’t have done", "wouldn’t have done"],
+    optionsAr: ["لم يكن من الضروري أن تقوم به", "لم يكن بإمكانك أن تقوم به", "لا يمكن أن تكون قد قمت به", "لم تكن لتقوم به"],
+    correct: 0,
+    exp: "37- المتحدث يقول للطرف الآخر إنه قام بالتنظيف، لكن ذلك لم يكن ضرورياً لأنه كان ينوي القيام به الليلة التركيبة القواعدية (needn't have + past participle) تُستخدم للتعبير عن فعل حدث في الماضي ولكنه لم يكن ضرورياً (لم يكن من الضروري أن تقوم بالتنظيف)"
+  },
+  {
+    id: 38,
+    q: "We arrived __________ England two days ago.",
+    qAr: "وصلنا __________ إنجلترا قبل يومين.",
+    options: ["to", "in", "on", "at"],
+    optionsAr: ["إلى", "في", "على", "عند"],
+    correct: 1,
+    exp: "38- الفعل arrive يتبعه حرف الجر in عندما يكون الوصول إلى مكان كبير مثل مدينة أو دولة"
+  },
+  {
+    id: 39,
+    q: "You __________ better see a doctor.",
+    qAr: "من الأفضل أن __________ ترى طبيبًا.",
+    options: ["Did", "Would", "Should", "Had"],
+    optionsAr: ["فعلت", "سوف / هل كنت", "ينبغي أن", "كان لديك"],
+    correct: 3,
+    exp: "39- التركيبة الثابتة لتقديم نصيحة قوية أو تحذير في اللغة الإنكليزية هي had better من الأفضل أن"
+  },
+  {
+    id: 40,
+    q: "She has been ----------- of murdering her husband.",
+    qAr: "لقد تم ----------- بقتل زوجها.",
+    options: ["charged", "accused", "arrested", "blamed"],
+    optionsAr: ["توجيه تهمة إليها", "اتهامها", "إلقاء القبض عليها", "لومها"],
+    correct: 1,
+    exp: "40- الجملة تصف توجيه تهمة القتل لها. الفعل accused (مُتهم) هو الوحيد الذي يتبعه دائماً حرف الجر of (accused of = متهم بـ)"
+  },
+  {
+    id: 41,
+    q: "I’d like ----------- information please.",
+    qAr: "أود ----------- من المعلومات، من فضلك.",
+    options: ["an", "some", "piece", "a piece"],
+    optionsAr: ["واحدة", "بعض", "قطعة", "قطعة واحدة"],
+    correct: 1,
+    exp: "41- الأسماء غير المعدودة لا تقبل أدوات التنكير (a/an) الكلمة الأنسب لطلب كمية غير محددة بطريقة مهذبة هي some (بعض المعلومات)"
+  },
+  {
+    id: 42,
+    q: "I want to be a teacher when -----------.",
+    qAr: "أريد أن أصبح معلمًا عندما -----------.",
+    options: ["grow", "age", "grow up", "am more years."],
+    optionsAr: ["أكبر", "أكبر سنًا", "أكبر", "أصبح أكبر بعدة سنوات"],
+    correct: 2,
+    exp: "42- للتحدث عن المستقبل والطموحات عند البلوغ نستخدم الفعل المركب grow up (أكبر / أبلغ سن الرشد)"
+  },
+  {
+    id: 43,
+    q: "If I ----------- richer.",
+    qAr: "لو كنت ----------- ثراءً.",
+    options: ["was", "were", "had", "will be"],
+    optionsAr: ["كنت", "كنت", "أملك", "سأكون"],
+    correct: 1,
+    exp: "43- هذه جملة شرطية تعبر عن التمني أو حالة غير واقعية في الحاضر (Subjunctive mood) في اللغة الإنجليزية الرسمية، نستخدم الفعل were بدلاً من was مع جميع الضمائر"
+  },
+  {
+    id: 44,
+    q: "You should ----------- swimming.",
+    qAr: "ينبغي أن ----------- السباحة.",
+    options: ["start up", "get off", "take up", "take off"],
+    optionsAr: ["تبدأ تشغيل", "تنزل من", "تبدأ ممارسة", "تخلع / تقلع"],
+    correct: 2,
+    exp: "44- الفعل المركب take up يعني (البدء بممارسة) نشاط جديد، هواية، أو رياضة مثل السباحة."
+  },
+  {
+    id: 45,
+    q: "Tim ----------- work tomorrow.",
+    qAr: "تيم ----------- إلى العمل غدًا.",
+    options: ["isn’t going", "isn’t", "isn’t going to", "isn’t to"],
+    optionsAr: ["لا يذهب", "ليس", "لن يذهب إلى", "ليس أن"],
+    correct: 2,
+    exp: "45- الجملة تتحدث عن خطة مستقبلية ليوم غد (tomorrow) التركيبة الصحيحة للتعبير عن الخطط المستقبلية المنفية هي (الفاعل + is/are/am not + going to + الفعل المجرد)"
+  },
+  {
+    id: 46,
+    q: "Why are so hungry? I ----------- breakfast this morning.",
+    qAr: "لماذا أنت جائع جدًا؟ أنا ----------- وجبة الإفطار هذا الصباح.",
+    options: ["hadn’t", "didn’t", "didn’t have", "haven’t"],
+    optionsAr: ["لم يكن لدي", "لم", "لم أتناول", "لم أتناول حتى الآن"],
+    correct: 2,
+    exp: "46- الجملة تبرر الجوع الحالي بعدم تناول الفطور في الصباح المنصرم (this morning)، مما يعني أن الحدث انتهى في الماضي. لنفي الفعل في الماضي البسيط نستخدم didn't متبوعة بالفعل المجرد have"
+  },
+  {
+    id: 47,
+    q: "She ----------- me to go to school.",
+    qAr: "هي ----------- لي أن أذهب إلى المدرسة.",
+    options: ["said", "told", "suggested", "made"],
+    optionsAr: ["قالت", "أخبرت", "اقترحت", "أجبرت"],
+    correct: 1,
+    exp: "47- الجملة في صيغة الكلام المنقول (Reported Speech) الفعل told (أخبر) هو الفعل الوحيد بين الخيارات الذي يُتبع مباشرة بمفعول به (me) ثم (to + الفعل المجرد)"
+  },
+  {
+    id: 48,
+    q: "Would you mind ----------- the window?",
+    qAr: "هل تمانع في ----------- النافذة؟",
+    options: ["closing", "close", "to close", "closed"],
+    optionsAr: ["إغلاق", "أغلق", "أن تغلق", "أُغلقت"],
+    correct: 0,
+    exp: "48- التركيبة المهذبة لطلب شيء Would you mind (هل تمانع في...) هي قاعدة ثابتة في اللغة الإنكليزية يجب أن تُتبع دائماً بفعل مضاف إليه (ing) أو ما يُعرف بـ (Gerund)"
+  },
+  {
+    id: 49,
+    q: "------------ to school yesterday?",
+    qAr: "------------ إلى المدرسة أمس؟",
+    options: ["Do you walk", "Did you waked", "Did you walk", "have you walked"],
+    optionsAr: ["هل تذهب سيرًا؟", "هل مشيت؟", "هل مشيت؟", "هل ذهبت سيرًا؟"],
+    correct: 2,
+    exp: "49- السؤال يسأل عن حدث في الماضي، كما هو واضح من كلمة yesterday (أمس) زمن الماضي البسيط تتطلب البدء بالفعل المساعد Did متبوعاً بالفاعل (you) ثم الفعل في حالته المجردة (walk)"
+  },
+  {
+    id: 50,
+    q: "The tree ----------- by lightning.",
+    qAr: "الشجرة ----------- بواسطة البرق.",
+    options: ["was flashed", "struck", "was struck", "flashed"],
+    optionsAr: ["تم وميضها", "ضرب", "ضُربت", "ومضت"],
+    correct: 2,
+    exp: "50- الجملة مبنية للمجهول (Passive Voice) لأن الشجرة هي من وقع عليها الفعل (الضرب بالبرق) التركيبة الصحيحة للمبني للمجهول في الماضي البسيط للمفرد هي (was + التصريف الثالث للفعل) التصريف الثالث للفعل يضرب (strike) هو (struck)"
+  },
+  {
+    id: 51,
+    q: "Is Mick ----------- than Chris?",
+    qAr: "هل ميك ----------- من كريس؟",
+    options: ["taller that", "taller", "as tall as", "more tall"],
+    optionsAr: ["أطول من", "أطول", "بطول كريس", "أكثر طولًا"],
+    correct: 1,
+    exp: "51- الجملة تعقد مقارنة بين شخصين (Mick و Chris) وتستخدم كلمة than (من) عند صياغة صفة المقارنة (Comparative) للصفات القصيرة مثل tall (طويل)، نضيف المقطع -er إلى نهايتها لتصبح taller"
+  },
+  {
+    id: 52,
+    q: "I come ----------- England.",
+    qAr: "أنا آتي ----------- إنجلترا.",
+    options: ["from", "at", "to", "beyond"],
+    optionsAr: ["من", "في", "إلى", "ما وراء"],
+    correct: 0,
+    exp: "52- للتعبير عن الأصل، البلد، أو الجنسية (أنا من إنكلترا )، حرف الجر الذي يُستخدم دائماً مع الفعل come هو from"
+  },
+  {
+    id: 53,
+    q: "I don’t like coffee -----------.",
+    qAr: "أنا لا أحب القهوة -----------.",
+    options: ["so", "neither", "Either", "No"],
+    optionsAr: ["لذلك", "أيضًا لا", "أيضًا", "لا"],
+    correct: 2,
+    exp: "53- الجواب الصح C بالملف غلطان مختار B الجملة منفية (don't like) عندما نريد التعبير عن الموافقة على جملة منفية أو إضافة نفي آخر بمعنى وأنا أيضاً لا أحبها نضع كلمة either"
+  },
+  {
+    id: 54,
+    q: "Can you tell me when ----------------?",
+    qAr: "هل يمكنك أن تخبرني متى ----------------؟",
+    options: ["the train leaves", "does the train leave", "leaves the train", "does leave the train"],
+    optionsAr: ["يغادر القطار", "هل يغادر القطار", "يغادر القطار", "هل يغادر القطار"],
+    correct: 0,
+    exp: "54- هذا السؤال يُعرف بـ السؤال المضمن (Embedded / Indirect Question) لأنه يبدأ بعبارة تمهيدية (Can you tell me) القاعدة تنص على أنه بعد أداة الاستفهام (when) في الأسئلة المضمنة، يعود ترتيب الكلمات إلى صيغة الجملة الخبرية العادية (فاعل ثم فعل: the train leaves)"
+  },
+  {
+    id: 55,
+    q: "I ------------- her to reply to my letter in the next few days.",
+    qAr: "أنا ------------- منها أن ترد على رسالتي خلال الأيام القليلة القادمة.",
+    options: ["hope", "expect", "wait for", "get"],
+    optionsAr: ["آمل", "أتوقع", "أنتظر", "أحصل"],
+    correct: 1,
+    exp: "55- التركيبة القواعدية في الجملة هي (فعل + مفعول به her + فعل مصدري مسبوق بـ to reply ) الفعل expect (أتوقع) يتناسب تماماً مع هذه التركيبة (expect someone to do something)"
+  },
+  {
+    id: 56,
+    q: "How long ----------- English?",
+    qAr: "منذ متى ----------- اللغة الإنجليزية؟",
+    options: ["do you learn", "are you learning", "have you been learning", "have learnt"],
+    optionsAr: ["هل تتعلم", "هل أنت تتعلم", "هل كنت تتعلم", "تعلمت"],
+    correct: 2,
+    exp: "56- أداة الاستفهام How long (منذ متى / كم المدة) تُستخدم للتعبير عن المضارع التام المستمر (Present Perfect Continuous) والذي يصاغ كالتالي: (have/has + الفاعل + been + الفعل مضافاً إليه ing)"
+  },
+  {
+    id: 57,
+    q: "------------ you visited your relatives?",
+    qAr: "------------ زرت أقاربك؟",
+    options: ["How much", "How many", "How far", "How often"],
+    optionsAr: ["كم من", "كم عدد", "كم المسافة", "كم مرة"],
+    correct: 3,
+    exp: "57- السؤال يستفسر عن تكرار الحدث (Frequency) أداة الاستفهام الصحيحة للسؤال عن كم مرة\" هي How often"
+  },
+  {
+    id: 58,
+    q: "We would never have had the accident if you ------------- so fast.",
+    qAr: "لم نكن لنتعرض للحادث أبدًا لو أنك ------------- بهذه السرعة.",
+    options: ["wouldn’t been driving", "hadn’t been driving", "had driver", "wouldn’t drive"],
+    optionsAr: ["لم تكن تقود", "لم تكن تقود", "كنت قد قدت", "لم تكن لتقود"],
+    correct: 1,
+    exp: "58- الحالة الشرطية الثالثة (Third Conditional) المعبرة عن مواقف تخيلية في الماضي جواب الشرط يحتوي على (would have + التصريف الثالث had). قاعدة هذه الحالة تتطلب أن تكون جملة (if) في زمن الماضي التام أو الماضي التام المستمر الخيار الوحيد الذي يطابق هذه القاعدة ليعطي معنى (لو لم تكن تقود) هو hadn't been driving"
+  },
+  {
+    id: 59,
+    q: "He is interested ------------- learning English.",
+    qAr: "هو مهتم ------------- بتعلم اللغة الإنجليزية.",
+    options: ["on", "to", "in", "at"],
+    optionsAr: ["على", "إلى", "بـ", "في"],
+    correct: 2,
+    exp: "59- الصفة interested (مهتم) تتبع دائماً في اللغة الإنجليزية بحرف الجر in عندما يأتي بعدها اسم أو فعل مضاف إليه (ing)"
+  },
+  {
+    id: 60,
+    q: "Where is the ----------- post office?",
+    qAr: "أين يوجد مكتب البريد -----------؟",
+    options: ["most near", "near", "more near", "nearest"],
+    optionsAr: ["الأقرب جدًا", "قريب", "الأكثر قربًا", "الأقرب"],
+    correct: 3,
+    exp: "60- السؤال يسأل عن أقرب مكتب بريد بما أننا نقارن مسافة هذا المكتب بجميع المكاتب الأخرى المحتملة، ونظراً لوجود أداة التعريف the يجب استخدام صيغة التفضيل العليا (Superlative) الصفة near قصيرة، لذا نضيف لها est لتصبح nearest(الأقرب)"
+  },
+  {
+    id: 61,
+    q: "You should------------- your homework.",
+    qAr: "ينبغي أن ------------- واجبك المنزلي.",
+    options: ["make", "do", "have", "give"],
+    optionsAr: ["تصنع", "تؤدي / تنجز", "تملك", "تعطي"],
+    correct: 1,
+    exp: "61- الفعل الذي يُستخدم دائماً وبشكل متلازم (Collocation) مع كلمة homework (الواجب المنزلي) هو الفعل do(يؤدي / ينجز)"
+  },
+  {
+    id: 62,
+    q: "Have you visited London?",
+    qAr: "هل سبق لك أن زرت لندن؟",
+    options: ["not yet", "Ever", "already", "not"],
+    optionsAr: ["ليس بعد", "من قبل", "بالفعل", "ليس"],
+    correct: 0,
+    exp: "62- السؤال مطروح في زمن المضارع التام الإجابة القصيرة والمناسبة لنفي حدوث الفعل حتى هذه اللحظة (مع إمكانية حدوثه مستقبلاً) هي not yet"
+  },
+  {
+    id: 63,
+    q: "The cake tasted ------------- sweet that I couldn’t finish it.",
+    qAr: "كان طعم الكعكة ------------- حلوًا لدرجة أنني لم أستطع إكمالها.",
+    options: ["so", "very", "such", "too"],
+    optionsAr: ["جدًا", "جدًا", "مثل هذا", "أكثر من اللازم"],
+    correct: 0,
+    exp: "63- القاعدة النحوية لربط النتيجة بالسبب باستخدام الصفات هي (so + adjective + that)كلمة sweet هنا صفة (حلوة)، لذا نستخدم so لتعظيمها"
+  },
+  {
+    id: 64,
+    q: "Microscopes make small things appear larger than -------------",
+    qAr: "تجعل المجاهر الأشياء الصغيرة تبدو أكبر مما -------------",
+    options: ["really are", "are really", "are they really", "they really are"],
+    optionsAr: ["هي حقًا", "تكون حقًا", "هل هي حقًا", "هي بالفعل"],
+    correct: 3,
+    exp: "64- الجملة تقارن بين الحجم الذي تظهر به الأشياء (small things) وحجمها الحقيقي بما أن things جمع، يجب استخدام الضمير they متبوعاً بالفعل المساعد للجمع are"
+  },
+  {
+    id: 65,
+    q: "They ------------- in the park when it started to rain heavily.",
+    qAr: "كانوا ------------- في الحديقة عندما بدأ المطر يهطل بغزارة.",
+    options: ["walked", "were walking", "were walk", "are walking"],
+    optionsAr: ["مشوا", "يمشون", "كانوا يمشون", "هم يمشون"],
+    correct: 1,
+    exp: "65- للتعبير عن الحدث المستمر الذي تم قطعه، نستخدم زمن الماضي المستمر (Past Continuous)، والذي يتكون للجمع من (were + الفعل مضافاً إليه ing) لان قبل when يجب ان يكون الزمن ماضي مستمر"
+  },
+  {
+    id: 66,
+    q: "------------- you tomorrow, OK?",
+    qAr: "-------------- بك غدًا، حسنًا؟",
+    options: ["Phone", "I’ll phone", "I’m pho’ning", "I phone"],
+    optionsAr: ["اتصل", "سأتصل", "أنا أتصل", "أتصل"],
+    correct: 1,
+    exp: "66- الجملة تتحدث عن فعل سيحدث غداً (tomorrow) هذا وعد أو قرار سريع بالتواصل في المستقبل، مما يتطلب استخدام زمن المستقبل البسيط مع will"
+  },
+  {
+    id: 67,
+    q: "How long ------------- married? Since 1992.",
+    qAr: "منذ متى ------------- متزوجًا؟ منذ عام 1992.",
+    options: ["has you been", "you are been", "have you been", "you have been"],
+    optionsAr: ["هل كنت", "أنت تكون", "هل كنت", "أنت كنت"],
+    correct: 2,
+    exp: "67- السؤال يستفسر عن حالة بدأت في الماضي (منذ 1992) وما زالت مستمرة الزمن الصحيح للتعبير عن ذلك هو المضارع التام (Present Perfect) صياغة السؤال مع How long للضمير you تتطلب (have + you + been)، لتصبح الإجابة have you been"
+  },
+  {
+    id: 68,
+    q: "I don’t understand this sentence. What -------------?",
+    qAr: "أنا لا أفهم هذه الجملة. ماذا -------------؟",
+    options: ["does this mean this word", "does this word mean", "means this word", "do this word mean"],
+    optionsAr: ["تعني هذه الكلمة هذا", "تعني هذه الكلمة", "تعني هذه الكلمة", "تعني هذه الكلمة"],
+    correct: 1,
+    exp: "68- السؤال عن المعنى في المضارع البسيط يتطلب الفعل المساعد does (لأن الفاعل this word مفرد) متبوعاً بالفاعل ثم الفعل الرئيسي المجرد mean"
+  },
+  {
+    id: 69,
+    q: "Could you pass me the salt? Yes, sure.",
+    qAr: "هل يمكنك أن تناولني الملح؟ نعم، بالتأكيد.",
+    options: ["Request", "blame", "infer", "offer help"],
+    optionsAr: ["طلب", "لوم", "استنتاج", "عرض المساعدة"],
+    correct: 0,
+    exp: "69- استخدام عبارة Could you هل يمكنك هو اسلوب قياسي ودلالة على الطلب Request"
+  },
+  {
+    id: 70,
+    q: "Please keep silent.",
+    qAr: "يرجى التزام الصمت.",
+    options: ["ask for information", "express directions", "make a request", "apology"],
+    optionsAr: ["طلب معلومات", "التعبير عن التوجيهات", "تقديم طلب", "اعتذار"],
+    correct: 2,
+    exp: "70- الجملة تبدأ بكلمة Please (من فضلك / يرجى) متبوعة بفعل أمر دلالة على تقديم طلب (make a request)"
+  },
+  {
+    id: 71,
+    q: "Fortunately, I am single.",
+    qAr: "لحسن الحظ، أنا أعزب.",
+    options: ["expresses relief", "expresses preference", "expresses refuse", "Expresses regret"],
+    optionsAr: ["يعبر عن الارتياح", "يعبر عن التفضيل", "يعبر عن الرفض", "يعبر عن الندم"],
+    correct: 0,
+    exp: "71- الكلمة الافتتاحية Fortunately (لحسن الحظ) تُستخدم عندما يكون المتحدث سعيداً والجملة تعبر عن الارتياح (expresses relief)"
+  },
+  {
+    id: 72,
+    q: "She never lost -----------.",
+    qAr: "هي لم تفقد ----------- أبدًا.",
+    options: ["hope", "hoping", "hopping", "hoped"],
+    optionsAr: ["الأمل", "الأمل / الأمل في", "القفز", "أملَت"],
+    correct: 0,
+    exp: "72- الفعل lost يحتاج إلى مفعول به (اسم) ليكمل المعنى كلمة hope هنا تأتي كاسم مجرد بمعنى (الأمل)"
+  },
+  {
+    id: 73,
+    q: "I met Mazin ----------- Friday.",
+    qAr: "قابلت مازن ----------- يوم الجمعة.",
+    options: ["off", "in", "on", "at"],
+    optionsAr: ["بعيدًا عن", "في", "في", "عند"],
+    correct: 2,
+    exp: "73- القاعدة النحوية الثابتة تنص على أن أيام الأسبوع (مثل Friday) تُسبق دائماً بحرف الجر on (في يوم الجمعة)"
+  },
+  {
+    id: 74,
+    q: "Canada and ----------- United States are close countries.",
+    qAr: "كندا و----------- الولايات المتحدة دولتان متقاربتان.",
+    options: ["a", "the", "an", "none"],
+    optionsAr: ["أداة نكرة", "الـ", "أداة نكرة", "لا شيء"],
+    correct: 1,
+    exp: "74- الدول التي يحتوي اسمها على كلمات تدل على الاتحاد أو التنظيم السياسي مثل (States, Kingdom, Republic) يجب أن تُسبق بأداة التعريف the ولذلك نقول (the United States)"
+  },
+  {
+    id: 75,
+    q: "If you ----------- me, what would you do?",
+    qAr: "لو كنت -----------، ماذا كنت ستفعل؟",
+    options: ["was", "were", "is", "are"],
+    optionsAr: ["كنت", "كنت", "يكون", "تكون"],
+    correct: 1,
+    exp: "75- هذه جملة شرطية من الحالة الثانية (Second Conditional) تُعبر عن موقف تخيلي غير حقيقي (لو كنتَ أنا) في هذا النوع من التمني أو التخيل (Subjunctive mood) يُستخدم الفعل were بدلاً من was مع جميع الضمائر"
+  },
+  {
+    id: 76,
+    q: "Was Tom there when you arrived? Yes, but he ----------- soon afterwards.",
+    qAr: "هل كان توم هناك عندما وصلت؟ نعم، لكنه ----------- بعد ذلك بوقت قصير.",
+    options: ["had", "had left", "left", "leave"],
+    optionsAr: ["كان لديه", "كان قد غادر", "غادر", "يغادر"],
+    correct: 2,
+    exp: "76- الجملة تصف تسلسلاً لأحداث وقعت وانتهت في الماضي وصولك أولاً، ثم مغادرته بعد ذلك بوقت قصير soon afterwards لذلك، نستخدم زمن الماضي البسيط للفعل يغادر، وهو left"
+  },
+  {
+    id: 77,
+    q: "We don’t have ----------- left in the freezer.",
+    qAr: "ليس لدينا ----------- متبقٍ في المجمّد.",
+    options: ["something", "anything", "any", "such"],
+    optionsAr: ["شيء ما", "أي شيء", "أيّ", "مثل هذا"],
+    correct: 1,
+    exp: "77- الجملة منفية لوجود الفعل المساعد (don't) استخدام anything في الجمل المنفية والأسئلة بدلاً من something التي تُستخدم في الجمل المثبتة"
+  },
+  {
+    id: 78,
+    q: "------------ be ready when I arrive at your home?",
+    qAr: "------------ تكون مستعدًا عندما أصل إلى منزلك؟",
+    options: ["you", "you are", "you shall", "will"],
+    optionsAr: ["أنت", "أنت تكون", "سوف تكون", "هل ستـ"],
+    correct: 2,
+    exp: "78- استخدام You shall في اللغة الإنكليزية الرسمية يُعبر عن أمر حازم أو توقع قوي بحدوث الفعل (سوف تكون مستعداً)"
+  },
+  {
+    id: 79,
+    q: "What ----------- at night?",
+    qAr: "ماذا ----------- في الليل؟",
+    options: ["Do you", "are you", "were you watching", "you were doing"],
+    optionsAr: ["هل تفعل", "هل أنت", "كنت تشاهد", "كنت تفعل"],
+    correct: 2,
+    exp: "79- الزمن المستخدم هو الماضي المستمر. التركيبة الصحيحة للسؤال في الماضي المستمر هي (أداة الاستفهام + was/were + الفاعل + الفعل مضافاً إليه ing)، لتصبح were you watching"
+  },
+  {
+    id: 80,
+    q: "How do you ask your friend whether they prefer to eat a donut with chocolate or powdered sugar?",
+    qAr: "كيف تسأل صديقك عمّا إذا كان يفضل تناول الدونات بالشوكولاتة أم بالسكر البودرة؟",
+    options: ["do you eat powder sugar?", "Do you eating donut?", "are you eat powder sugar or chocolate?", "would you like to eat donut or chocolate sugar?"],
+    optionsAr: ["هل تأكل السكر البودرة؟", "هل تأكل الدونات؟", "هل تأكل السكر البودرة أم الشوكولاتة؟", "هل ترغب في تناول الدونات أم السكر بالشوكولاتة؟"],
+    correct: 3,
+    exp: "80- عند تقديم عرض أو تخيير شخص بين شيئين بطريقة مهذبة، فإن الأسلوب القياسي هو البدء بعبارة Would you like to"
+  },
+  {
+    id: 81,
+    q: "Father: Why did you break the window? Susan: Dad, put yourself in my shoes. I couldn’t open the door.",
+    qAr: "الأب: لماذا كسرت النافذة؟ سوزان: أبي، ضع نفسك مكاني. لم أستطع فتح الباب.",
+    options: ["to be in Suzan’s shoes", "to buy shoes for Susan", "to be in Suzan’s place", "to break the window"],
+    optionsAr: ["أن تكون في حذاء سوزان", "أن تشتري حذاءً لسوزان", "أن تكون في مكان سوزان", "أن تكسر النافذة"],
+    correct: 2,
+    exp: "81- المثل الانكليزي put yourself in my shoes يُقصد به مجازياً ضع نفسك مكاني لتفهم الموقف المعنى المرادف له هو أن تكون في مكان سوزان (to be in Suzan's place)"
+  },
+  {
+    id: 82,
+    q: "Amir: Let’s go to the swimming pool tomorrow. Hassan: It’s cold, isn’t it? Amir: But still, the pool is warm and even close to the bus stop. Hassan: Agreed then! What did Amir try to do?",
+    qAr: "أمير: لنذهب إلى حمام السباحة غدًا. حسن: الجو بارد، أليس كذلك؟ أمير: لكن مع ذلك، المسبح دافئ وحتى قريب من موقف الحافلات. حسن: اتفقنا إذن! ماذا حاول أمير أن يفعل؟",
+    options: ["He convinced him to go to the swimming pool", "He takes a bus to go back home", "he loves swimming", "swimming pool is not open in cold weather"],
+    optionsAr: ["أقنعه بالذهاب إلى حمام السباحة", "يستقل حافلة للعودة إلى المنزل", "إنه يحب السباحة", "حمام السباحة ليس مفتوحًا في الطقس البارد"],
+    correct: 0,
+    exp: "82- أمير قدم مبررات (المسبح دافئ، وقريب) ليتغلب على تردد حسن بسبب البرد، وفي النهاية وافق حسن هذا يعني أن أمير استطاع إقناعه بالذهاب إلى حمام السباحة (He convinced him)"
+  },
+  {
+    id: 83,
+    q: "Noor: That house is very beautiful but very expensive; we can’t buy it. Hussam: I’m optimistic that we can make it if we tighten our budget. What does Hussam mean?",
+    qAr: "نور: ذلك المنزل جميل جدًا لكنه غالٍ جدًا؛ لا يمكننا شراءه. حسام: أنا متفائل بأنه يمكننا تحقيق ذلك إذا شددنا ميزانيتنا. ماذا يقصد حسام؟",
+    options: ["Noor doesn’t want to buy the house", "Hussam can’t afford it", "Hussam will try to buy the house", "Noor says the house is cheap"],
+    optionsAr: ["نور لا تريد شراء المنزل", "حسام لا يستطيع تحمّل تكلفته", "حسام سيحاول شراء المنزل", "نور تقول إن المنزل رخيص"],
+    correct: 2,
+    exp: "83- حسام يبدي تفاؤله (optimistic) ويقترح تقليص الميزانية ليتمكنوا من الشراء هذا الموقف الإيجابي يعني بوضوح أن حسام سيحاول شراء المنزل ولن يستسلم لغلاء سعره"
+  },
+  {
+    id: 84,
+    q: "We ----------- a holiday last year.",
+    qAr: "لم نقض عطلة ----------- في العام الماضي.",
+    options: ["don’t have", "didn’t have", "haven’t had", "hasn’t had"],
+    optionsAr: ["لا نملك", "لم نملك", "لم نحظَ", "لم يحظَ"],
+    correct: 1,
+    exp: "84- ظرف الزمان last year يتطلب استخدام زمن الماضي البسيط النفي في الماضي البسيط يُصاغ باستخدام didn't متبوعاً بالفعل في المصدر have"
+  },
+  {
+    id: 85,
+    q: "The window was ----------- children.",
+    qAr: "النافذة كانت ----------- الأطفال.",
+    options: ["broke", "Broken by", "broken", "break"],
+    optionsAr: ["كُسرت", "مكسورة بواسطة", "مكسورة", "يكسر"],
+    correct: 1,
+    exp: "85- الجملة مبنية للمجهول في الماضي (The window was) نحتاج إلى التصريف الثالث للفعل وهو broken (مكسورة) ولتوضيح الفاعل الذي قام بالكسر (الأطفال)، نستخدم حرف الجر by"
+  },
+  {
+    id: 86,
+    q: "Come to the party with us.",
+    qAr: "تعال إلى الحفلة معنا.",
+    options: ["Offer", "invite", "refuse", "claim"],
+    optionsAr: ["عرض", "دعوة", "رفض", "ادعاء"],
+    correct: 1,
+    exp: "86- عبارة تعال إلى الحفلة معنا come هي صياغة مباشرة لتقديم دعوة (invite)"
+  },
+  {
+    id: 87,
+    q: "A: When are you planning to travel? B: Perhaps next month.",
+    qAr: "أ: متى تخطط للسفر؟ ب: ربما الشهر المقبل.",
+    options: ["To express obligation", "To express probability", "To express consequences", "To express fear"],
+    optionsAr: ["للتعبير عن الإلزام", "للتعبير عن الاحتمال", "للتعبير عن النتائج", "للتعبير عن الخوف"],
+    correct: 1,
+    exp: "87- المتحدث الثاني يجيب بكلمة Perhaps (ربما) دلالة على التعبير عن الاحتمال أو الإمكانية (To express probability)"
+  },
+  {
+    id: 88,
+    q: "Good morning, I’m Suzan, your new teacher.",
+    qAr: "صباح الخير، أنا سوزان، معلمتك الجديدة.",
+    options: ["To suggest", "To dismiss", "To greet", "To order"],
+    optionsAr: ["للاقتراح", "للطرد", "للتحية", "لإصدار أمر"],
+    correct: 2,
+    exp: "88- عبارة Good morning دلالة على التحية (To greet) عند مقابلة الأشخاص"
+  },
+  {
+    id: 89,
+    q: "What is the polite way to refuse an invitation to drink coffee?",
+    qAr: "ما هي الطريقة المهذبة لرفض دعوة لشرب القهوة؟",
+    options: ["raincheck", "Sorry, I can’t make it", "I have an important meeting", "not willing to come"],
+    optionsAr: ["نؤجلها لوقت آخر", "آسف، لا أستطيع الحضور", "لدي اجتماع مهم", "لا أرغب في الحضور"],
+    correct: 1,
+    exp: "89- لرفض دعوة بلباقة نستخدم الاعتذار المسبق متبوعاً بعبارة تدل على عدم الاستطاعة الخيار آسف، لا أستطيع الحضور (Sorry, I can't make it) هو الأسلوب المهذب والقياسي لذلك"
+  },
+  {
+    id: 90,
+    q: "I’m sorry to break the window. It’s OK (alright).",
+    qAr: "أنا آسف لكسر النافذة. لا بأس.",
+    options: ["To hope", "To wish", "To forgive", "To pacify"],
+    optionsAr: ["للأمل", "للتمني", "للمسامحة", "للتهدئة"],
+    correct: 2,
+    exp: "90- عندما يعتذر شخص ما وترد عليه بـ It's OK (لا بأس)، فإن وظيفة هذا الرد هي \"المسامحة\" (To forgive) وقبول الاعتذار"
+  },
+  {
+    id: 91,
+    q: "Mary: The comfort park Taxi driver: I think there are two in Boston ----------- Mary: The one downtown",
+    qAr: "ماري: منتزه كومفورت. سائق سيارة الأجرة: أعتقد أن هناك اثنين في بوسطن ----------- ماري: الذي يقع في وسط المدينة.",
+    options: ["How many ones are there?", "What is it like?", "Which one are you going?", "Which one do you have?"],
+    optionsAr: ["كم واحدًا يوجد؟", "كيف هو؟", "إلى أي واحد ستذهب؟", "أي واحد لديك؟"],
+    correct: 2,
+    exp: "91- السائق يوضح وجود منتزهين، ويحتاج لمعرفة وجهتها تحديداً السؤال المنطقي الذي يتطلب هذا الرد هو إلى أي واحد ستذهب؟ (Which one are you going)"
+  },
+  {
+    id: 92,
+    q: "I prefer writing a paper term ----------- taking an exam",
+    qAr: "أفضل كتابة ورقة بحثية ----------- تقديم امتحان.",
+    options: ["Than", "For", "To", "That"],
+    optionsAr: ["من", "من أجل", "على", "ذلك"],
+    correct: 2,
+    exp: "92- الفعل prefer (يُفضل) يأخذ دائماً حرف الجر to عند المقارنة بين شيئين أو فعلين (I prefer X to Y)"
+  },
+  {
+    id: 93,
+    q: "------------ have you visited your relatives?",
+    qAr: "------------ زرت أقاربك؟",
+    options: ["How far", "How often", "How many", "How much"],
+    optionsAr: ["كم تبعد المسافة", "كم مرة", "كم عددًا", "كم من"],
+    correct: 1,
+    exp: "93- كم مرة زرت أقاربك؟ أداة الاستفهام الصحيحة للسؤال عن تكرار حدوث الفعل هي How often"
+  },
+  {
+    id: 94,
+    q: "At that time, houses ----------- consisted of two or three rooms",
+    qAr: "في ذلك الوقت، كانت المنازل ----------- تتكون من غرفتين أو ثلاث غرف.",
+    options: ["were", "are", "usually", "did"],
+    optionsAr: ["كانت", "تكون", "عادةً", "فعلت"],
+    correct: 2,
+    exp: "94- الجملة تصف عادة أو نمطاً سائداً في الماضي. الفعل consisted هو الفعل الرئيسي، ولذلك نحتاج إلى ظرف تكرار يصفه كلمة usually (عادةً) هي الخيار الصحيح لتكتمل الجملة"
+  },
+  {
+    id: 95,
+    q: "Kristine: Hello, Vijaya, happy easter to you and your family! Vijaya: Thank you. Do come in. I’m glad you have come",
+    qAr: "كريستين: مرحبًا فيجايا، عيد فصح سعيد لك ولعائلتك! فيجايا: شكرًا لك. تفضلي بالدخول. أنا سعيدة لأنك أتيت.",
+    options: ["To request", "To welcome", "To wish", "To inform"],
+    optionsAr: ["للطلب", "للترحيب", "للتمني", "للإخبار"],
+    correct: 1,
+    exp: "95- عبارات فيجايا تفضلي بالدخول، أنا سعيدة لأنك أتيت تُستخدم بطبيعتها لـ الترحيب (To welcome) بالضيوف عند وصولهم"
+  },
+  {
+    id: 96,
+    q: "Lily: Lehman fell while climbing up the rambutan tree Rose: I shouldn’t have asked him to pluck rambutans",
+    qAr: "ليلي: سقط ليمان أثناء تسلقه شجرة الرامبوتان. روز: لم يكن ينبغي أن أطلب منه قطف ثمار الرامبوتان.",
+    options: ["To complain", "To apologize", "To regret", "To advice"],
+    optionsAr: ["للشكوى", "للاعتذار", "للندم", "لتقديم النصيحة"],
+    correct: 2,
+    exp: "96- روز تقول لم يكن ينبغي أن أطلب منه... (I shouldn't have asked) تركيبة (shouldn't have + التصريف الثالث) هي القاعدة الأساسية لـ التعبير عن الندم (To regret)"
+  },
+  {
+    id: 97,
+    q: "Students at school ——— books for their courses",
+    qAr: "يُعطى الطلاب في المدرسة ——— كتبًا لمقرراتهم.",
+    options: ["Given", "Give", "are given", "gives"],
+    optionsAr: ["يُعطى", "يعطون", "يتم إعطاؤهم", "يعطي"],
+    correct: 2,
+    exp: "97- الجملة مبنية للمجهول (Passive Voice) بما أن الفاعل جمع (Students) والسياق حقيقة عامة في المضارع، نستخدم (are + التصريف الثالث)، لتصبح الإجابة are given"
+  },
+  {
+    id: 98,
+    q: "Situation: Your teacher of English is talking to you in the class saying to you. Teacher: Your English is excellent. You: ------------------------",
+    qAr: "الموقف: معلم اللغة الإنجليزية الخاص بك يتحدث إليك في الصف ويقول لك: المعلم: لغتك الإنجليزية ممتازة. أنت: ------------------------",
+    options: ["Oh thanks", "You are right", "No, my English is very poor", "No I don’t think so"],
+    optionsAr: ["أوه، شكرًا", "أنت على حق", "لا، لغتي الإنجليزية ضعيفة جدًا", "لا، لا أعتقد ذلك"],
+    correct: 0,
+    exp: "98- المعلم يقدم إطراءً (لغتك الإنكليزية ممتازة) الرد الطبيعي والمهذب لتقبل أي إطراء هو الشكر المباشر \"أوه، شكراً (Oh thanks)"
+  },
+  {
+    id: 99,
+    q: "Situation: You are in Britain staying in the house of an English colleague of yours for some time. Your colleague will have a trip to Italy during the Easter holiday. He addresses you saying: Colleague: You think that you should leave the house as well, so you say:",
+    qAr: "الموقف: أنت في بريطانيا وتقيم في منزل أحد زملائك الإنجليز لبعض الوقت. سيقوم زميلك برحلة إلى إيطاليا خلال عطلة عيد الفصح. يتحدث إليك قائلًا: الزميل: تعتقد أنه ينبغي عليك مغادرة المنزل أيضًا، لذلك تقول:",
+    options: ["yes", "No, of course not", "no problem I’ll take care of myself", "Don’t bother I can manage it"],
+    optionsAr: ["نعم", "لا، بالطبع لا", "لا مشكلة، سأعتني بنفسي", "لا تزعج نفسك، يمكنني تدبر أمري"],
+    correct: 1,
+    exp: "99- في هذا السيناريو، يرد الشخص على افتراض زميله بأنه يجب أن يغادر المنزل أيضاً (أثناء غيابه في عطلة) الرد المهذب لنفي هذه الحاجة أو لتوضيح عدم وجود إزعاج هو لا، بالطبع لا (No, of course not)"
+  },
+  {
+    id: 100,
+    q: "I don’t mind ----------- if you are tired",
+    qAr: "لا أمانع في ----------- إذا كنت متعبًا.",
+    options: ["To drive", "Drive", "Driving", "to be drived"],
+    optionsAr: ["أن أقود", "أقود", "القيادة", "أن يتم قيادتي"],
+    correct: 2,
+    exp: "100- الفعل mind (يمانع) في صيغة النفي don't mind أو الاستفهام would you mind يجب أن يُتبع دائماً بالفعل مضافاً إليه (ing) ليعمل كاسم (Gerund)"
+  }
+];
+
+(function () {
+  const STORAGE_KEY = "national_exam_platform_part6_state";
+
+  function getOptionLetter(index) {
+    return String.fromCharCode(65 + index);
+  }
+
+  // Default state
+  let state = {
+    activeTab: "all",
+    viewMode: "focus", // "focus" | "list"
+    examMode: "immediate", // "immediate" | "exam"
+    examFinished: false,
+    currentIndex: 0,
+    submittedAnswers: {}, // { [questionId]: optionIndex }
+    draftSelections: {},  // { [questionId]: optionIndex }
+    markedQuestions: {},  // { [questionId]: true }
+    searchQuery: "",
+    statusFilter: "all",  // "all" | "solved" | "unsolved" | "correct" | "incorrect" | "marked"
+    keySearchQuery: "",
+    showKeyExplanations: true,
+    paletteCollapsed: false,
+    theme: "dark",
+    accent: "indigo"
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        state = Object.assign({}, state, parsed);
+      }
+    } catch (e) {
+      console.warn("Could not load saved progress:", e);
+    }
+    if (state.currentIndex < 0 || state.currentIndex >= QUESTIONS.length) {
+      state.currentIndex = 0;
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        activeTab: state.activeTab,
+        viewMode: state.viewMode,
+        examMode: state.examMode,
+        examFinished: state.examFinished,
+        currentIndex: state.currentIndex,
+        submittedAnswers: state.submittedAnswers,
+        draftSelections: state.draftSelections,
+        markedQuestions: state.markedQuestions,
+        showKeyExplanations: state.showKeyExplanations,
+        paletteCollapsed: state.paletteCollapsed,
+        theme: state.theme,
+        accent: state.accent
+      }));
+    } catch (e) {
+      console.warn("Could not save progress:", e);
+    }
+  }
+
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return "";
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  function areAnswersRevealed() {
+    if (state.examMode === "immediate") return true;
+    return state.examMode === "exam" && state.examFinished;
+  }
+
+  function computeStats() {
+    const total = QUESTIONS.length;
+    let solved = 0;
+    let correct = 0;
+    let incorrect = 0;
+
+    QUESTIONS.forEach((q) => {
+      if (Object.prototype.hasOwnProperty.call(state.submittedAnswers, q.id)) {
+        solved++;
+        if (state.submittedAnswers[q.id] === q.correct) {
+          correct++;
+        } else {
+          incorrect++;
+        }
+      }
+    });
+
+    const unsolved = total - solved;
+    const completionPct = total > 0 ? Math.round((solved / total) * 100) : 0;
+    const accuracyPct = solved > 0 ? Math.round((correct / solved) * 100) : 0;
+
+    return { total, solved, unsolved, correct, incorrect, completionPct, accuracyPct };
+  }
+
+  function applyThemeAndAccent() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    document.documentElement.setAttribute("data-accent", state.accent);
+
+    document.querySelectorAll("#themeSelector .theme-chip").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.themeVal === state.theme);
+    });
+    document.querySelectorAll("#accentSelector .accent-dot").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.accentVal === state.accent);
+    });
+  }
+
+  function updateGlobalChrome() {
+    const stats = computeStats();
+    const revealed = areAnswersRevealed();
+
+    // Badges
+    document.getElementById("badgeAll").textContent = stats.total;
+    document.getElementById("badgeSolved").textContent = stats.solved;
+    document.getElementById("badgeUnsolved").textContent = stats.unsolved;
+    document.getElementById("badgeKey").textContent = stats.total;
+    document.getElementById("badgeAccuracy").textContent = revealed ? `${stats.accuracyPct}%` : `${stats.completionPct}%`;
+
+    // Sidebar labels & progress
+    document.getElementById("sidebarTotalLabel").textContent = `${stats.total} Questions Total`;
+    document.getElementById("sidebarProgressPct").textContent = `${stats.completionPct}%`;
+    document.getElementById("sidebarProgressFill").style.width = `${stats.completionPct}%`;
+    document.getElementById("sidebarCorrectCount").textContent = revealed ? `Correct: ${stats.correct}` : `Solved: ${stats.solved}`;
+    document.getElementById("sidebarIncorrectCount").textContent = revealed ? `Incorrect: ${stats.incorrect}` : `Left: ${stats.unsolved}`;
+
+    // Nav active states
+    document.querySelectorAll(".nav-item").forEach((item) => {
+      item.classList.toggle("active", item.dataset.tab === state.activeTab);
+    });
+
+    // Mode buttons
+    document.getElementById("modeImmediateBtn").classList.toggle("active", state.examMode === "immediate");
+    document.getElementById("modeExamBtn").classList.toggle("active", state.examMode === "exam");
+
+    // Topbar title & summary
+    const tabTitles = {
+      "all": "All Questions",
+      "solved": "Solved Questions",
+      "unsolved": "Unsolved Questions",
+      "answer-key": "محلولات كامل — Complete Answer Key",
+      "stats": "Statistics & Results"
+    };
+    document.getElementById("topbarSectionTitle").textContent = tabTitles[state.activeTab] || "All Questions";
+    document.getElementById("topbarDynamicSummary").textContent =
+      `Solved ${stats.solved} / ${stats.total} • Unsolved: ${stats.unsolved}` +
+      (revealed ? ` • Accuracy: ${stats.accuracyPct}%` : ` • Exam Mode`);
+
+    // Exam Banner
+    const examBanner = document.getElementById("examModeBanner");
+    const examBannerText = document.getElementById("examBannerText");
+    const finishBtn = document.getElementById("finishExamBannerBtn");
+    if (state.examMode === "exam") {
+      examBanner.classList.add("visible");
+      if (!state.examFinished) {
+        examBannerText.textContent = `Exam Mode Active (${stats.solved}/${stats.total} answered): Correct answers and explanations are hidden until you finish the exam.`;
+        finishBtn.style.display = "inline-flex";
+      } else {
+        examBannerText.textContent = `Exam Completed! Score: ${stats.correct} / ${stats.total} (${stats.accuracyPct}% accuracy). All answers & explanations are now revealed.`;
+        finishBtn.style.display = "none";
+      }
+    } else {
+      examBanner.classList.remove("visible");
+    }
+
+    // Floating arrows visibility
+    const floatPrev = document.getElementById("floatPrevBtn");
+    const floatNext = document.getElementById("floatNextBtn");
+    const showQuestionArrows = state.activeTab === "all" && state.viewMode === "focus";
+    floatPrev.style.display = showQuestionArrows ? "flex" : "none";
+    floatNext.style.display = showQuestionArrows ? "flex" : "none";
+    if (showQuestionArrows) {
+      floatPrev.disabled = state.currentIndex <= 0;
+      floatNext.disabled = state.currentIndex >= QUESTIONS.length - 1;
+    }
+  }
+
+  function renderQuestionCard(q, idxInDb, context) {
+    const isSubmitted = Object.prototype.hasOwnProperty.call(state.submittedAnswers, q.id);
+    const submittedIdx = isSubmitted ? state.submittedAnswers[q.id] : null;
+    const draftIdx = Object.prototype.hasOwnProperty.call(state.draftSelections, q.id) ? state.draftSelections[q.id] : null;
+    const selectedIdx = isSubmitted ? submittedIdx : draftIdx;
+    const isMarked = !!state.markedQuestions[q.id];
+    const revealed = areAnswersRevealed();
+
+    let cardStatusClass = "";
+    let statusPillHtml = "";
+
+    if (isSubmitted) {
+      if (revealed) {
+        const isCorrect = submittedIdx === q.correct;
+        cardStatusClass = isCorrect ? "status-correct" : "status-incorrect";
+        statusPillHtml = isCorrect
+          ? `<span class="status-pill correct">✓ Correct</span>`
+          : `<span class="status-pill incorrect">✕ Incorrect</span>`;
+      } else {
+        statusPillHtml = `<span class="status-pill saved">● Answer Saved</span>`;
+      }
+    }
+
+    const optionsHtml = q.options.map((optText, optIdx) => {
+      let optClasses = ["option-item"];
+      let tagHtml = "";
+
+      if (isSubmitted && revealed) {
+        optClasses.push("readonly");
+        if (optIdx === q.correct) {
+          optClasses.push("correct-answer");
+          tagHtml = `<span class="option-tag tag-correct">Correct</span>`;
+        } else if (optIdx === submittedIdx && submittedIdx !== q.correct) {
+          optClasses.push("wrong-answer");
+          tagHtml = `<span class="option-tag tag-yours">Your Answer</span>`;
+        }
+      } else {
+        if (selectedIdx === optIdx) {
+          optClasses.push("selected");
+        }
+      }
+
+      return `
+        <button type="button"
+          class="${optClasses.join(" ")}"
+          data-action="select-option"
+          data-qid="${q.id}"
+          data-opt="${optIdx}"
+          ${isSubmitted && revealed ? "disabled" : ""}>
+          <span class="option-letter">${getOptionLetter(optIdx)}</span>
+          <span class="option-content">
+            <div class="option-en">${escapeHtml(optText)}</div>
+            <div class="option-ar">${escapeHtml(q.optionsAr[optIdx] || "")}</div>
+          </span>
+          ${tagHtml}
+        </button>
+      `;
+    }).join("");
+
+    const explanationHtml = (isSubmitted && revealed)
+      ? `
+        <div class="explanation-box">
+          <div class="explanation-header">
+            <span>💡 الشرح والتوضيح (Explanation)</span>
+            <span>الإجابة الصحيحة: ${getOptionLetter(q.correct)}</span>
+          </div>
+          <div class="explanation-text">${escapeHtml(q.exp)}</div>
+        </div>
+      `
+      : "";
+
+    const showNavButtons = context === "focus";
+    const submitLabel = isSubmitted
+      ? (revealed ? "Submitted" : "Update Saved Answer")
+      : (state.examMode === "exam" ? "Save Answer" : "Submit Answer");
+
+    return `
+      <article class="question-card ${cardStatusClass}" id="qcard-${q.id}">
+        <div class="q-card-header">
+          <div class="q-meta-left">
+            <span class="q-number-badge">Question #${q.id}</span>
+            <span class="q-progress-pill">${idxInDb + 1} of ${QUESTIONS.length}</span>
+            ${statusPillHtml}
+          </div>
+          <button type="button" class="mark-btn ${isMarked ? "marked" : ""}" data-action="toggle-mark" data-qid="${q.id}">
+            ${isMarked ? "★ Marked" : "☆ Mark"}
+          </button>
+        </div>
+
+        <div class="q-stem-block">
+          <div class="en-text">${escapeHtml(q.q)}</div>
+          <div class="ar-translation">${escapeHtml(q.qAr)}</div>
+        </div>
+
+        <div class="options-list">
+          ${optionsHtml}
+        </div>
+
+        ${explanationHtml}
+
+        <div class="q-card-actions">
+          <div class="q-nav-group">
+            ${showNavButtons ? `
+              <button type="button" class="btn" data-action="prev-q" ${idxInDb <= 0 ? "disabled" : ""}>← Previous</button>
+              <button type="button" class="btn" data-action="next-q" ${idxInDb >= QUESTIONS.length - 1 ? "disabled" : ""}>Next →</button>
+            ` : ""}
+          </div>
+          <div class="q-submit-group">
+            ${(!isSubmitted || !revealed) ? `
+              <button type="button" class="btn btn-primary" data-action="submit-q" data-qid="${q.id}">
+                ${submitLabel}
+              </button>
+            ` : ""}
+            ${showNavButtons ? `
+              <button type="button" class="btn btn-success" data-action="save-next-q" data-qid="${q.id}">
+                Save & Next →
+              </button>
+            ` : ""}
+            ${state.examMode === "exam" && !state.examFinished ? `
+              <button type="button" class="btn btn-danger" data-action="finish-exam">
+                Finish Exam
+              </button>
+            ` : ""}
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderPalette() {
+    const revealed = areAnswersRevealed();
+    const cells = QUESTIONS.map((q, idx) => {
+      const isSubmitted = Object.prototype.hasOwnProperty.call(state.submittedAnswers, q.id);
+      const isMarked = !!state.markedQuestions[q.id];
+      const classes = ["palette-num"];
+
+      if (state.viewMode === "focus" && idx === state.currentIndex) {
+        classes.push("current");
+      }
+      if (isSubmitted) {
+        if (revealed) {
+          classes.push(state.submittedAnswers[q.id] === q.correct ? "answered-correct" : "answered-incorrect");
+        } else {
+          classes.push("answered-neutral");
+        }
+      }
+      if (isMarked) {
+        classes.push("marked");
+      }
+
+      return `<button type="button" class="${classes.join(" ")}" data-action="jump-index" data-index="${idx}" title="Question #${q.id}">${q.id}</button>`;
+    }).join("");
+
+    return `
+      <section class="palette-wrapper">
+        <div class="palette-header">
+          <div class="palette-title">Question Number Palette (${QUESTIONS.length} Questions)</div>
+          <div class="palette-legend">
+            <span class="legend-item"><span class="legend-dot" style="background:var(--success)"></span>Correct</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--danger)"></span>Incorrect</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--accent)"></span>Saved</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--warning)"></span>Marked</span>
+            <button type="button" class="btn btn-sm" id="togglePaletteBtn">
+              ${state.paletteCollapsed ? "Show Palette" : "Hide Palette"}
+            </button>
+          </div>
+        </div>
+        <div class="palette-grid ${state.paletteCollapsed ? "collapsed" : ""}">
+          ${cells}
+        </div>
+      </section>
+    `;
+  }
+
+  function filterQuestionsList(list) {
+    const query = state.searchQuery.trim().toLowerCase();
+    const filter = state.statusFilter;
+    const revealed = areAnswersRevealed();
+
+    return list.filter((q) => {
+      const isSubmitted = Object.prototype.hasOwnProperty.call(state.submittedAnswers, q.id);
+      const isMarked = !!state.markedQuestions[q.id];
+
+      if (filter === "solved" && !isSubmitted) return false;
+      if (filter === "unsolved" && isSubmitted) return false;
+      if (filter === "marked" && !isMarked) return false;
+      if (filter === "correct") {
+        if (!isSubmitted || !revealed || state.submittedAnswers[q.id] !== q.correct) return false;
+      }
+      if (filter === "incorrect") {
+        if (!isSubmitted || !revealed || state.submittedAnswers[q.id] === q.correct) return false;
+      }
+
+      if (query) {
+        const numMatch = String(q.id) === query || `#${q.id}` === query || String(q.id).includes(query);
+        const textMatch =
+          q.q.toLowerCase().includes(query) ||
+          q.qAr.toLowerCase().includes(query) ||
+          q.options.some((o) => o.toLowerCase().includes(query)) ||
+          q.optionsAr.some((o) => o.toLowerCase().includes(query));
+        return numMatch || textMatch;
+      }
+      return true;
+    });
+  }
+
+  function renderAllQuestionsView() {
+    const isFiltering = state.searchQuery.trim() !== "" || state.statusFilter !== "all";
+    const effectiveListMode = state.viewMode === "list" || isFiltering;
+    const filtered = filterQuestionsList(QUESTIONS);
+
+    let bodyHtml = "";
+    if (effectiveListMode) {
+      if (filtered.length === 0) {
+        bodyHtml = `
+          <div class="empty-state">
+            <h3>No Matching Questions Found</h3>
+            <p>Try clearing your search term or resetting the status filter.</p>
+          </div>
+        `;
+      } else {
+        bodyHtml = filtered.map((q) => {
+          const origIdx = QUESTIONS.findIndex((item) => item.id === q.id);
+          return renderQuestionCard(q, origIdx, "list");
+        }).join("");
+      }
+    } else {
+      const currentQ = QUESTIONS[state.currentIndex] || QUESTIONS[0];
+      bodyHtml = renderQuestionCard(currentQ, state.currentIndex, "focus");
+    }
+
+    return `
+      <div class="controls-bar">
+        <div class="search-group">
+          <input type="text" class="input-control" id="allSearchInput" placeholder="Search by question # or English / Arabic text..." value="${escapeHtml(state.searchQuery)}" />
+        </div>
+        <div class="toolbar-actions">
+          <select class="select-control" id="statusFilterSelect" aria-label="Filter by status">
+            <option value="all" ${state.statusFilter === "all" ? "selected" : ""}>Status: All (${QUESTIONS.length})</option>
+            <option value="unsolved" ${state.statusFilter === "unsolved" ? "selected" : ""}>Unsolved Only</option>
+            <option value="solved" ${state.statusFilter === "solved" ? "selected" : ""}>Solved Only</option>
+            <option value="correct" ${state.statusFilter === "correct" ? "selected" : ""}>Correct Answers</option>
+            <option value="incorrect" ${state.statusFilter === "incorrect" ? "selected" : ""}>Incorrect Answers</option>
+            <option value="marked" ${state.statusFilter === "marked" ? "selected" : ""}>Marked Questions</option>
+          </select>
+          <button type="button" class="btn ${state.viewMode === "focus" ? "btn-primary" : ""}" data-action="set-view-mode" data-view="focus">Focus Mode</button>
+          <button type="button" class="btn ${state.viewMode === "list" ? "btn-primary" : ""}" data-action="set-view-mode" data-view="list">List Mode</button>
+        </div>
+      </div>
+
+      ${renderPalette()}
+
+      ${bodyHtml}
+    `;
+  }
+
+  function renderSolvedQuestionsView() {
+    const solvedQuestions = QUESTIONS.filter((q) =>
+      Object.prototype.hasOwnProperty.call(state.submittedAnswers, q.id)
+    );
+    const revealed = areAnswersRevealed();
+
+    if (solvedQuestions.length === 0) {
+      return `
+        <div class="section-hero">
+          <div>
+            <h2>Solved Questions (0 / ${QUESTIONS.length})</h2>
+            <p>Questions you submit will appear here automatically with your selected answers and explanations.</p>
+          </div>
+          <button type="button" class="btn btn-primary" data-action="go-tab" data-target-tab="unsolved">Start Answering Questions</button>
+        </div>
+        <div class="empty-state">
+          <h3>No Solved Questions Yet</h3>
+          <p>Answer any question in "All Questions" or "Unsolved Questions" to populate this list.</p>
+        </div>
+      `;
+    }
+
+    const cardsHtml = solvedQuestions.map((q) => {
+      const origIdx = QUESTIONS.findIndex((item) => item.id === q.id);
+      const userOpt = state.submittedAnswers[q.id];
+      const isCorrect = userOpt === q.correct;
+
+      const optionsHtml = q.options.map((optText, optIdx) => {
+        let cls = ["option-item", "readonly"];
+        let badge = "";
+
+        if (revealed) {
+          if (optIdx === q.correct) {
+            cls.push("correct-answer");
+            badge = `<span class="option-tag tag-correct">Correct Answer</span>`;
+          } else if (optIdx === userOpt && !isCorrect) {
+            cls.push("wrong-answer");
+            badge = `<span class="option-tag tag-yours">Your Selection</span>`;
+          }
+        } else if (optIdx === userOpt) {
+          cls.push("selected");
+          badge = `<span class="option-tag" style="background:var(--accent);color:#fff;">Your Selection</span>`;
+        }
+
+        return `
+          <div class="${cls.join(" ")}">
+            <span class="option-letter">${getOptionLetter(optIdx)}</span>
+            <span class="option-content">
+              <div class="option-en">${escapeHtml(optText)}</div>
+              <div class="option-ar">${escapeHtml(q.optionsAr[optIdx] || "")}</div>
+            </span>
+            ${badge}
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <article class="question-card ${revealed ? (isCorrect ? "status-correct" : "status-incorrect") : ""}">
+          <div class="q-card-header">
+            <div class="q-meta-left">
+              <span class="q-number-badge">Question #${q.id}</span>
+              <span class="q-progress-pill">${origIdx + 1} of ${QUESTIONS.length}</span>
+              ${revealed
+                ? (isCorrect
+                    ? `<span class="status-pill correct">✓ Correct (${getOptionLetter(userOpt)})</span>`
+                    : `<span class="status-pill incorrect">✕ Incorrect — You chose ${getOptionLetter(userOpt)}, Correct is ${getOptionLetter(q.correct)}</span>`)
+                : `<span class="status-pill saved">Selected: ${getOptionLetter(userOpt)} (Hidden until Finish Exam)</span>`
+              }
+            </div>
+          </div>
+
+          <div class="q-stem-block">
+            <div class="en-text">${escapeHtml(q.q)}</div>
+            <div class="ar-translation">${escapeHtml(q.qAr)}</div>
+          </div>
+
+          <div class="options-list">
+            ${optionsHtml}
+          </div>
+
+          ${revealed ? `
+            <div class="explanation-box">
+              <div class="explanation-header">
+                <span>💡 الشرح والتوضيح (Explanation)</span>
+                <span>الإجابة الصحيحة: ${getOptionLetter(q.correct)}</span>
+              </div>
+              <div class="explanation-text">${escapeHtml(q.exp)}</div>
+            </div>
+          ` : ""}
+        </article>
+      `;
+    }).join("");
+
+    return `
+      <div class="section-hero">
+        <div>
+          <h2>Solved Questions (${solvedQuestions.length} / ${QUESTIONS.length})</h2>
+          <p>Automatically synchronized with your submitted answers.</p>
+        </div>
+        <button type="button" class="btn" data-action="go-tab" data-target-tab="unsolved">Continue Unsolved (${QUESTIONS.length - solvedQuestions.length})</button>
+      </div>
+      ${cardsHtml}
+    `;
+  }
+
+  function renderUnsolvedQuestionsView() {
+    const unsolvedQuestions = QUESTIONS.filter((q) =>
+      !Object.prototype.hasOwnProperty.call(state.submittedAnswers, q.id)
+    );
+
+    if (unsolvedQuestions.length === 0) {
+      return `
+        <div class="section-hero">
+          <div>
+            <h2>Unsolved Questions (0 Remaining)</h2>
+            <p>Congratulations! You have answered all ${QUESTIONS.length} questions in the database.</p>
+          </div>
+          <button type="button" class="btn btn-primary" data-action="go-tab" data-target-tab="stats">View Statistics & Results</button>
+        </div>
+        <div class="empty-state">
+          <h3>All ${QUESTIONS.length} Questions Completed!</h3>
+          <p>Review your solved questions or inspect the Complete Answer Key (محلولات كامل).</p>
+        </div>
+      `;
+    }
+
+    const cardsHtml = unsolvedQuestions.map((q) => {
+      const origIdx = QUESTIONS.findIndex((item) => item.id === q.id);
+      return renderQuestionCard(q, origIdx, "unsolved-list");
+    }).join("");
+
+    return `
+      <div class="section-hero">
+        <div>
+          <h2>Unsolved Questions (${unsolvedQuestions.length} Remaining of ${QUESTIONS.length})</h2>
+          <p>Select and submit your answer directly below; solved items move automatically to Solved Questions.</p>
+        </div>
+      </div>
+      ${cardsHtml}
+    `;
+  }
+
+  function renderCompleteAnswerKeyView() {
+    const query = state.keySearchQuery.trim().toLowerCase();
+    const matchingQuestions = QUESTIONS.filter((q) => {
+      if (!query) return true;
+      const numMatch = String(q.id) === query || `#${q.id}` === query || String(q.id).includes(query);
+      const textMatch =
+        q.q.toLowerCase().includes(query) ||
+        q.qAr.toLowerCase().includes(query) ||
+        q.options.some((o) => o.toLowerCase().includes(query)) ||
+        q.optionsAr.some((o) => o.toLowerCase().includes(query)) ||
+        q.exp.toLowerCase().includes(query);
+      return numMatch || textMatch;
+    });
+
+    const jumpOptionsHtml = QUESTIONS.map((q) =>
+      `<option value="${q.id}">Jump to Question #${q.id}</option>`
+    ).join("");
+
+    const cardsHtml = matchingQuestions.map((q, idx) => {
+      const optionsHtml = q.options.map((optText, optIdx) => {
+        const isCorrect = optIdx === q.correct;
+        return `
+          <div class="option-item readonly ${isCorrect ? "correct-answer" : ""}">
+            <span class="option-letter">${getOptionLetter(optIdx)}</span>
+            <span class="option-content">
+              <div class="option-en">${escapeHtml(optText)}</div>
+              <div class="option-ar">${escapeHtml(q.optionsAr[optIdx] || "")}</div>
+            </span>
+            ${isCorrect ? `<span class="option-tag tag-correct">✓ Correct Answer</span>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <article class="question-card status-correct" id="key-q-${q.id}">
+          <div class="q-card-header">
+            <div class="q-meta-left">
+              <span class="q-number-badge">Question #${q.id}</span>
+              <span class="q-progress-pill">Item ${idx + 1} of ${matchingQuestions.length}</span>
+              <span class="status-pill correct">✓ Answer: ${getOptionLetter(q.correct)}</span>
+            </div>
+          </div>
+
+          <div class="q-stem-block">
+            <div class="en-text">${escapeHtml(q.q)}</div>
+            <div class="ar-translation">${escapeHtml(q.qAr)}</div>
+          </div>
+
+          <div class="options-list">
+            ${optionsHtml}
+          </div>
+
+          ${state.showKeyExplanations ? `
+            <div class="explanation-box">
+              <div class="explanation-header">
+                <span>💡 الشرح التفصيلي الكامل (Detailed Explanation)</span>
+                <span>الإجابة الصحيحة: ${getOptionLetter(q.correct)}</span>
+              </div>
+              <div class="explanation-text">${escapeHtml(q.exp)}</div>
+            </div>
+          ` : ""}
+        </article>
+      `;
+    }).join("");
+
+    return `
+      <div class="section-hero">
+        <div>
+          <h2>محلولات كامل — Complete Answer Key & Detailed Explanations</h2>
+          <p>Complete standalone reference displaying all ${QUESTIONS.length} questions from the database with verified answers and full explanations.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="toggleKeyExplanationsBtn">
+          ${state.showKeyExplanations ? "Hide Explanations" : "Show Explanations"}
+        </button>
+      </div>
+
+      <div class="controls-bar">
+        <div class="search-group">
+          <input type="text" class="input-control" id="keySearchInput" placeholder="Search Complete Answer Key by # or text..." value="${escapeHtml(state.keySearchQuery)}" />
+        </div>
+        <div class="toolbar-actions">
+          <select class="select-control" id="keyJumpSelect" aria-label="Navigate to question">
+            <option value="">Navigate to Question #...</option>
+            ${jumpOptionsHtml}
+          </select>
+          <button type="button" class="btn" id="keyScrollTopBtn">↑ Top of List</button>
+        </div>
+      </div>
+
+      ${matchingQuestions.length === 0
+        ? `<div class="empty-state"><h3>No Matching Questions in Answer Key</h3><p>Clear the search input to view all ${QUESTIONS.length} questions.</p></div>`
+        : cardsHtml
+      }
+    `;
+  }
+
+  function renderStatisticsView() {
+    const stats = computeStats();
+    const revealed = areAnswersRevealed();
+
+    return `
+      <div class="section-hero">
+        <div>
+          <h2>Statistics & Examination Results</h2>
+          <p>Live performance analytics computed dynamically from the ${stats.total}-question database.</p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Questions</div>
+          <div class="stat-value accent">${stats.total}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Solved Questions</div>
+          <div class="stat-value">${stats.solved}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Unsolved Questions</div>
+          <div class="stat-value">${stats.unsolved}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Correct Answers</div>
+          <div class="stat-value success">${revealed ? stats.correct : "—"}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Incorrect Answers</div>
+          <div class="stat-value danger">${revealed ? stats.incorrect : "—"}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Overall Accuracy</div>
+          <div class="stat-value success">${revealed ? stats.accuracyPct + "%" : "Pending"}</div>
+        </div>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-card-header">
+          <span>Completion Percentage (${stats.solved} of ${stats.total} Questions Solved)</span>
+          <span>${stats.completionPct}%</span>
+        </div>
+        <div class="big-progress-track">
+          <div class="big-progress-fill" style="width: ${stats.completionPct}%"></div>
+        </div>
+      </div>
+
+      <div class="stats-actions">
+        <button type="button" class="btn btn-primary" data-action="go-tab" data-target-tab="unsolved">
+          Continue Unsolved Questions (${stats.unsolved})
+        </button>
+        <button type="button" class="btn" data-action="review-incorrect" ${!revealed || stats.incorrect === 0 ? "disabled" : ""}>
+          Review Incorrect Answers (${revealed ? stats.incorrect : 0})
+        </button>
+        <button type="button" class="btn btn-success" data-action="go-tab" data-target-tab="answer-key">
+          Open Complete Answer Key (محلولات كامل)
+        </button>
+        <button type="button" class="btn btn-danger" data-action="restart-quiz">
+          Restart Quiz
+        </button>
+      </div>
+    `;
+  }
+
+  function renderApp() {
+    applyThemeAndAccent();
+    updateGlobalChrome();
+
+    const container = document.getElementById("viewContainer");
+    if (state.activeTab === "all") {
+      container.innerHTML = renderAllQuestionsView();
+    } else if (state.activeTab === "solved") {
+      container.innerHTML = renderSolvedQuestionsView();
+    } else if (state.activeTab === "unsolved") {
+      container.innerHTML = renderUnsolvedQuestionsView();
+    } else if (state.activeTab === "answer-key") {
+      container.innerHTML = renderCompleteAnswerKeyView();
+    } else if (state.activeTab === "stats") {
+      container.innerHTML = renderStatisticsView();
+    }
+
+    bindDynamicListeners();
+  }
+
+  function bindDynamicListeners() {
+    // All questions search & filter
+    const allSearchInput = document.getElementById("allSearchInput");
+    if (allSearchInput) {
+      allSearchInput.addEventListener("input", (e) => {
+        const pos = e.target.selectionStart;
+        state.searchQuery = e.target.value;
+        renderApp();
+        const freshInput = document.getElementById("allSearchInput");
+        if (freshInput) {
+          freshInput.focus();
+          freshInput.setSelectionRange(pos, pos);
+        }
+      });
+    }
+
+    const statusFilterSelect = document.getElementById("statusFilterSelect");
+    if (statusFilterSelect) {
+      statusFilterSelect.addEventListener("change", (e) => {
+        state.statusFilter = e.target.value;
+        renderApp();
+      });
+    }
+
+    const togglePaletteBtn = document.getElementById("togglePaletteBtn");
+    if (togglePaletteBtn) {
+      togglePaletteBtn.addEventListener("click", () => {
+        state.paletteCollapsed = !state.paletteCollapsed;
+        saveState();
+        renderApp();
+      });
+    }
+
+    // Complete Answer Key controls
+    const toggleKeyExplanationsBtn = document.getElementById("toggleKeyExplanationsBtn");
+    if (toggleKeyExplanationsBtn) {
+      toggleKeyExplanationsBtn.addEventListener("click", () => {
+        state.showKeyExplanations = !state.showKeyExplanations;
+        saveState();
+        renderApp();
+      });
+    }
+
+    const keySearchInput = document.getElementById("keySearchInput");
+    if (keySearchInput) {
+      keySearchInput.addEventListener("input", (e) => {
+        const pos = e.target.selectionStart;
+        state.keySearchQuery = e.target.value;
+        renderApp();
+        const freshKeyInput = document.getElementById("keySearchInput");
+        if (freshKeyInput) {
+          freshKeyInput.focus();
+          freshKeyInput.setSelectionRange(pos, pos);
+        }
+      });
+    }
+
+    const keyJumpSelect = document.getElementById("keyJumpSelect");
+    if (keyJumpSelect) {
+      keyJumpSelect.addEventListener("change", (e) => {
+        const targetId = e.target.value;
+        if (!targetId) return;
+        const el = document.getElementById(`key-q-${targetId}`);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    }
+
+    const keyScrollTopBtn = document.getElementById("keyScrollTopBtn");
+    if (keyScrollTopBtn) {
+      keyScrollTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+  }
+
+  // Event delegation for interactive actions
+  document.addEventListener("click", (e) => {
+    const target = e.target.closest("[data-action]");
+    if (!target) return;
+
+    const action = target.dataset.action;
+    const qid = Number(target.dataset.qid);
+
+    if (action === "select-option") {
+      const optIdx = Number(target.dataset.opt);
+      const isSubmitted = Object.prototype.hasOwnProperty.call(state.submittedAnswers, qid);
+      if (isSubmitted && areAnswersRevealed()) return;
+
+      state.draftSelections[qid] = optIdx;
+      if (isSubmitted && !areAnswersRevealed()) {
+        state.submittedAnswers[qid] = optIdx;
+      }
+      saveState();
+      renderApp();
+    } else if (action === "submit-q") {
+      const chosen = Object.prototype.hasOwnProperty.call(state.draftSelections, qid)
+        ? state.draftSelections[qid]
+        : state.submittedAnswers[qid];
+      if (chosen === undefined || chosen === null) {
+        alert("Please select an option first.");
+        return;
+      }
+      state.submittedAnswers[qid] = chosen;
+      saveState();
+      renderApp();
+    } else if (action === "save-next-q") {
+      const chosen = Object.prototype.hasOwnProperty.call(state.draftSelections, qid)
+        ? state.draftSelections[qid]
+        : state.submittedAnswers[qid];
+      if (chosen !== undefined && chosen !== null) {
+        state.submittedAnswers[qid] = chosen;
+      }
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        state.currentIndex++;
+      }
+      saveState();
+      renderApp();
+    } else if (action === "prev-q") {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        saveState();
+        renderApp();
+      }
+    } else if (action === "next-q") {
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        state.currentIndex++;
+        saveState();
+        renderApp();
+      }
+    } else if (action === "jump-index") {
+      const idx = Number(target.dataset.index);
+      if (idx >= 0 && idx < QUESTIONS.length) {
+        state.currentIndex = idx;
+        saveState();
+        renderApp();
+        if (state.viewMode === "list") {
+          const card = document.getElementById(`qcard-${QUESTIONS[idx].id}`);
+          if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    } else if (action === "toggle-mark") {
+      if (state.markedQuestions[qid]) {
+        delete state.markedQuestions[qid];
+      } else {
+        state.markedQuestions[qid] = true;
+      }
+      saveState();
+      renderApp();
+    } else if (action === "set-view-mode") {
+      state.viewMode = target.dataset.view;
+      state.searchQuery = "";
+      state.statusFilter = "all";
+      saveState();
+      renderApp();
+    } else if (action === "finish-exam") {
+      state.examFinished = true;
+      saveState();
+      renderApp();
+    } else if (action === "go-tab") {
+      state.activeTab = target.dataset.targetTab;
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else if (action === "review-incorrect") {
+      state.activeTab = "all";
+      state.viewMode = "list";
+      state.statusFilter = "incorrect";
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else if (action === "restart-quiz") {
+      if (confirm("Are you sure you want to reset all saved answers, marks, and progress?")) {
+        state.submittedAnswers = {};
+        state.draftSelections = {};
+        state.markedQuestions = {};
+        state.examFinished = false;
+        state.currentIndex = 0;
+        state.statusFilter = "all";
+        state.searchQuery = "";
+        saveState();
+        renderApp();
+      }
+    }
+  });
+
+  // Sidebar navigation tabs
+  document.querySelectorAll(".nav-item").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.activeTab = btn.dataset.tab;
+      saveState();
+      closeMobileSidebar();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  // Exam mode switcher
+  document.getElementById("modeImmediateBtn").addEventListener("click", () => {
+    state.examMode = "immediate";
+    saveState();
+    renderApp();
+  });
+
+  document.getElementById("modeExamBtn").addEventListener("click", () => {
+    state.examMode = "exam";
+    saveState();
+    renderApp();
+  });
+
+  document.getElementById("finishExamBannerBtn").addEventListener("click", () => {
+    state.examFinished = true;
+    saveState();
+    renderApp();
+  });
+
+  // Theme & accent selectors
+  document.getElementById("themeSelector").addEventListener("click", (e) => {
+    const chip = e.target.closest("[data-theme-val]");
+    if (!chip) return;
+    state.theme = chip.dataset.themeVal;
+    saveState();
+    applyThemeAndAccent();
+  });
+
+  document.getElementById("accentSelector").addEventListener("click", (e) => {
+    const dot = e.target.closest("[data-accent-val]");
+    if (!dot) return;
+    state.accent = dot.dataset.accentVal;
+    saveState();
+    applyThemeAndAccent();
+  });
+
+  // Mobile sidebar controls
+  function openMobileSidebar() {
+    document.getElementById("sidebar").classList.add("open");
+    document.getElementById("sidebarBackdrop").classList.add("open");
+  }
+
+  function closeMobileSidebar() {
+    document.getElementById("sidebar").classList.remove("open");
+    document.getElementById("sidebarBackdrop").classList.remove("open");
+  }
+
+  document.getElementById("mobileMenuBtn").addEventListener("click", openMobileSidebar);
+  document.getElementById("sidebarCloseBtn").addEventListener("click", closeMobileSidebar);
+  document.getElementById("sidebarBackdrop").addEventListener("click", closeMobileSidebar);
+
+  // Floating navigation arrows
+  document.getElementById("floatPrevBtn").addEventListener("click", () => {
+    if (state.currentIndex > 0) {
+      state.currentIndex--;
+      saveState();
+      renderApp();
+    }
+  });
+
+  document.getElementById("floatNextBtn").addEventListener("click", () => {
+    if (state.currentIndex < QUESTIONS.length - 1) {
+      state.currentIndex++;
+      saveState();
+      renderApp();
+    }
+  });
+
+  document.getElementById("floatTopBtn").addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  // Auto-hiding top navigation bar + reveal button
+  let lastScrollY = window.scrollY;
+  const topbar = document.getElementById("topbar");
+  const revealBtn = document.getElementById("topbarRevealBtn");
+
+  window.addEventListener("scroll", () => {
+    const currentScrollY = window.scrollY;
+    if (currentScrollY > 90 && currentScrollY > lastScrollY) {
+      topbar.classList.add("hidden-bar");
+      revealBtn.classList.add("visible");
+    } else if (currentScrollY < lastScrollY || currentScrollY <= 50) {
+      topbar.classList.remove("hidden-bar");
+      revealBtn.classList.remove("visible");
+    }
+    lastScrollY = currentScrollY;
+  }, { passive: true });
+
+  revealBtn.addEventListener("click", () => {
+    topbar.classList.remove("hidden-bar");
+    revealBtn.classList.remove("visible");
+  });
+
+  // Keyboard shortcuts in Focus Mode
+  document.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA") return;
+    if (state.activeTab === "all" && state.viewMode === "focus") {
+      if (e.key === "ArrowLeft" && state.currentIndex > 0) {
+        state.currentIndex--;
+        saveState();
+        renderApp();
+      } else if (e.key === "ArrowRight" && state.currentIndex < QUESTIONS.length - 1) {
+        state.currentIndex++;
+        saveState();
+        renderApp();
+      }
+    }
+  });
+
+  // Initialize
+  loadState();
+  renderApp();
+})();
+</script>
+</body>
+</html>
